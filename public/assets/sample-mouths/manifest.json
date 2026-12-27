@@ -1,0 +1,28 @@
+{
+  "name": "Sample Papagayo Lip-Sync Pack",
+  "version": "1.0",
+  "visemeSize": 256,
+  "headSize": 384,
+  "visemes": {
+    "AI": "AI.png",
+    "E": "E.png",
+    "O": "O.png",
+    "U": "U.png",
+    "WQ": "WQ.png",
+    "FV": "FV.png",
+    "L": "L.png",
+    "MBP": "MBP.png",
+    "etc": "etc.png",
+    "rest": "rest.png"
+  },
+  "characters": {
+    "alex": {
+      "head": "head_alex.png",
+      "blink": "blink_alex.png"
+    },
+    "maya": {
+      "head": "head_maya.png",
+      "blink": "blink_maya.png"
+    }
+  }
+}

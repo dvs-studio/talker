@@ -1,0 +1,6 @@
+{
+  "name": "Lip Sync Studio",
+  "description": "Single-file multi-character 2D lip-sync and facial animation studio with 10-viseme floating-point timeline, Papagayo .pgo hybrid loading, WebWorker PNG scanning, AI-assisted export blending, and WebM/MP4 video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
