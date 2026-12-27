@@ -802,6 +802,248 @@
       .workspace { grid-template-rows: minmax(200px, 1fr) 240px; }
       .blend-inline span.blend-long { display: none; }
     }
+
+    /* v2.3 Touch Timeline, Tool Bar, H/V Zoom & TTS Modulator */
+    .timeline-dock { height: 320px; }
+    .tool-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tool-btn {
+      min-height: 36px;
+      min-width: 54px;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .tool-btn:hover { color: var(--text); }
+    .tool-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .zoom-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+    .zoom-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 14px;
+      text-align: center;
+    }
+    .zoom-slider {
+      width: 68px;
+      min-height: 28px;
+      accent-color: var(--accent);
+      touch-action: none;
+    }
+    .sel-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      white-space: nowrap;
+      padding: 0 6px;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .session-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .blink-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .blink-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .timeline-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .timeline-subbar::-webkit-scrollbar { display: none; }
+    @media (max-width: 1024px) {
+      .timeline-dock { height: 296px; }
+      .tool-btn { min-height: 44px; min-width: 58px; font-size: 13px; }
+      .zoom-slider { width: 78px; min-height: 36px; }
+    }
+    .bake-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      background: rgba(232, 163, 62, 0.14);
+      border-bottom: 1px solid rgba(232, 163, 62, 0.45);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .bake-banner.open { display: flex; }
+    .bake-banner-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .textarea-mono {
+      width: 100%;
+      min-height: 112px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .textarea-mono:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+    .after-script-box {
+      width: 100%;
+      max-height: 132px;
+      overflow-y: auto;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .after-script-line { margin-bottom: 5px; }
+    .after-script-line:last-child { margin-bottom: 0; }
+    .after-script-speaker { font-weight: 700; margin-right: 6px; }
+    .effect-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .effect-chip {
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .effect-chip:hover { border-color: var(--accent); color: var(--text); }
+    .modal-wide { max-width: 620px; width: min(94vw, 620px); max-height: 88vh; overflow-y: auto; }
+    .wizard-word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      cursor: pointer;
+    }
+    .wizard-word-row[aria-selected="true"] { border-color: var(--accent); background: rgba(232, 163, 62, 0.08); }
+    .wizard-seq-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      align-items: center;
+    }
+    .wizard-seq-token {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .wizard-viseme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .wizard-viseme-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .wizard-viseme-chip:hover { border-color: var(--accent); }
+    .dub-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .unit-toggle {
+      min-width: 52px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -839,6 +1081,9 @@
             </select>
             <button type="button" class="btn btn-sm btn-toggle" id="btnToggleGuides" aria-pressed="false">Guides</button>
             <button type="button" class="btn btn-sm" id="btnBlinkNow">Blink</button>
+            <button type="button" class="btn btn-sm" id="btnMarkBlinkBoth" title="Drop unified blink marker at playhead">+ Blink</button>
+            <button type="button" class="btn btn-sm" id="btnMarkBlinkL" title="Drop left eye blink marker at playhead">+ L</button>
+            <button type="button" class="btn btn-sm" id="btnMarkBlinkR" title="Drop right eye blink marker at playhead">+ R</button>
             <button type="button" class="btn btn-sm" id="btnAddCharStage">+ Character</button>
           </div>
         </div>
@@ -923,23 +1168,127 @@
           <!-- Script & Alignment Tab -->
           <div class="inspector-panel" id="panel-script" role="tabpanel" aria-labelledby="tab-script" hidden>
             <div class="section-head">
-              <h2 class="section-title">Dialogue Script</h2>
+              <h2 class="section-title">Unified Main Dialogue</h2>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnOpenScriptWizard">Script Wizard</button>
+                <button type="button" class="btn btn-sm" id="btnOpenWordWizard">Word Wizard</button>
+              </div>
+            </div>
+            <p class="section-note">Syntax: <span class="mono">{Name} [s=0.5-E=3.2] &lt;laugh&gt; line</span>. Bare numbers auto-parse as seconds or frames per the <span class="mono">s | f</span> switch.</p>
+            <textarea id="controlScriptInput" class="textarea-mono" spellcheck="false" placeholder="{Alex} [s=0.2-E=3.4] <laugh> Welcome back to the studio!&#10;{Maya} [s=3.6-E=7.4] Ready to roll camera and sound."></textarea>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnParseControlScript">Parse &amp; Align</button>
+              <button type="button" class="btn btn-sm" id="btnSyncScriptFromLines">Pull from Lines</button>
+              <button type="button" class="btn btn-sm" id="btnAlignWhisper">Whisper (CDN)</button>
+            </div>
+
+            <div class="section-head" style="margin-top:4px;">
+              <h2 class="section-title">After Script (Clean Reading)</h2>
+              <button type="button" class="btn btn-sm" id="btnCopyAfterScript">Copy</button>
+            </div>
+            <div class="after-script-box" id="afterScriptView" aria-live="polite">No dialogue lines yet.</div>
+
+            <hr class="divider" />
+            <div class="section-head">
+              <h2 class="section-title">Cue List</h2>
               <button type="button" class="btn btn-sm" id="btnAddSentence">+ Line</button>
             </div>
-            <p class="section-note">Sentences split into phrases, words, and strictly contiguous viseme segments using the CMU dictionary with G2P fallback.</p>
             <div class="script-list" id="scriptList"></div>
             <div class="row-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btnAlignScript">Align Script to Audio</button>
-              <button type="button" class="btn btn-sm" id="btnAlignWhisper">Whisper Align (CDN)</button>
+              <button type="button" class="btn btn-sm" id="btnAlignScript">Re-align Cue List</button>
             </div>
+
+            <hr class="divider" />
+            <div class="section-head">
+              <h2 class="section-title">Local TTS Baker &amp; Voice Insert</h2>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ttsStartInput">Start Point (<span id="ttsStartUnitLbl">s</span>)</label>
+                <input id="ttsStartInput" class="input mono" type="number" step="0.05" min="0" value="0" />
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" id="btnTtsUsePlayhead" style="min-height:36px;">Use Playhead</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ttsInsertText">Personal Voice Insertion (optional)</label>
+              <input id="ttsInsertText" class="input" type="text" placeholder="Extra dialogue or <effect> inserted at Start Point" />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ttsPreset">Voice Preset</label>
+                <select id="ttsPreset" class="select" style="min-height:32px;padding:4px 8px;">
+                  <option value="natural">Natural</option>
+                  <option value="baritone">Warm Baritone</option>
+                  <option value="alto">Bright Alto</option>
+                  <option value="deep">Deep Bass</option>
+                  <option value="helium">Helium High</option>
+                  <option value="robot">Robot Dub</option>
+                  <option value="radio">Broadcast Radio</option>
+                  <option value="whisper">Soft Whisper</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ttsSpeed">Speed <span class="mono" id="valTtsSpeed">1.00×</span></label>
+                <input id="ttsSpeed" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+              </div>
+              <div class="field">
+                <label for="ttsPitch">Pitch Shift <span class="mono" id="valTtsPitch">0 st</span></label>
+                <input id="ttsPitch" type="range" min="-12" max="12" step="1" value="0" />
+              </div>
+              <div class="field">
+                <label for="ttsFormant">Formant <span class="mono" id="valTtsFormant">1.00×</span></label>
+                <input id="ttsFormant" type="range" min="0.65" max="1.55" step="0.05" value="1.0" />
+              </div>
+              <div class="field">
+                <label for="ttsModDepth">Dub Mod Depth <span class="mono" id="valTtsModDepth">0%</span></label>
+                <input id="ttsModDepth" type="range" min="0" max="100" step="5" value="0" />
+              </div>
+              <div class="field">
+                <label for="ttsDrive">Radio Drive <span class="mono" id="valTtsDrive">0%</span></label>
+                <input id="ttsDrive" type="range" min="0" max="100" step="5" value="0" />
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm" id="btnPreviewWebSpeech">Preview Voice</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnBakeTts">Bake Script TTS</button>
+              <button type="button" class="btn btn-sm" id="btnPreviewInsertBake">Preview Insert Bake</button>
+              <button type="button" class="btn btn-sm" id="btnModulateAudio">Modulate Current</button>
+            </div>
+
+            <div class="dub-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                <span style="font-weight:600;">Selected Region Audio Dubbing</span>
+                <span class="mono" id="dubClipStatus" style="color:var(--text-muted);font-size:11px;">No dub clip</span>
+              </div>
+              <p class="section-note" style="font-size:11px;">Select a waveform range, optionally load a custom dubbing audio file, and preview an intelligent speed-fitted crossfade before applying.</p>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnLoadDubAudio">Load Dub Clip</button>
+                <button type="button" class="btn btn-sm" id="btnClearDubAudio" disabled>Clear Clip</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnPreviewDubBake">Preview Dub Bake</button>
+              </div>
+            </div>
+
+            <div class="session-box" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                <span style="font-weight:600;">Session Audio Buffer</span>
+                <span class="mono" id="sessionAudioStatus" style="color:var(--text-muted);">No baked file</span>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnSaveSessionWav" disabled>Save WAV</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btnClearSessionAudio" disabled>Clear Session</button>
+              </div>
+            </div>
+
             <hr class="divider" />
             <div class="section-head">
               <h2 class="section-title">Phonetic Lexicon</h2>
             </div>
             <table class="meta-table">
               <tbody>
-                <tr><td>Built-in Core Words</td><td id="lexBuiltInCount">0</td></tr>
-                <tr><td>CMU Dictionary (IndexedDB v3)</td><td id="lexCmuStatus">Not cached</td></tr>
+                <tr><td>Offline CMU Fallback</td><td id="lexBuiltInCount">0</td></tr>
+                <tr><td>Full CMU (IndexedDB v3)</td><td id="lexCmuStatus">Not cached</td></tr>
               </tbody>
             </table>
             <div class="row-actions">
@@ -976,6 +1325,16 @@
                 <label for="segEndInput">End (s)</label>
                 <input id="segEndInput" class="input mono" type="number" step="0.01" min="0" />
               </div>
+            </div>
+            <hr class="divider" />
+            <div class="section-head">
+              <h2 class="section-title">Scale Selected Span</h2>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm" id="btnScaleDown">0.85× Tighter</button>
+              <button type="button" class="btn btn-sm" id="btnScaleUp">1.18× Wider</button>
+              <button type="button" class="btn btn-sm" id="btnMoveSegLeft">&larr; Swap Left</button>
+              <button type="button" class="btn btn-sm" id="btnMoveSegRight">Swap Right &rarr;</button>
             </div>
           </div>
 
@@ -1027,6 +1386,90 @@
               <button type="button" class="btn btn-sm" id="btnExportRhubarbTsv">Rhubarb .tsv</button>
               <button type="button" class="btn btn-primary btn-sm" id="btnExportPgo">Save Hybrid .pgo</button>
               <button type="button" class="btn btn-sm" id="btnLoadPgoExport">Load .pgo File</button>
+            </div>
+
+            <hr class="divider" />
+            <div class="section-head">
+              <h2 class="section-title">Universal Subtitles</h2>
+              <span class="mono" id="subtitleDetectedBadge" style="font-size:11px;color:var(--text-muted);">Auto-detect</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="subtitleFormatSelect">Export Format</label>
+                <select id="subtitleFormatSelect" class="select" style="min-height:32px;padding:4px 8px;">
+                  <option value="srt">SubRip (.srt)</option>
+                  <option value="vtt">WebVTT (.vtt)</option>
+                  <option value="ass">ASS / SSA (.ass)</option>
+                  <option value="lrc">Lyrics (.lrc)</option>
+                  <option value="sbv">YouTube (.sbv)</option>
+                  <option value="sub">MicroDVD (.sub)</option>
+                  <option value="ttml">TTML / XML (.ttml)</option>
+                  <option value="txt">Plain Transcript (.txt)</option>
+                  <option value="json">JSON Cue List (.json)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" id="btnOpenSubtitleImport" style="min-height:36px;">Import Subtitles</button>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnExportSubtitles">Export Subtitles</button>
+            </div>
+
+            <hr class="divider" />
+            <div class="section-head">
+              <h2 class="section-title">Blink Keyframe Exports</h2>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);" id="manualBlinkCount">0 marks</span>
+            </div>
+            <div class="blink-card">
+              <div class="blink-card-head">
+                <span>Type 1 · Unified (blink)</span>
+                <select id="blinkType1Case" class="select" style="width:auto;min-height:26px;padding:2px 6px;font-size:11px;" aria-label="Type 1 blink output casing">
+                  <option value="blink">blink</option>
+                  <option value="Blink">Blink</option>
+                  <option value="BLINK">BLINK</option>
+                </select>
+              </div>
+              <p class="section-note" style="font-size:11px;">Case-insensitive unified blink baking regardless of capitalization.</p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="blink1Cadence">Cadence (s) <span class="mono" id="valBlink1Cad">3.2</span></label>
+                  <input id="blink1Cadence" type="range" min="1.2" max="8.0" step="0.2" value="3.2" />
+                </div>
+                <div class="field">
+                  <label for="blink1Hold">Hold (f) <span class="mono" id="valBlink1Hold">3</span></label>
+                  <input id="blink1Hold" type="range" min="1" max="8" step="1" value="3" />
+                </div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnExpBlink1Dat">blink .dat</button>
+                <button type="button" class="btn btn-sm" id="btnExpBlink1Tsv">blink .tsv</button>
+                <button type="button" class="btn btn-sm" id="btnExpBlink1Json">blink .json</button>
+              </div>
+            </div>
+            <div class="blink-card">
+              <div class="blink-card-head">
+                <span>Type 2 · Split (blinkL + blinkR)</span>
+              </div>
+              <p class="section-note" style="font-size:11px;">Independent left/right eyelid tracks with natural stagger and wink markers.</p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="blink2Cadence">Cadence (s) <span class="mono" id="valBlink2Cad">3.4</span></label>
+                  <input id="blink2Cadence" type="range" min="1.2" max="8.0" step="0.2" value="3.4" />
+                </div>
+                <div class="field">
+                  <label for="blink2Stagger">Stagger (ms) <span class="mono" id="valBlink2Stag">25</span></label>
+                  <input id="blink2Stagger" type="range" min="0" max="120" step="5" value="25" />
+                </div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnExpBlink2Dat">blinkL+R .dat</button>
+                <button type="button" class="btn btn-sm" id="btnExpBlink2Tsv">blinkL+R .tsv</button>
+                <button type="button" class="btn btn-sm" id="btnExpBlink2Json">blinkL+R .json</button>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm" id="btnClearBlinkMarks">Clear Blink Marks</button>
             </div>
 
             <hr class="divider" />
@@ -1098,19 +1541,57 @@
           <button type="button" class="btn btn-sm btn-toggle" id="btnSnap" aria-pressed="true" title="Toggle magnetic frame snapping">Snap</button>
           <button type="button" class="btn btn-sm" id="btnUndo" title="Undo (Ctrl+Z)" disabled>Undo</button>
           <button type="button" class="btn btn-sm" id="btnRedo" title="Redo (Ctrl+Y)" disabled>Redo</button>
-          <button type="button" class="btn btn-icon" id="btnZoomOut" title="Zoom out (-)" aria-label="Zoom out timeline">&minus;</button>
-          <button type="button" class="btn btn-sm" id="btnZoomFit" title="Fit timeline">Fit</button>
-          <button type="button" class="btn btn-icon" id="btnZoomIn" title="Zoom in (+)" aria-label="Zoom in timeline">+</button>
+        </div>
+      </div>
+      <div class="timeline-subbar" aria-label="Touch timeline tools and zoom">
+        <div class="transport-group">
+          <div class="tool-seg" role="group" aria-label="Timeline tool mode">
+            <button type="button" class="tool-btn" id="toolSelect" aria-pressed="true" title="Select sentence, phrase, word, or viseme to play">Select</button>
+            <button type="button" class="tool-btn" id="toolEdit" aria-pressed="false" title="Edit, resize, scale, and drag-reorder visemes">Edit</button>
+            <button type="button" class="tool-btn" id="toolPan" aria-pressed="false" title="Drag horizontally or vertically to pan timeline">Pan</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnPlaySelection" disabled>Play Selection</button>
+          <button type="button" class="btn btn-sm btn-toggle" id="btnLoopSelection" aria-pressed="false" title="Loop selected range">Loop Sel</button>
+          <button type="button" class="btn btn-sm" id="btnEditShape" disabled title="Open viseme shape picker for selected segment">Edit Shape</button>
+          <button type="button" class="btn btn-sm unit-toggle" id="btnToggleTimeUnit" title="Switch timeline between seconds (s) and frame numbers (f)">s | f</button>
+          <span class="sel-readout" id="selectionReadout">Tap wave to select</span>
+        </div>
+        <div class="transport-group">
+          <div class="zoom-pair" title="Horizontal time zoom (touch or buttons)">
+            <span class="zoom-label">H</span>
+            <button type="button" class="btn btn-sm" id="btnZoomOut" aria-label="Horizontal zoom out" style="min-height:28px;padding:0 8px;">&minus;</button>
+            <input type="range" class="zoom-slider" id="hZoomSlider" min="30" max="700" step="2" value="140" aria-label="Horizontal zoom scale" />
+            <button type="button" class="btn btn-sm" id="btnZoomIn" aria-label="Horizontal zoom in" style="min-height:28px;padding:0 8px;">+</button>
+            <button type="button" class="btn btn-sm" id="btnZoomFit" style="min-height:28px;padding:0 8px;">Fit</button>
+          </div>
+          <div class="zoom-pair" title="Vertical waveform and track height zoom">
+            <span class="zoom-label">V</span>
+            <button type="button" class="btn btn-sm" id="btnVZoomOut" aria-label="Vertical zoom out" style="min-height:28px;padding:0 8px;">&minus;</button>
+            <input type="range" class="zoom-slider" id="vZoomSlider" min="0.65" max="2.2" step="0.05" value="1.0" aria-label="Vertical zoom height" />
+            <button type="button" class="btn btn-sm" id="btnVZoomIn" aria-label="Vertical zoom in" style="min-height:28px;padding:0 8px;">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="bake-banner" id="bakePreviewBanner" role="status" aria-live="polite">
+        <div class="bake-banner-info">
+          <span id="bakeBannerText">Editing locked during Bake Preview</span>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" id="btnPlayBakePreview">Play Full Preview</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnApplyBake">Apply Bake</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnDiscardBake">Discard</button>
         </div>
       </div>
       <div class="timeline-canvas-wrap" id="timelineWrap">
-        <canvas id="timelineCanvas" aria-label="Interactive lip-sync timeline with waveform, phrases, words, and visemes"></canvas>
+        <canvas id="timelineCanvas" aria-label="Interactive unified lip-sync waveform timeline"></canvas>
       </div>
     </section>
   </div>
 
   <!-- Hidden Fallback File Inputs -->
   <input type="file" id="audioFileInput" accept="audio/*" class="sr-only" />
+  <input type="file" id="dubAudioFileInput" accept="audio/*" class="sr-only" />
+  <input type="file" id="subtitleFileInput" accept=".srt,.vtt,.ass,.ssa,.lrc,.sbv,.sub,.ttml,.xml,.txt,.json" class="sr-only" />
   <input type="file" id="pgoFileInput" accept=".pgo,.txt,.json" class="sr-only" />
   <input type="file" id="folderFileInput" webkitdirectory directory multiple class="sr-only" />
 
@@ -1146,6 +1627,109 @@
       <div class="row-actions" style="justify-content:flex-end;">
         <button type="button" class="btn" id="btnCancelReprocess">Cancel</button>
         <button type="button" class="btn btn-primary" id="btnChooseReprocessAudio">Select Audio File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Script Builder Wizard Modal -->
+  <div class="modal-backdrop" id="scriptWizardModal" role="dialog" aria-modal="true" aria-labelledby="scriptWizardTitle">
+    <div class="modal-card modal-wide">
+      <div class="section-head">
+        <h2 class="section-title" id="scriptWizardTitle" style="font-size:16px;">Manual Script Builder Wizard</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseScriptWizard">Close</button>
+      </div>
+      <p class="section-note">Build structured cues using <span class="mono">{character} [s=start-E=end] &lt;effect&gt;</span> syntax. Appends straight into the Unified Main Dialogue.</p>
+      <div class="field-grid">
+        <div class="field">
+          <label for="wizCharSelect">Character</label>
+          <select id="wizCharSelect" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="wizUnitSelect">Timer Format</label>
+          <select id="wizUnitSelect" class="select">
+            <option value="s">Seconds (s=..-E=..)</option>
+            <option value="f">Frames (frame start-end)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wizStartInput">Start</label>
+          <input id="wizStartInput" class="input mono" type="number" step="0.1" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label for="wizEndInput">End</label>
+          <input id="wizEndInput" class="input mono" type="number" step="0.1" min="0.1" value="3.0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Insert Effect Tag (synthesized in TTS, hidden in After Script)</label>
+        <div class="effect-chip-row" id="wizEffectChips"></div>
+      </div>
+      <div class="field">
+        <label for="wizLineInput">Dialogue Line</label>
+        <textarea id="wizLineInput" class="textarea-mono" style="min-height:76px;font-family:var(--font-sans);" placeholder="Type spoken dialogue here…"></textarea>
+      </div>
+      <div class="field">
+        <label>Preview Control Script Line</label>
+        <div class="after-script-box mono" id="wizPreviewLine" style="font-size:11.5px;"></div>
+      </div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" id="btnWizUsePlayhead">Use Playhead</button>
+        <button type="button" class="btn btn-primary" id="btnWizAppend">Append to Main Dialogue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unrecognized Word Breakdown Wizard Modal -->
+  <div class="modal-backdrop" id="wordWizardModal" role="dialog" aria-modal="true" aria-labelledby="wordWizardTitle">
+    <div class="modal-card modal-wide">
+      <div class="section-head">
+        <h2 class="section-title" id="wordWizardTitle" style="font-size:16px;">Word Breakdown Wizard</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseWordWizard">Close</button>
+      </div>
+      <p class="section-note">Words missing from the offline 2,000-word CMU dictionary, built-in lexicon, and IndexedDB cache are listed below. Click visemes to customize and save locally.</p>
+      <div id="wordWizardList" style="display:flex;flex-direction:column;gap:6px;max-height:140px;overflow-y:auto;"></div>
+      <div class="field">
+        <label for="wizWordInput">Custom Word</label>
+        <input id="wizWordInput" class="input mono" type="text" placeholder="e.g. papagayo or xylophone" />
+      </div>
+      <div class="field">
+        <label>Viseme Sequence (click token to remove)</label>
+        <div class="wizard-seq-bar" id="wizWordSeqBar"></div>
+      </div>
+      <div class="wizard-viseme-grid" id="wizWordVisemeGrid"></div>
+      <div class="row-actions" style="justify-content:space-between;">
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" id="btnWizGuessG2p">Auto G2P Guess</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnWizClearSeq">Clear</button>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" id="btnWizClearSaved">Reset Saved</button>
+          <button type="button" class="btn btn-primary" id="btnWizSaveWord">Save Word &amp; Re-align</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Subtitle Import / Export Transposer Modal -->
+  <div class="modal-backdrop" id="subtitleImportModal" role="dialog" aria-modal="true" aria-labelledby="subtitleImportTitle">
+    <div class="modal-card modal-wide">
+      <div class="section-head">
+        <h2 class="section-title" id="subtitleImportTitle" style="font-size:16px;">Universal Subtitle Importer</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseSubtitleImport">Close</button>
+      </div>
+      <p class="section-note">Supports SRT, WebVTT, ASS/SSA, LRC, SBV, MicroDVD (.sub), TTML/XML, Plain Transcript (.txt), and JSON Cue Lists. Auto-detects format, speakers, timestamps, and inline &lt;effect&gt; tags.</p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-sm" id="btnPickSubtitleFile">Choose Subtitle File</button>
+        <span class="mono" id="subModalDetectLabel" style="font-size:11px;color:var(--teal);">Detected: Waiting for input</span>
+      </div>
+      <textarea id="subtitlePasteInput" class="textarea-mono" style="min-height:150px;" placeholder="Paste SRT, VTT, ASS, LRC, SBV, MicroDVD, TTML, TXT, or JSON here…"></textarea>
+      <div class="field">
+        <label>Transposed Control Script Preview</label>
+        <div class="after-script-box mono" id="subModalPreview" style="font-size:11px;max-height:110px;">Paste or load a file to preview transposed cues.</div>
+      </div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnCancelSubtitleImport">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnApplySubtitleImport">Import &amp; Transpose</button>
       </div>
     </div>
   </div>
@@ -1259,27 +1843,63 @@
     dedupExport: true,
     activeCharacterId: "char_alex",
     selectedSegment: null, // { charId, index }
-    timelineZoom: 140, // pixels per second
+    timelineTool: "select", // "select" | "edit" | "pan"
+    selectionRange: null, // { kind, charId, id, start, end, label }
+    playSelectionLoop: false,
+    playingSelectionOnly: false,
+    timelineZoom: 140, // horizontal pixels per second
+    timelineVZoom: 1.0, // vertical waveform & track height zoom (0.65..2.2)
     timelineScrollX: 0,
+    timelineScrollY: 0,
     characters: [],
     sentences: [], // [{ id, charId, start, end, text, phrases: [{ id, start, end, text, words: [{ id, start, end, text }] }] }]
     waveformPeaks: new Float32Array(0),
     sampleAssets: { status: "idle", mouths: {}, heads: {}, blinks: {}, scanReport: null },
     cmuLoadedCount: 0,
+    sessionAudio: null, // { active, sourceName, wavBlob, objectUrl, bytes, sampleRate, bakedAt, charId }
+    voiceMod: { preset: "natural", speed: 1.0, pitchSt: 0, formant: 1.0, modDepth: 0, drive: 0 },
+    blinkConfig: { type1Cadence: 3.2, type1HoldFrames: 3, type1Case: "blink", type2Cadence: 3.4, type2HoldFrames: 3, type2StaggerMs: 25 },
+    manualBlinks: [], // [{ id, charId, time, kind: "both"|"left"|"right", holdFrames }]
+    timeDisplayUnit: "s", // "s" | "f"
+    controlScriptText: "",
+    scriptCues: [], // [{ id, charName, charId, start, end, text, effects: [{ tag, ratio }] }]
+    customWordLexicon: {}, // { [word]: number[] } persisted in localStorage
+    unrecognizedWords: [], // [{ word, g2pGuess, count }]
+    pendingBake: null, // { active, mode, origBuffer, origDuration, origSentences, origVisemes, previewBuffer, startSec, endSec, label }
+    ttsStartTime: 0,
+    ttsInsertText: "",
+    dubAudioBuffer: null,
+    dubAudioName: "",
+    subtitleFormat: "srt",
+    subtitleDetectedFormat: "none",
     history: [],
     future: []
   };
+
+  const CUSTOM_WORDS_KEY = "lip_sync_custom_words_v1";
+  try {
+    const saved = localStorage.getItem(CUSTOM_WORDS_KEY);
+    if (saved) STATE.customWordLexicon = JSON.parse(saved) || {};
+  } catch (_) {}
 
   const MAX_HISTORY = 40;
   let _idSeq = 1;
   const uid = (prefix = "id") => `${prefix}_${Date.now().toString(36)}_${(_idSeq++).toString(36)}`;
   const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
   const quantizeIntensity = (v) => clamp(Math.round(v * 5) / 5, 0.2, 2.0);
+  const formatUnit = (sec, unit = STATE.timeDisplayUnit) => {
+    const s = Math.max(0, Number(sec) || 0);
+    if (unit === "f") return `f${Math.round(s * STATE.fps)}`;
+    return `${s.toFixed(2)}s`;
+  };
   const formatTime = (sec) => {
     const s = Math.max(0, sec);
     const m = Math.floor(s / 60);
     const rem = s - m * 60;
     const frame = Math.floor(s * STATE.fps);
+    if (STATE.timeDisplayUnit === "f") {
+      return `F${String(frame).padStart(4, "0")} · ${String(m).padStart(2, "0")}:${rem.toFixed(2).padStart(5, "0")}`;
+    }
     return `${String(m).padStart(2, "0")}:${rem.toFixed(3).padStart(6, "0")} · F${String(frame).padStart(3, "0")}`;
   };
 
@@ -1741,22 +2361,75 @@
     return out.length ? out : [9];
   }
 
+  const CMU_OFFLINE_RAW = "a:1,able:187,about:1837,above:1816,accept:199287,accord:199397,achieve:1926,across:199399,act:197,action:197237,active:19726,actual:197417,add:177,address:1779299,admit:17827,adopt:17387,adult:17477,affect:166297,afford:166397,afraid:16917,after:1672,afternoon:1672747,again:1917,against:191797,age:19,agency:192792,agent:19277,agree:1992,ahead:1927,aid:17,aim:18,air:19,album:17848,alex:17299,alive:1726,all:37,allow:1773,almost:178397,alone:1737,along:1739,already:179272,also:3793,alter:17729,always:17519,amazing:181929,among:1839,amount:18377,an:17,analysis:17172929,ancient:179277,and:177,anger:1929,angle:197,angry:1992,animal:172817,animate:171827,animation:17182917,announce:177379,annual:177417,another:173729,answer:1792,anticipate:177292817,any:272,anybody:1728372,anyone:17237,anything:272729,anywhere:172529,apart:18197,apparent:18819277,appeal:18827,appear:18829,apply:18872,appoint:188377,appreciate:188929217,approach:188939,appropriate:1889389217,approval:18893617,approve:188936,are:19,area:192,argue:1994,argument:19948277,arise:1929,arm:198,army:1982,around:19377,arrange:19919,arrangement:1991928277,arrest:199297,arrival:1992617,arrive:19926,art:197,article:197297,artist:197297,as:19,aside:1927,ask:199,asleep:19728,aspect:198297,assert:199297,assess:199299,asset:19927,assist:199297,associate:19939217,assume:19948,assure:19949,at:17,athlete:17727,atmosphere:17839629,attach:17719,attack:17719,attempt:1772887,attend:177277,attention:177277237,attitude:1772747,attract:1779197,attribute:17792847,audience:17279,audio:3723,author:1739,authority:1739272,auto:173,available:1617187,average:162919,avoid:1637,award:15197,aware:1519,away:151,awful:15647,baby:8182,back:819,background:81999377,bad:817,bag:819,bake:819,balance:817179,ball:8177,ban:817,band:8177,bank:8179,bar:819,bare:819,barely:819272,barrel:819927,base:819,basic:81929,basis:81929,basket:819927,bat:817,bathroom:817948,battery:8177292,battle:81777,bay:81,be:82,beach:829,beam:828,bean:827,bear:829,beat:827,beautiful:89471617,beauty:89472,because:82939,become:82938,bed:827,bedroom:827948,been:827,beer:829,before:82639,begin:82927,beginning:82927729,behavior:82916239,behind:829277,being:8229,belief:82726,believe:82726,bell:8277,belong:82739,below:8273,belt:8277,bench:8279,bend:8277,beneath:82727,benefit:8272627,beside:82927,best:8297,bet:827,better:827729,between:827527,beyond:822377,bicycle:829297,big:829,bike:829,bill:8277,billion:8277237,bind:8277,biology:8237392,bird:8297,birth:8297,bit:827,bite:827,black:8719,blade:8717,blame:8718,blank:87179,blanket:8717927,blast:87197,blend:87277,bless:87299,blind:87277,blink:87299,blinking:8729929,blinks:872999,block:8739,blond:87377,blood:8717,blow:873,blue:874,board:8397,boat:837,body:8372,boil:837,bold:8377,bomb:818,bond:8377,bone:837,bonus:83749,book:849,boom:848,boot:847,border:839729,born:8397,borrow:83993,boss:8399,both:837,bother:83729,bottle:83777,bottom:837738,bound:8377,boundary:8377192,bow:83,bowl:837,box:839,boy:83,brain:8917,branch:89179,brand:89177,brave:8916,bread:8927,break:8929,breakfast:89296197,breast:89297,breath:8927,breathe:8927,brick:8929,bridge:8929,brief:8926,bright:8917,brilliant:892772177,bring:8929,broad:8937,broken:893927,brother:893729,brown:8937,brush:8949,bubble:84887,bucket:84927,budget:8497,bug:849,build:8277,building:8427729,built:8277,bullet:847727,bunch:8479,burden:849727,burn:8497,burst:84997,bury:8492,bus:849,bush:849,business:829719,busy:8292,but:817,butter:847729,button:847737,buy:81,buyer:84229,by:81,cabin:91827,cable:9187,cake:919,calculate:91794717,call:9177,calm:918,camera:918291,camp:9188,campaign:918817,campus:918849,can:917,cancel:917927,cancer:917929,candidate:91772717,cap:918,capability:9181827272,capable:918187,capacity:91819272,capital:9182717,captain:918717,capture:918749,car:919,carbon:919837,card:9197,care:919,career:91929,careful:9192647,cargo:91993,carpet:919827,carrier:919929,carry:91992,cart:9197,carve:9196,case:919,cash:919,cast:9197,castle:91917,casual:919417,cat:917,catalog:9171739,catch:919,category:91729392,cause:919,ceiling:92729,celebrate:92728917,celebration:92728917237,cell:9277,center:927729,central:9277917,century:9277492,ceremony:92928372,certain:929717,chain:917,chair:919,chairman:919817,chalk:939,challenge:917729,chamber:918829,champion:9188237,chance:9179,change:919,channel:917727,chaos:9219,chapter:918729,character:9292972,charge:9199,charity:919272,charm:9198,chart:9197,chase:919,cheap:928,cheat:927,check:929,cheek:929,cheer:929,cheese:929,chef:926,chemical:9282917,chest:9297,chicken:92927,chief:926,child:9277,childhood:927747,chip:928,chocolate:9393717,choice:939,choir:9512,choose:949,chorus:93949,church:9499,cigarette:92919277,circle:92997,circuit:9299427,circumstance:92994897179,cite:927,citizen:9272927,city:9272,civil:92627,claim:9718,clarity:9719272,class:97199,classic:9719929,classroom:97199948,clean:9727,clear:9729,clerk:97299,clever:972629,click:9729,client:97277,cliff:97266,climate:972817,climb:9718,clinic:972729,clock:9739,close:9739,closed:973927,closely:9739272,closer:973929,closest:9739297,cloth:9737,clothes:973729,cloud:9737,club:9748,clue:974,cluster:9749729,coach:939,coal:937,coast:9397,coat:937,code:937,coffee:93662,coin:937,cold:9377,collapse:9377189,collar:937719,collect:9377297,collection:9377297237,college:937729,colonel:92717,color:93739,column:937487,comb:938,combat:938817,combination:93882717237,combine:938827,come:918,comedy:938272,comfort:9386397,comfortable:9386397187,command:9388177,comment:9388277,commercial:9388299217,commission:9388299237,commit:938827,commitment:9388278277,committee:93882772,common:938837,communicate:9388472917,community:938847272,company:9388172,compare:938819,comparison:9388192937,compete:938827,competition:93882727237,competitive:9388272726,complain:9388717,complaint:93887177,complete:9388727,complex:9388729,component:938837277,compose:938839,composition:93883927237,comprehensive:938892927926,computer:93884729,concentrate:9379277917,concept:9379287,concern:9379297,concert:9379297,conclude:9379747,conclusion:9379749237,concrete:9379927,condition:937727237,conduct:9377497,conference:937629279,confidence:937627279,confident:937627277,confirm:9376298,conflict:93767297,confront:93769377,confuse:937649,connect:9377297,connection:9377297237,conscious:93799239,consensus:937927949,consequence:937925279,conservative:93792961726,consider:93792729,consideration:9379272917237,consist:9379297,consistent:9379297277,constant:93797177,constitute:937972747,construct:937979497,construction:937979497237,consult:9379477,consume:937948,consumer:93794829,contact:9377197,contain:937717,container:93771729,contemporary:937728839192,content:9377277,contest:9377297,context:9377297,continue:9377274,contract:93779197,contrast:93779197,contribute:937792847,contribution:937792847237,control:9377937,controversial:9377936299217,convention:9376277237,conversation:937629917237,convert:9376297,convince:9376279,cook:949,cookie:9492,cool:947,cooperate:9482917,coordinate:93972717,cop:938,cope:938,copy:9382,core:939,corn:9397,corner:939729,corporate:93983917,corporation:93983917237,correct:9399297,cost:9397,cottage:937719,cotton:937737,couch:939,cough:936,could:947,council:937927,counsel:937927,count:9377,counter:937729,country:937792,county:93772,couple:9387,courage:93919,course:9399,court:9397,cousin:93927,cover:93629,cow:93,crack:9919,craft:99167,crash:9919,crazy:99192,cream:9928,create:9927,creation:9927237,creative:992726,creature:992749,credit:992727,crew:9925,crime:9928,criminal:99282717,crisis:992929,crisp:99298,criteria:99272921,critic:992729,critical:99272917,crop:9938,cross:99399,crowd:9937,crown:9937,crucial:9949217,cruel:99427,crush:9949,cry:991,crystal:9929717,cultural:94774917,culture:947749,cup:948,cure:949,curious:949239,current:9499277,currently:949927772,curriculum:9499294748,curtain:949717,curve:9496,custom:949738,customer:94973829,cut:947,cute:947,cycle:9297,dad:717,daily:7172,damage:71819,dance:7179,danger:71929,dangerous:7192939,dare:719,dark:7199,darkness:7197299,data:7171,date:717,daughter:7199729,dawn:7157,day:72,dead:727,deadline:727727,deal:727,dealer:72729,dear:729,death:727,debate:72817,debt:727,decade:72917,decide:72927,decision:72929237,deck:729,declare:729719,decline:729727,decorate:7293917,decrease:729929,deep:728,deeply:72872,deer:729,defeat:72627,defend:726277,defendant:726277177,defense:726279,defensive:72627926,deficit:7262927,define:72627,definitely:7262727272,definition:7262727237,degree:72992,delay:7271,deliver:7272629,delivery:72726292,demand:728177,democracy:728399192,democrat:72839917,democratic:7283991729,demonstrate:7283797917,deny:7272,department:7281978277,depend:728277,dependent:728277277,depending:72827729,depict:728297,depression:7289299237,depth:7287,deputy:728472,derive:72926,describe:7299928,description:72999287237,desert:729297,deserve:729296,design:72927,designer:7292729,desire:72929,desk:7299,desperate:72982917,despite:729827,destroy:729793,destruction:72979497237,detail:72717,detailed:7271727,detect:727297,determine:72729827,develop:7262738,developing:726273829,device:72629,devote:72637,dialogue:7217394,diamond:7218377,diary:72192,dictate:729717,did:727,die:72,diet:727,differ:726629,difference:726629279,different:726629277,differently:72662927772,difficult:726629477,difficulty:7266294772,dig:729,digital:7292717,dignity:727272,dimension:728279237,dining:72729,dinner:727729,direct:729297,direction:729297237,directly:72929772,director:72929739,dirt:7297,dirty:72972,disagree:7291992,disappear:72918829,disaster:72919729,disc:7299,discipline:729928727,discourse:7299399,discover:72993629,discovery:729936292,discriminate:72999282717,discuss:7299499,discussion:7299499237,disease:72929,dish:729,disk:7299,dismiss:7298299,disorder:72939729,display:729871,dispute:729847,distance:7297179,distant:7297177,distinct:72972797,distinction:72972797237,distinguish:729729429,distribute:729792847,distribution:729792847237,district:72979297,disturb:7297498,diverse:726299,diversity:726299272,divide:72627,division:72629237,divorce:726399,do:74,doctor:739739,document:73948277,does:719,dog:739,dollar:737719,domain:73817,domestic:73829729,dominant:73827177,dominate:7382717,donate:73717,donation:73717237,done:717,door:739,double:7387,doubt:737,down:737,downtown:737737,dozen:73927,draft:79167,drag:7919,drama:79181,dramatic:79181729,dramatically:791817291772,draw:7915,drawer:791529,drawing:791529,dream:7928,dress:79299,drift:79267,drink:79279,drive:7926,driver:792629,drop:7938,drought:793997,drug:7949,drum:7948,dry:791,dubbing:71829,duck:749,due:74,dull:7477,during:74929,dust:7497,duty:7472,dying:7229,each:29,eager:2929,ear:29,early:272,earn:297,earnings:297299,earth:27,ease:29,easily:29272,east:297,eastern:297297,easy:292,eat:27,echo:293,economic:29373829,economics:293738299,economist:293738297,economy:2937382,edge:29,edition:2727237,editor:272739,educate:274917,education:274917237,educational:27491723717,educator:27491739,effect:266297,effective:26629726,effectively:26629726272,efficiency:266292792,efficient:26629277,effort:266397,egg:299,eight:27,either:272,elaborate:27183917,elbow:2783,elder:27729,elect:27297,election:27297237,electric:27297929,electricity:27297929272,electronic:2729793729,element:2728277,elementary:2728277192,elephant:2726177,elevator:27261739,eliminate:27282717,elite:2727,else:279,elsewhere:2792529,email:2817,embrace:288919,emerge:28299,emergency:282992792,emission:28299237,emotion:2837237,emotional:283723717,emphasis:2861929,emphasize:2861929,employ:28873,employee:288732,employer:2887329,employment:288738277,empty:28872,enable:27187,encounter:27937729,encourage:2793919,end:277,enemy:27282,energy:272992,enforce:276399,engage:2919,engine:2927,engineer:292729,engineering:29272929,enhance:279179,enjoy:2793,enormous:2739839,enough:2716,ensure:27949,enter:27729,enterprise:277298929,entertainment:277297178277,entire:27729,entirely:27729272,entrance:2779179,entry:27792,environment:27629378277,environmental:2762937827717,episode:282937,equal:2517,equally:251772,equip:2528,equipment:25288277,era:291,error:29939,escape:29918,especially:2982921772,essay:2991,essential:299277217,essentially:29927721772,establish:29718729,estate:29717,estimate:2972817,ethic:2729,ethical:272917,ethnic:27729,evaluate:2617417,evaluation:2617417237,even:2617,evening:26729,event:26277,eventually:2627741772,ever:2629,every:26292,everybody:262928372,everyday:2629271,everyone:2692517,everything:2692729,everywhere:26292529,evidence:2627279,evil:2627,evolution:263747237,evolve:26376,exact:29197,exactly:2919772,exam:2918,examination:29182717237,example:291887,exceed:29927,excellent:299277277,except:299287,exception:299287237,exchange:29919,excite:29927,exciting:2992729,exclude:299747,excuse:29949,execute:292947,executive:29294726,exercise:2929929,exhibit:2992827,exhibition:2992827237,exist:29297,existence:29297279,existing:2929729,exit:2927,expand:298177,expansion:298179237,expect:298297,expectation:29829717237,expense:298279,expensive:29827926,experience:29829279,experiment:2982928277,expert:298297,explain:298717,explanation:29871717237,explode:298737,explore:298739,explosion:298739237,export:2998397,expose:29839,exposure:2983949,express:2989299,expression:2989299237,extend:297277,extension:297279237,extensive:29727926,extent:297277,external:29729717,extra:29791,extraordinary:2979139727192,extreme:297928,extremely:297928272,eye:1,eyes:19,fabric:618929,face:619,facility:61927272,fact:6197,factor:619739,factory:6197392,faculty:6194772,fade:617,fail:617,failure:61749,faint:6177,fair:619,fairly:61972,faith:617,fall:6177,false:6179,familiar:61827219,family:618272,famous:61839,fan:617,fancy:61792,fantastic:617719729,far:619,farm:6198,farmer:619829,fashion:619237,fast:6197,fat:617,fate:617,father:61729,fault:6177,favor:61639,favorite:6163927,fear:629,feature:62749,federal:6272917,fee:62,feed:627,feedback:627819,feel:627,feeling:62729,fellow:62773,female:62817,fence:6279,festival:62972617,fever:62629,few:625,fiber:62829,fiction:6297237,field:6277,fifteen:626727,fifth:6267,fifty:62672,fight:617,fighter:61729,figure:62949,file:627,fill:6277,film:6278,final:62717,finally:6271772,finance:627179,financial:627179217,find:6277,finding:627729,fine:627,finger:62929,finish:62729,fire:629,firm:6298,first:6297,fish:629,fishing:62929,fit:627,fitness:6277299,five:626,fix:629,flag:6719,flame:6718,flash:6719,flat:6717,flavor:671639,flee:672,flesh:6729,flexible:6729287,flight:6717,float:6737,flood:6717,floor:6739,flow:673,flower:67329,fluid:67427,fly:671,focus:63949,fold:6377,folk:6379,follow:63773,following:6377329,food:647,foot:647,football:6478177,for:639,force:6399,forecast:63929197,foreign:63927,forest:639297,forever:6392629,forget:639927,forgive:639926,fork:6399,form:6398,formal:639817,formant:6398177,format:639817,formation:639817237,former:639829,formula:6398471,forth:6397,fortune:639747,forward:6395197,found:6377,foundation:637717237,founder:637729,four:639,fourth:6397,frame:6918,framework:691825399,frank:69179,free:692,freedom:692738,freeze:6929,french:69279,frequent:6925277,frequently:692527772,fresh:6929,friend:69277,friendly:6927772,friends:692779,friendship:69277928,from:6918,front:69377,fruit:6947,frustrate:69497917,fry:691,fuel:6427,full:6477,fully:64772,fun:647,function:64797237,fund:6477,fundamental:64771827717,funding:647729,funny:64772,furniture:64972749,furthermore:649729839,future:64749,gain:917,galaxy:917192,gallery:9177292,game:918,gang:919,gap:918,garage:91919,garden:919727,garlic:919729,gas:919,gate:917,gather:91729,gay:91,gaze:919,gear:929,gender:927729,gene:927,general:9272917,generally:927291772,generate:9272917,generation:9272917237,genetic:9272729,genius:927249,genre:9279,gentle:92777,gentleman:927772817,gently:927772,genuine:927427,gesture:929749,get:927,ghost:9397,giant:92177,gift:9267,gifted:926727,girl:9297,girlfriend:929769277,give:926,given:92627,glad:9717,glance:97179,glass:97199,globe:9738,glove:9716,glow:973,go:93,goal:937,god:937,going:9329,gold:9377,golden:937727,golf:9376,gone:937,good:947,goose:949,grab:9918,grace:9919,grade:9917,gradually:991741772,graduate:9917417,grain:9917,grand:99177,grandfather:9917761729,grandmother:9917783729,grant:99177,grass:99199,grateful:99172647,grave:9916,gray:991,great:9927,greatest:9927297,green:9927,greet:9927,grief:9926,grill:99277,grin:9927,grip:9928,grocery:9939292,ground:99377,group:9938,grow:993,growing:99329,growth:9937,guarantee:94191772,guard:94197,guess:94299,guest:94297,guide:9427,guideline:94272727,guilt:9277,guilty:942772,guitar:92719,gun:947,guy:91,habit:91827,habitat:9182717,hair:919,half:916,hall:9177,hand:9177,handful:9177647,handle:91777,hang:919,happen:918827,happy:91882,harbor:919839,hard:9197,hardly:919772,hardware:9197519,harm:9198,harvest:9196297,hat:917,hate:917,have:916,hazard:919197,he:92,head:927,headline:927727,headquarters:9275197299,health:9277,healthy:92772,hear:929,heard:927,hearing:92929,heart:9197,heat:927,heaven:92627,heavily:926272,heavy:9262,heel:927,height:917,helicopter:9272938729,helium:927218,hell:9277,hello:9173,help:9278,helpful:9278647,her:92,here:929,heritage:9292719,hero:9293,herself:9299276,hey:922,hide:927,high:91,highlight:91717,highly:9172,highway:9151,hill:9277,him:928,himself:9289276,hip:928,hire:929,his:929,historian:929739217,historic:92973929,historical:9297392917,history:9297392,hit:927,hold:9377,hole:937,holiday:937271,holy:9372,home:938,homeless:93827299,honest:17197,honey:93722,honor:93739,hook:949,hope:938,horizon:9392937,hormone:939837,horror:939939,horse:9399,hospital:93982717,host:9397,hot:937,hotel:93727,hour:32,hours:329,house:939,household:93929377,housing:93929,how:93,however:932629,huge:949,human:94817,humor:94839,hundred:9477927,hungry:94992,hunt:9477,hunter:947729,hurry:94992,hurt:9497,husband:9498177,hypothesis:928372929,i:1,ice:29,idea:272,ideal:2727,identification:27277262917237,identify:27277262,identity:27277272,ideology:27237392,if:26,ignore:2739,ill:277,illegal:2772917,illness:2777299,illustrate:277497917,image:2819,imagination:28192717237,imagine:281927,immediate:28827217,immediately:28827217272,immigrant:288299177,immigration:28829917237,impact:288197,implement:288728277,implication:28872917237,imply:28872,import:288397,importance:288397179,important:288397177,impose:28839,impossible:288399287,impress:2889299,impression:2889299237,impressive:288929926,improve:288936,improvement:28893628277,impulse:288479,in:27,inch:279,incident:27927277,include:279747,including:27974729,income:27938,incorporate:2793983917,increase:279929,incredible:279927287,indeed:27727,independence:27728277279,independent:27728277277,index:27729,indicate:2772917,indication:2772917237,individual:2772627417,industrial:2774979217,industry:27749792,infant:276177,infection:276297237,inflation:276717237,influence:27674279,inform:276398,information:27639817237,ingredient:29927277,initial:2727217,initially:272721772,initiative:272721726,injure:27949,injury:279492,inner:27729,innocent:27739277,inquiry:275292,inside:27927,insight:27917,insist:279297,inspire:279829,install:2797177,instance:2797179,instead:279727,institution:27972747237,institutional:2797274723717,instruction:27979497237,instructor:2797949739,instrument:2797948277,insurance:27949179,intellectual:277277297417,intelligence:27727729279,intend:277277,intense:277279,intensity:277279272,intention:277277237,interaction:27729197237,interest:27729297,interested:2772929727,interesting:2772929729,internal:27729717,international:2772971723717,internet:27729727,interpret:277298927,interpretation:27729892717237,intervention:277296277237,interview:27729625,into:2774,introduce:27793749,introduction:277937497237,invade:27617,invasion:27619237,invest:276297,investigate:2762972917,investigation:2762972917237,investigator:276297291739,investment:2762978277,investor:27629739,invite:27627,involve:276376,involved:27637627,involvement:27637628277,iron:2937,is:29,island:17177,isolate:293717,issue:2994,it:27,item:2728,its:279,itself:279276,jacket:91927,jail:917,jam:918,jar:919,jaw:915,jazz:9199,jeans:9279,jet:927,jewel:92527,job:938,join:937,joint:9377,joke:939,journal:939717,journalist:939717297,journey:939722,joy:93,judge:949,judgment:94798277,juice:949,jump:9488,junior:947239,juno:9473,jury:9492,just:9197,justice:949729,justify:9497262,keep:928,key:922,kick:929,kid:927,kill:9277,killer:927729,kind:9277,king:929,kingdom:929738,kiss:9299,kitchen:92927,knee:72,knife:716,knight:717,knock:719,knot:717,know:73,knowledge:73729,lab:718,label:71827,labor:71839,laboratory:7183917392,lack:719,ladder:717729,lady:7172,lake:719,lamb:718,lamp:7188,land:7177,landing:717729,landscape:71779918,language:719419,lap:718,large:7199,largely:7199272,last:7197,late:717,later:71729,latter:717729,laugh:716,launch:7179,laundry:717792,law:715,lawn:7157,lawsuit:7159427,lawyer:715229,lay:71,layer:7129,lazy:7192,lead:727,leader:72729,leadership:72729928,leading:72729,leaf:726,league:7294,lean:727,learn:727,learning:729729,least:7297,leather:72729,leave:726,lecture:729749,left:7267,leg:729,legacy:729192,legal:72917,legend:729277,legislation:72929717237,legitimate:729272817,lemon:72837,length:7297,lens:7279,less:7299,lesson:729937,let:727,letter:727729,level:72627,liberal:7282917,library:7289192,license:729279,lid:727,lie:72,life:726,lifestyle:72629727,lifetime:7262728,lift:7267,light:717,like:719,likely:729272,limit:72827,limitation:7282717237,limited:7282727,line:727,link:7279,lion:7237,lip:728,lips:7289,liquid:72527,list:7297,listen:72917,literally:727291772,literary:72729192,literature:727291749,little:72777,live:726,living:72629,load:737,loan:737,local:73917,locate:73917,location:73917237,lock:739,log:739,logic:73929,logical:7392917,lonely:737272,long:739,look:749,loop:748,loose:749,lord:7397,lose:739,loss:7399,lost:7397,lot:737,loud:737,lounge:739,love:716,lovely:736272,lover:73629,low:73,lower:7329,luck:749,lucky:7492,lunch:7479,lung:749,luxury:749492,machine:81927,mad:817,made:827,magazine:8191927,magic:81929,magnetic:8172729,mail:817,main:817,mainly:81772,maintain:817717,maintenance:817727179,major:81939,majority:81939272,make:829,maker:81929,makeup:819248,male:817,mall:8177,man:817,manage:81719,management:8171928277,manager:8171929,manner:817729,manufacturer:817461974929,manufacturing:817461974929,many:8272,map:818,margin:819927,mark:8199,market:819927,marketing:81992729,marriage:8199219,married:819927,marry:81992,mask:8199,mass:8199,massive:819926,master:819729,match:819,mate:817,material:81729217,math:817,matter:817729,max:819,maximum:8192848,maya:811,maybe:818,mayor:8139,me:82,meal:827,mean:827,meaning:82729,measure:8292,meat:827,mechanism:82917298,media:82721,medical:8272917,medication:8272917237,medicine:8272927,medium:827248,meet:827,meeting:82729,melody:827372,melt:8277,member:828829,membership:828829928,memory:828392,mental:827717,mention:8277237,menu:8274,merchant:8299177,mere:829,merely:829272,merge:8299,merit:82927,mess:8299,message:829919,metal:82717,meter:82729,method:82737,middle:82777,midnight:827717,might:817,mild:8277,military:82727192,milk:8279,mill:8277,million:8277237,mind:8277,mine:827,mineral:8272917,minimal:8272817,minimize:8272829,minimum:8272848,minister:82729729,minor:82739,minority:82739272,minute:82747,miracle:829197,mirror:829939,miss:8299,missile:829927,mission:8299237,mistake:829719,mix:829,mixture:829749,mob:838,mode:837,model:83727,moderate:8372917,modern:837297,modest:837297,modify:837262,moho:8393,mom:838,moment:838277,money:83722,monitor:8372739,monkey:837922,month:8377,monthly:837772,mood:847,moon:847,moral:83917,more:839,moreover:83923629,morning:839729,mortgage:8397919,most:8397,mostly:839772,mother:83729,motion:837237,motivate:8372617,motivation:8372617237,motor:83739,mount:8377,mountain:837717,mouse:839,mouth:837,mouths:8379,move:846,movement:83628277,movie:8362,much:849,multiple:8477287,murder:849729,muscle:84997,museum:849248,music:84929,musical:8492917,musician:84929217,must:8497,mutual:847417,my:81,myself:829276,mystery:8297292,myth:827,nail:717,naked:71927,name:718,narrative:71991726,narrow:71993,nation:717237,national:71723717,native:71726,natural:7174917,naturally:717491772,nature:71749,near:729,nearby:72982,nearly:72972,neat:727,necessary:729299192,neck:729,need:727,negative:7291726,negotiate:72937217,negotiation:72937217237,neighbor:7299839,neighborhood:7299839947,neither:7272,nerve:7296,nervous:729639,nest:7297,net:727,network:7275399,neutral:7247917,never:72629,nevertheless:72629727299,new:74,newly:72572,news:7259,newspaper:725981829,next:7297,nice:729,night:717,nine:727,no:73,nobody:738372,nod:737,noise:739,nomination:7382717237,none:737,nonetheless:7372727299,noon:747,nor:739,normal:739817,normally:73981772,north:7397,northern:7397297,nose:739,not:717,note:737,notebook:7372849,nothing:71729,notice:73729,notion:737237,novel:73627,now:73,nowhere:73929,nuclear:749729,number:748829,numerous:7482939,nurse:7499,nut:747,oak:39,obey:3822,object:389297,objective:38929726,obligation:3872917237,observation:38929617237,observe:389296,observer:38929629,obtain:38717,obvious:386239,obviously:38623972,occasion:39919237,occasionally:399192371772,occupation:3994817237,occupy:399482,occur:39949,ocean:3917,odd:377,odds:3779,of:16,off:366,offense:366279,offensive:36627926,offer:36629,office:36629,officer:3662929,official:36629217,often:3617,oil:37,okay:391,old:377,olympic:3728829,omit:3827,on:17,once:379,one:517,ongoing:3939,onion:37237,online:37727,only:3772,onto:3773,open:3827,opening:382729,operate:382917,operating:38291729,operation:382917237,operator:38291739,opinion:3827237,opponent:38837277,opportunity:38839747272,oppose:38839,opposite:3883927,opposition:3883927237,option:387237,or:39,orange:3919,orbit:39827,order:39729,ordinary:39727192,other:172,our:32,out:37,over:362,palm:818,papagayo:8181913,pear:829,people:82817,phone:637,photo:6373,phrase:6929,phrases:692929,piece:829,pitch:829,pleasure:87292,poor:849,pour:839,project:8919297,prove:8946,queue:994,radio:92723,ready:9272,receipt:92927,receive:92926,rhubarb:948198,right:917,robot:93817,rough:916,said:927,salmon:91817,sam:918,say:92,says:929,schedule:992947,school:9947,search:929,see:92,sentence:9277179,sentences:927717929,she:92,shield:9277,should:947,shoulder:93772,sight:917,sky:991,so:93,some:918,something:918729,soul:937,source:9399,speed:9827,spread:98927,steady:97272,steak:9729,studio:974723,subtle:91717,sugar:9492,suit:947,sure:949,swear:9529,sync:9299,take:729,talk:739,tempo:72883,than:717,that:717,the:71,their:729,them:728,then:727,there:729,these:729,they:72,think:7299,this:729,though:73,thought:737,thread:7927,through:794,thumb:718,time:718,timeline:718717,to:74,tomb:748,tough:716,treasure:79292,try:791,two:74,up:18,us:19,use:949,vehicle:6292917,very:6292,video:62723,viseme:61928,visemes:619289,voice:639,voices:63929,walk:539,want:5177,was:519,water:5372,waveform:5266398,way:52,we:52,wealth:5277,wear:529,weather:5272,weight:527,weird:5297,welcome:527918,well:527,were:52,what:517,when:527,which:529,who:94,why:51,will:527,with:527,woman:54817,women:52827,word:527,words:5279,work:529,world:5277,would:547,year:929,you:94,your:939";
+  let _cmuOfflineMap = null;
+  function getOfflineCmuMap() {
+    if (_cmuOfflineMap) return _cmuOfflineMap;
+    _cmuOfflineMap = new Map();
+    if (CMU_OFFLINE_RAW && CMU_OFFLINE_RAW !== "__CMU_2000_DATA__") {
+      for (const pair of CMU_OFFLINE_RAW.split(",")) {
+        const idx = pair.indexOf(":");
+        if (idx > 0) {
+          const w = pair.slice(0, idx);
+          const digits = pair.slice(idx + 1);
+          const arr = [];
+          for (let i = 0; i < digits.length; i++) arr.push(Number(digits[i]));
+          _cmuOfflineMap.set(w, arr);
+        }
+      }
+    }
+    return _cmuOfflineMap;
+  }
+
+  function saveCustomWordLexicon() {
+    try {
+      localStorage.setItem(CUSTOM_WORDS_KEY, JSON.stringify(STATE.customWordLexicon));
+    } catch (_) {}
+  }
+
+  function lookupWordVisemes(word) {
+    const clean = String(word || "").toLowerCase().replace(/[^a-z']/g, "");
+    if (!clean) return { ids: [], known: true, source: "empty" };
+    if (STATE.customWordLexicon && Array.isArray(STATE.customWordLexicon[clean]) && STATE.customWordLexicon[clean].length) {
+      return { ids: STATE.customWordLexicon[clean], known: true, source: "custom" };
+    }
+    if (LEXICON_DB.cmuMap && LEXICON_DB.cmuMap[clean]) {
+      return { ids: LEXICON_DB.cmuMap[clean], known: true, source: "cmu_idb" };
+    }
+    const offlineMap = getOfflineCmuMap();
+    if (offlineMap.has(clean)) {
+      return { ids: offlineMap.get(clean), known: true, source: "cmu_offline" };
+    }
+    if (BUILTIN_LEXICON[clean]) {
+      return { ids: arpabetToVisemeIds(BUILTIN_LEXICON[clean]), known: true, source: "builtin" };
+    }
+    return { ids: g2pToVisemeIds(clean), known: false, source: "g2p" };
+  }
+
   function wordToVisemeIds(word) {
-    const clean = word.toLowerCase().replace(/[^a-z']/g, "");
-    if (!clean) return [];
-    if (LEXICON_DB.cmuMap && LEXICON_DB.cmuMap[clean]) return LEXICON_DB.cmuMap[clean];
-    if (BUILTIN_LEXICON[clean]) return arpabetToVisemeIds(BUILTIN_LEXICON[clean]);
-    return g2pToVisemeIds(clean);
+    return lookupWordVisemes(word).ids;
+  }
+
+  function updateUnknownWordsUI() {
+    const btn = document.getElementById("btnOpenWordWizard");
+    const count = STATE.unrecognizedWords.length;
+    if (btn) {
+      btn.textContent = count > 0 ? `Unknown Words (${count})` : "Word Wizard";
+      btn.style.borderColor = count > 0 ? "rgba(232,163,62,0.55)" : "";
+      btn.style.color = count > 0 ? "var(--amber)" : "";
+    }
   }
 
   /** Aligns STATE.sentences into contiguous visemes/words/phrases per character. */
   function alignSentencesToTimeline(sentencesInput = STATE.sentences) {
     const dur = Math.max(1.0, STATE.duration);
     const byChar = new Map(STATE.characters.map((c) => [c.id, []]));
+    const unknownMap = new Map();
 
     for (const s of sentencesInput) {
       if (!byChar.has(s.charId)) continue;
-      const cleanText = String(s.text || "").trim();
+      // Strip inline <effect> tags from spoken alignment text
+      const cleanText = String(s.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       if (!cleanText) continue;
       const phraseTexts = cleanText.split(/(?<=[,;:.!?])\s+/).filter(Boolean);
       const start = clamp(s.start, 0, dur - 0.1);
@@ -1775,9 +2448,17 @@
           const wDur = wi === rawWords.length - 1 ? pEnd - wCursor : (pDur * Math.max(2, wText.length)) / wWeightSum;
           const wStart = wCursor;
           const wEnd = wStart + wDur;
-          const vSeq = wordToVisemeIds(wText);
+          const lookup = lookupWordVisemes(wText);
+          if (!lookup.known) {
+            const norm = wText.toLowerCase().replace(/[^a-z']/g, "");
+            if (norm.length >= 2) {
+              const prev = unknownMap.get(norm);
+              if (prev) prev.count++;
+              else unknownMap.set(norm, { word: norm, g2pGuess: lookup.ids.slice(), count: 1 });
+            }
+          }
+          const vSeq = lookup.ids;
           if (vSeq.length) {
-            // Give vowels slightly longer visual weight than short consonants
             const weights = vSeq.map((vid) => (vid >= 1 && vid <= 4 ? 1.4 : 0.9));
             const totalW = weights.reduce((a, b) => a + b, 0);
             let vCursor = wStart;
@@ -1795,14 +2476,16 @@
             }
           }
           wCursor = wEnd;
-          return { id: uid("w"), start: Number(wStart.toFixed(4)), end: Number(wEnd.toFixed(4)), text: wText };
+          return { id: uid("w"), start: Number(wStart.toFixed(4)), end: Number(wEnd.toFixed(4)), text: wText, unknown: !lookup.known };
         });
         pCursor = pEnd;
         return { id: uid("p"), start: Number(pStart.toFixed(4)), end: Number(pEnd.toFixed(4)), text: pText, words };
       });
     }
 
-    // Fill rest gaps between spoken sentences and normalize strictly contiguous [0, duration]
+    STATE.unrecognizedWords = Array.from(unknownMap.values()).sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
+    updateUnknownWordsUI();
+
     for (const char of STATE.characters) {
       const segs = byChar.get(char.id) || [];
       segs.sort((a, b) => a.start - b.start);
@@ -2227,6 +2910,21 @@
   const stageCanvas = document.getElementById("stageCanvas");
   const stageCtx = stageCanvas.getContext("2d");
 
+  function getManualEyeBlinkAt(charId, timeSec) {
+    let left = false, right = false;
+    const fps = Math.max(1, STATE.fps);
+    for (const m of STATE.manualBlinks) {
+      if (m.charId !== charId) continue;
+      const dur = Math.max(1, m.holdFrames || 3) / fps;
+      if (timeSec >= m.time && timeSec <= m.time + dur) {
+        if (m.kind === "both") { left = true; right = true; }
+        else if (m.kind === "left") left = true;
+        else if (m.kind === "right") right = true;
+      }
+    }
+    return { left, right };
+  }
+
   function updateBlinks(nowSec) {
     for (const c of STATE.characters) {
       if (!c.nextBlinkAt) c.nextBlinkAt = nowSec + 1.5 + Math.random() * 2.5;
@@ -2301,15 +2999,27 @@
         ? (custom && custom.blink) || STATE.sampleAssets.blinks[`blink_${char.assetKey || "alex"}`] || STATE.sampleAssets.blinks.blink_alex
         : null;
 
+      const manualEye = getManualEyeBlinkAt(char.id, timeSec);
+      const closeL = char.isBlinking || manualEye.left;
+      const closeR = char.isBlinking || manualEye.right;
       if (headImg && headImg.complete && headImg.naturalWidth > 0) {
         ctx.drawImage(headImg, hx, hy, headSize, headSize);
-        if (char.isBlinking && blinkImg && blinkImg.complete && blinkImg.naturalWidth > 0) {
-          ctx.drawImage(blinkImg, hx, hy, headSize, headSize);
+        if ((closeL || closeR) && blinkImg && blinkImg.complete && blinkImg.naturalWidth > 0) {
+          if (closeL && closeR) {
+            ctx.drawImage(blinkImg, hx, hy, headSize, headSize);
+          } else {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(closeL ? hx : hx + headSize * 0.5, hy, headSize * 0.5, headSize);
+            ctx.clip();
+            ctx.drawImage(blinkImg, hx, hy, headSize, headSize);
+            ctx.restore();
+          }
         }
       } else {
         ctx.save();
         ctx.translate(hx, hy);
-        drawProceduralHead(ctx, char, headSize, char.isBlinking);
+        drawProceduralHead(ctx, char, headSize, closeL && closeR);
         ctx.restore();
       }
 
@@ -2372,25 +3082,53 @@
     }
   }
 
-  // @BM-06: TOUCH-FIRST CANVAS TIMELINE, GESTURES & MAGNETIC EDITING
+  // @BM-06: TOUCH-FIRST UNIFIED SINGLE-LAYER WAVEFORM TIMELINE
   const tlCanvas = document.getElementById("timelineCanvas");
   const tlCtx = tlCanvas.getContext("2d");
   const tlWrap = document.getElementById("timelineWrap");
-  const TL_LEFT_GUTTER = 98;
-  const TL_RULER_H = 26;
-  const TL_WAVE_H = 44;
-  const TL_PHRASE_H = 26;
-  const TL_WORD_H = 26;
-  const TL_CHAR_H = 42;
+  const TL_LEFT_GUTTER = 68;
+  const TL_OVERHEAD_H = 26;
+  const TL_RULER_H = 22;
+
+  function hexToRgba(hex, alpha = 0.16) {
+    const clean = String(hex || "#f09a36").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+    const n = parseInt(full.slice(0, 6), 16);
+    if (!Number.isFinite(n)) return `rgba(240,154,54,${alpha})`;
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  }
+
+  function getTlMetrics() {
+    const vz = clamp(STATE.timelineVZoom || 1.0, 0.65, 2.2);
+    const wrapH = tlWrap.clientHeight || 220;
+    const availH = Math.max(120, wrapH - TL_OVERHEAD_H - TL_RULER_H);
+    const waveH = Math.max(116, Math.round(availH * clamp(vz, 0.85, 2.2)));
+    const yOverhead = 0;
+    const yRuler = TL_OVERHEAD_H;
+    const yWave = yRuler + TL_RULER_H;
+    const wavePhraseH = Math.round(waveH * 0.24);
+    const waveWordH = Math.round(waveH * 0.24);
+    const waveVisH = Math.max(28, waveH - wavePhraseH - waveWordH - 4);
+    return { vz, waveH, yOverhead, yRuler, yWave, yChars: yWave + waveH, wavePhraseH, waveWordH, waveVisH };
+  }
 
   const TL_GESTURE = {
     activePointers: new Map(),
-    mode: null, // "scrub" | "edge" | "pan"
+    mode: null, // "scrub" | "edge" | "reorder" | "pan" | "pinch"
     dragEdge: null, // { charId, leftIndex }
+    dragReorder: null, // { charId, index, origX }
     startX: 0,
+    startY: 0,
     startScrollX: 0,
-    pinchStartDist: 0,
-    pinchStartZoom: 140
+    startScrollY: 0,
+    pinchStartDX: 0,
+    pinchStartDY: 0,
+    pinchStartHZoom: 140,
+    pinchStartVZoom: 1.0,
+    lastTapTime: 0,
+    lastTapX: 0,
+    lastTapY: 0,
+    lastTapHitKey: ""
   };
 
   function timeToX(t) {
@@ -2461,40 +3199,263 @@
     ctx.restore();
   }
 
+  /** Collects unified non-overlapping spoken viseme blocks across ALL characters onto the single timeline layer. */
+  function getUnifiedVisemeSlices() {
+    const slices = [];
+    for (const s of STATE.sentences) {
+      const char = STATE.characters.find((c) => c.id === s.charId);
+      if (!char) continue;
+      for (let vi = 0; vi < char.visemes.length; vi++) {
+        const seg = char.visemes[vi];
+        if (seg.end <= s.start + 0.005 || seg.start >= s.end - 0.005) continue;
+        if (seg.visemeId === 0) continue;
+        slices.push({
+          char,
+          index: vi,
+          seg,
+          start: Math.max(seg.start, s.start),
+          end: Math.min(seg.end, s.end)
+        });
+      }
+    }
+    // Include active character manual rest/viseme edits outside sentences if any
+    const activeChar = getActiveCharacter();
+    if (activeChar) {
+      for (let vi = 0; vi < activeChar.visemes.length; vi++) {
+        const seg = activeChar.visemes[vi];
+        const covered = slices.some((sl) => sl.char.id === activeChar.id && sl.index === vi);
+        if (!covered && seg.visemeId !== 0) {
+          slices.push({ char: activeChar, index: vi, seg, start: seg.start, end: seg.end });
+        }
+      }
+    }
+    slices.sort((a, b) => a.start - b.start);
+    return slices;
+  }
+
   function renderTimeline() {
     const w = tlWrap.clientWidth;
     const h = tlWrap.clientHeight;
     if (!w || !h) return;
     tlCtx.clearRect(0, 0, w, h);
 
-    // Base tracks background
+    const m = getTlMetrics();
+    const maxScrollY = Math.max(0, m.yWave + m.waveH - h);
+    STATE.timelineScrollY = clamp(STATE.timelineScrollY || 0, 0, maxScrollY);
+    const yOff = -STATE.timelineScrollY;
+    const yWave = m.yWave + yOff;
+    const charById = new Map(STATE.characters.map((c) => [c.id, c]));
+    const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
+
     tlCtx.fillStyle = "#12141a";
     tlCtx.fillRect(0, 0, w, h);
 
-    const activeChar = getActiveCharacter();
-    const yWave = TL_RULER_H;
-    const yPhrase = yWave + TL_WAVE_H;
-    const yWord = yPhrase + TL_PHRASE_H;
-    const yChars = yWord + TL_WORD_H;
-
-    // Alternating lane backgrounds
-    tlCtx.fillStyle = "#161921";
-    tlCtx.fillRect(TL_LEFT_GUTTER, yWave, w - TL_LEFT_GUTTER, TL_WAVE_H);
-    tlCtx.fillStyle = "#13161d";
-    tlCtx.fillRect(TL_LEFT_GUTTER, yPhrase, w - TL_LEFT_GUTTER, TL_PHRASE_H);
-    tlCtx.fillStyle = "#151820";
-    tlCtx.fillRect(TL_LEFT_GUTTER, yWord, w - TL_LEFT_GUTTER, TL_WORD_H);
-
-    // Time Ruler
-    tlCtx.fillStyle = "#1b1f28";
-    tlCtx.fillRect(0, 0, w, TL_RULER_H);
-    tlCtx.strokeStyle = "#2a2f3a";
+    // 1. Unified Single-Layer Waveform Area (clipped below ruler)
+    tlCtx.save();
     tlCtx.beginPath();
-    tlCtx.moveTo(0, TL_RULER_H - 0.5);
-    tlCtx.lineTo(w, TL_RULER_H - 0.5);
-    tlCtx.stroke();
+    tlCtx.rect(TL_LEFT_GUTTER, m.yWave, w - TL_LEFT_GUTTER, Math.max(0, h - m.yWave));
+    tlCtx.clip();
 
-    const secStep = STATE.timelineZoom >= 220 ? 0.25 : STATE.timelineZoom >= 100 ? 0.5 : 1.0;
+    tlCtx.fillStyle = "#141821";
+    tlCtx.fillRect(TL_LEFT_GUTTER, yWave, w - TL_LEFT_GUTTER, m.waveH);
+
+    // Subtle outfit-color hue overlay per cast member's spoken sentence regions
+    for (const s of STATE.sentences) {
+      const char = charById.get(s.charId);
+      if (!char) continue;
+      const sx0 = Math.max(TL_LEFT_GUTTER, timeToX(s.start));
+      const sx1 = Math.min(w, timeToX(s.end));
+      if (sx1 <= sx0) continue;
+      tlCtx.fillStyle = hexToRgba(char.shirt || "#f09a36", char.id === STATE.activeCharacterId ? 0.20 : 0.13);
+      tlCtx.fillRect(sx0, yWave, sx1 - sx0, m.waveH);
+      tlCtx.fillStyle = hexToRgba(char.shirt || "#f09a36", 0.55);
+      tlCtx.fillRect(sx0, yWave, sx1 - sx0, 2);
+    }
+
+    // Center line + PCM audio waveform across the single layer
+    const peaks = STATE.waveformPeaks;
+    const midY = yWave + m.waveH * 0.5;
+    tlCtx.strokeStyle = "rgba(255,255,255,0.06)";
+    tlCtx.beginPath(); tlCtx.moveTo(TL_LEFT_GUTTER, midY); tlCtx.lineTo(w, midY); tlCtx.stroke();
+    if (peaks && peaks.length > 0) {
+      const amp = m.waveH * 0.44;
+      tlCtx.fillStyle = bakeLocked ? "rgba(232,163,62,0.48)" : "rgba(73,182,168,0.52)";
+      const barW = Math.max(1.2, (STATE.duration * STATE.timelineZoom) / peaks.length - 0.25);
+      for (let i = 0; i < peaks.length; i++) {
+        const t = (i / peaks.length) * STATE.duration;
+        const px = timeToX(t);
+        if (px < TL_LEFT_GUTTER || px > w) continue;
+        const ph = Math.max(1.5, peaks[i] * amp);
+        tlCtx.fillRect(px, midY - ph, barW, ph * 2);
+      }
+    }
+
+    // Highlight pending Bake Preview spliced window
+    if (bakeLocked) {
+      const bx0 = Math.max(TL_LEFT_GUTTER, timeToX(STATE.pendingBake.startSec));
+      const bx1 = Math.min(w, timeToX(STATE.pendingBake.endSec));
+      if (bx1 > bx0) {
+        tlCtx.fillStyle = "rgba(232,163,62,0.18)";
+        tlCtx.fillRect(bx0, yWave, bx1 - bx0, m.waveH);
+        tlCtx.strokeStyle = "#e8a33e";
+        tlCtx.setLineDash([5, 3]);
+        tlCtx.lineWidth = 1.5;
+        tlCtx.strokeRect(bx0 + 0.5, yWave + 1, Math.max(2, bx1 - bx0 - 1), m.waveH - 2);
+        tlCtx.setLineDash([]);
+      }
+    }
+
+    // Tier 1 inside waveform: Unified Cast Phrases (for ALL characters)
+    const py = yWave + 4;
+    const wy = yWave + m.wavePhraseH + 2;
+    const vy = yWave + m.wavePhraseH + m.waveWordH + 2;
+
+    for (const s of STATE.sentences) {
+      const char = charById.get(s.charId);
+      if (!char || !s.phrases) continue;
+      const outfit = char.shirt || "#f09a36";
+      for (const p of s.phrases) {
+        const px0 = Math.max(TL_LEFT_GUTTER, timeToX(p.start));
+        const px1 = timeToX(p.end);
+        if (px1 > TL_LEFT_GUTTER && px0 < w) {
+          const selP = STATE.selectionRange && STATE.selectionRange.kind === "phrase" && STATE.selectionRange.id === p.id;
+          tlCtx.fillStyle = selP ? hexToRgba(outfit, 0.42) : hexToRgba(outfit, 0.22);
+          tlCtx.strokeStyle = selP ? "#ffffff" : hexToRgba(outfit, 0.72);
+          tlCtx.lineWidth = selP ? 1.8 : 1;
+          tlCtx.beginPath();
+          tlCtx.roundRect(px0 + 1, py, Math.max(4, px1 - px0 - 2), m.wavePhraseH - 4, 4);
+          tlCtx.fill();
+          tlCtx.stroke();
+          if (px1 - px0 > 24) {
+            tlCtx.save();
+            tlCtx.beginPath(); tlCtx.rect(px0 + 4, py, px1 - px0 - 8, m.wavePhraseH - 4); tlCtx.clip();
+            tlCtx.fillStyle = "#f4f6fa";
+            tlCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+            tlCtx.textBaseline = "middle";
+            tlCtx.fillText(p.text, px0 + 6, py + (m.wavePhraseH - 4) * 0.5);
+            tlCtx.restore();
+          }
+        }
+        // Tier 2 inside waveform: Words
+        if (p.words) {
+          for (const wd of p.words) {
+            const wx0 = Math.max(TL_LEFT_GUTTER, timeToX(wd.start));
+            const wx1 = timeToX(wd.end);
+            if (wx1 <= TL_LEFT_GUTTER || wx0 >= w) continue;
+            const selW = STATE.selectionRange && STATE.selectionRange.kind === "word" && STATE.selectionRange.id === wd.id;
+            tlCtx.fillStyle = selW ? "rgba(100,141,229,0.44)" : wd.unknown ? "rgba(232,163,62,0.22)" : "rgba(18,24,34,0.62)";
+            tlCtx.strokeStyle = selW ? "#8bb4ff" : wd.unknown ? "rgba(232,163,62,0.8)" : "rgba(154,174,199,0.48)";
+            tlCtx.lineWidth = selW ? 1.8 : 1;
+            tlCtx.beginPath();
+            tlCtx.roundRect(wx0 + 1, wy, Math.max(3, wx1 - wx0 - 2), m.waveWordH - 4, 3);
+            tlCtx.fill();
+            tlCtx.stroke();
+            if (wx1 - wx0 > 20) {
+              tlCtx.save();
+              tlCtx.beginPath(); tlCtx.rect(wx0 + 3, wy, wx1 - wx0 - 6, m.waveWordH - 4); tlCtx.clip();
+              tlCtx.fillStyle = wd.unknown ? "#ffd591" : "#edf2f7";
+              tlCtx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+              tlCtx.textBaseline = "middle";
+              tlCtx.fillText(wd.text, wx0 + 5, wy + (m.waveWordH - 4) * 0.52);
+              tlCtx.restore();
+            }
+          }
+        }
+      }
+    }
+
+    // Tier 3 inside waveform: Unified Viseme Blocks across ALL characters
+    const slices = getUnifiedVisemeSlices();
+    for (const sl of slices) {
+      const { char, index: vi, seg } = sl;
+      const sx0 = Math.max(TL_LEFT_GUTTER, timeToX(sl.start));
+      const sx1 = timeToX(sl.end);
+      if (sx1 <= TL_LEFT_GUTTER || sx0 >= w) continue;
+      const vObj = VISEME_BY_ID.get(seg.visemeId) || MASTER_VISEMES[0];
+      const drawW = Math.max(2, sx1 - sx0);
+      const selV = STATE.selectedSegment && STATE.selectedSegment.charId === char.id && STATE.selectedSegment.index === vi;
+      const isDrag = TL_GESTURE.mode === "reorder" && TL_GESTURE.dragReorder && TL_GESTURE.dragReorder.charId === char.id && TL_GESTURE.dragReorder.index === vi;
+
+      tlCtx.save();
+      tlCtx.globalAlpha = isDrag ? 0.55 : (selV ? 0.94 : 0.78);
+      tlCtx.fillStyle = vObj.color;
+      tlCtx.fillRect(sx0, vy, drawW, m.waveVisH);
+      drawVisemePattern(tlCtx, vObj.pattern, sx0, vy, drawW, m.waveVisH);
+      tlCtx.restore();
+
+      // Subtle bottom accent bar tying viseme to character outfit color
+      tlCtx.fillStyle = char.shirt || "#f09a36";
+      tlCtx.fillRect(sx0, vy + m.waveVisH - 3, drawW, 3);
+
+      tlCtx.strokeStyle = selV ? "#ffffff" : (STATE.timelineTool === "edit" && !bakeLocked ? "rgba(240,154,54,0.65)" : "rgba(10,12,16,0.62)");
+      tlCtx.lineWidth = selV ? 2 : 1;
+      tlCtx.strokeRect(sx0 + 0.5, vy + 0.5, Math.max(1, drawW - 1), m.waveVisH - 1);
+
+      if (STATE.timelineTool === "edit" && !bakeLocked && drawW >= 18) {
+        tlCtx.fillStyle = "rgba(255,255,255,0.65)";
+        tlCtx.fillRect(sx0 + drawW - 3, vy + 6, 2, m.waveVisH - 14);
+      }
+
+      if (drawW >= 22) {
+        tlCtx.save();
+        tlCtx.beginPath(); tlCtx.rect(sx0 + 2, vy, drawW - 4, m.waveVisH - 3); tlCtx.clip();
+        tlCtx.fillStyle = "#0e1116";
+        tlCtx.font = '700 10.5px "JetBrains Mono", monospace';
+        tlCtx.textBaseline = "middle";
+        tlCtx.fillText(vObj.code, sx0 + 5, vy + (m.waveVisH - 3) * 0.52);
+        tlCtx.restore();
+      }
+    }
+
+    tlCtx.restore();
+
+    // 2. Overhead Cast Nameplate Strip (ONLY cast name + outfit color underline, auto-moves with phrases)
+    tlCtx.fillStyle = "#161922";
+    tlCtx.fillRect(0, m.yOverhead, w, TL_OVERHEAD_H);
+    tlCtx.strokeStyle = "#242934";
+    tlCtx.beginPath(); tlCtx.moveTo(0, m.yRuler - 0.5); tlCtx.lineTo(w, m.yRuler - 0.5); tlCtx.stroke();
+
+    tlCtx.save();
+    tlCtx.beginPath(); tlCtx.rect(TL_LEFT_GUTTER, 0, w - TL_LEFT_GUTTER, TL_OVERHEAD_H); tlCtx.clip();
+    tlCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+    tlCtx.textBaseline = "middle";
+    for (const s of STATE.sentences) {
+      const char = charById.get(s.charId);
+      if (!char) continue;
+      const rawX0 = timeToX(s.start);
+      const rawX1 = timeToX(s.end);
+      if (rawX1 < TL_LEFT_GUTTER + 4 || rawX0 > w - 4) continue;
+      const label = char.name;
+      const textW = tlCtx.measureText(label).width;
+      const chipW = textW + 14;
+      const clampedX = Math.max(TL_LEFT_GUTTER + 3, rawX0 + 2);
+      const drawChipW = Math.min(chipW, Math.max(20, rawX1 - clampedX - 2));
+      const outfit = char.shirt || "#f09a36";
+
+      tlCtx.fillStyle = char.id === STATE.activeCharacterId ? hexToRgba(outfit, 0.24) : "rgba(255,255,255,0.05)";
+      tlCtx.beginPath();
+      tlCtx.roundRect(clampedX, 3, drawChipW, TL_OVERHEAD_H - 6, 4);
+      tlCtx.fill();
+
+      tlCtx.save();
+      tlCtx.beginPath(); tlCtx.rect(clampedX + 2, 3, drawChipW - 4, TL_OVERHEAD_H - 6); tlCtx.clip();
+      tlCtx.fillStyle = char.id === STATE.activeCharacterId ? "#ffffff" : "#d0d6e0";
+      tlCtx.fillText(label, clampedX + 7, TL_OVERHEAD_H * 0.45);
+      tlCtx.restore();
+
+      // Outfit color underline spanning the phrase range overhead
+      tlCtx.fillStyle = outfit;
+      tlCtx.fillRect(clampedX, TL_OVERHEAD_H - 4, Math.max(12, Math.min(rawX1, w) - clampedX - 2), 3);
+    }
+    tlCtx.restore();
+
+    // 3. Timeline Numbers Ruler (switches cleanly between seconds and frame numbers)
+    tlCtx.fillStyle = "#1b1f28";
+    tlCtx.fillRect(0, m.yRuler, w, TL_RULER_H);
+    tlCtx.strokeStyle = "#2a2f3a";
+    tlCtx.beginPath(); tlCtx.moveTo(0, m.yWave - 0.5); tlCtx.lineTo(w, m.yWave - 0.5); tlCtx.stroke();
+
+    const secStep = STATE.timelineZoom >= 240 ? 0.25 : STATE.timelineZoom >= 100 ? 0.5 : 1.0;
     const tStart = Math.max(0, Math.floor(xToTime(TL_LEFT_GUTTER) / secStep) * secStep);
     const tEnd = Math.min(STATE.duration, xToTime(w) + secStep);
     tlCtx.font = '500 10px "JetBrains Mono", monospace';
@@ -2503,174 +3464,134 @@
       const px = timeToX(t);
       if (px < TL_LEFT_GUTTER - 4) continue;
       tlCtx.strokeStyle = "#3a4252";
-      tlCtx.beginPath();
-      tlCtx.moveTo(px, TL_RULER_H - 9);
-      tlCtx.lineTo(px, TL_RULER_H);
-      tlCtx.stroke();
+      tlCtx.beginPath(); tlCtx.moveTo(px, m.yWave - 8); tlCtx.lineTo(px, m.yWave); tlCtx.stroke();
       tlCtx.fillStyle = "#9aa3b2";
-      tlCtx.fillText(`${t.toFixed(secStep < 1 ? 2 : 1)}s`, px + 4, TL_RULER_H * 0.45);
+      const lbl = STATE.timeDisplayUnit === "f" ? `f${Math.round(t * STATE.fps)}` : `${t.toFixed(secStep < 1 ? 2 : 1)}s`;
+      tlCtx.fillText(lbl, px + 4, m.yRuler + TL_RULER_H * 0.48);
     }
 
-    // Audio Waveform Peaks
-    const peaks = STATE.waveformPeaks;
-    if (peaks && peaks.length > 0) {
-      const midY = yWave + TL_WAVE_H * 0.5;
-      const amp = TL_WAVE_H * 0.42;
-      tlCtx.fillStyle = "rgba(73,182,168,0.68)";
-      for (let i = 0; i < peaks.length; i++) {
-        const t = (i / peaks.length) * STATE.duration;
-        const px = timeToX(t);
-        if (px < TL_LEFT_GUTTER || px > w) continue;
-        const ph = Math.max(1.5, peaks[i] * amp);
-        tlCtx.fillRect(px, midY - ph, Math.max(1.2, (STATE.duration * STATE.timelineZoom) / peaks.length - 0.3), ph * 2);
-      }
+    // Manual blink marker pins along ruler
+    for (const mb of STATE.manualBlinks) {
+      const bx = timeToX(mb.time);
+      if (bx < TL_LEFT_GUTTER || bx > w) continue;
+      tlCtx.fillStyle = mb.kind === "left" ? "#64b5f6" : mb.kind === "right" ? "#ba68c8" : "#52b77b";
+      tlCtx.beginPath();
+      tlCtx.arc(bx, m.yWave - 5, 3.5, 0, Math.PI * 2);
+      tlCtx.fill();
     }
 
-    // Phrases & Words for active character
-    if (activeChar) {
-      for (const s of STATE.sentences) {
-        if (s.charId !== activeChar.id || !s.phrases) continue;
-        for (const p of s.phrases) {
-          const px0 = Math.max(TL_LEFT_GUTTER, timeToX(p.start));
-          const px1 = timeToX(p.end);
-          if (px1 > TL_LEFT_GUTTER && px0 < w) {
-            tlCtx.fillStyle = "rgba(240,154,54,0.16)";
-            tlCtx.strokeStyle = "rgba(240,154,54,0.45)";
-            tlCtx.beginPath();
-            tlCtx.roundRect(px0 + 1, yPhrase + 3, Math.max(4, px1 - px0 - 2), TL_PHRASE_H - 6, 4);
-            tlCtx.fill();
-            tlCtx.stroke();
-            if (px1 - px0 > 28) {
-              tlCtx.save();
-              tlCtx.beginPath(); tlCtx.rect(px0 + 5, yPhrase, px1 - px0 - 10, TL_PHRASE_H); tlCtx.clip();
-              tlCtx.fillStyle = "#f2c384";
-              tlCtx.font = '500 11px "Plus Jakarta Sans", sans-serif';
-              tlCtx.fillText(p.text, px0 + 6, yPhrase + TL_PHRASE_H * 0.52);
-              tlCtx.restore();
-            }
-          }
-          if (p.words) {
-            for (const wd of p.words) {
-              const wx0 = Math.max(TL_LEFT_GUTTER, timeToX(wd.start));
-              const wx1 = timeToX(wd.end);
-              if (wx1 <= TL_LEFT_GUTTER || wx0 >= w) continue;
-              tlCtx.fillStyle = "rgba(127,153,178,0.18)";
-              tlCtx.strokeStyle = "rgba(127,153,178,0.38)";
-              tlCtx.beginPath();
-              tlCtx.roundRect(wx0 + 1, yWord + 3, Math.max(3, wx1 - wx0 - 2), TL_WORD_H - 6, 3);
-              tlCtx.fill();
-              tlCtx.stroke();
-              if (wx1 - wx0 > 24) {
-                tlCtx.save();
-                tlCtx.beginPath(); tlCtx.rect(wx0 + 4, yWord, wx1 - wx0 - 8, TL_WORD_H); tlCtx.clip();
-                tlCtx.fillStyle = "#d3dce8";
-                tlCtx.font = '500 10px "Plus Jakarta Sans", sans-serif';
-                tlCtx.fillText(wd.text, wx0 + 5, yWord + TL_WORD_H * 0.52);
-                tlCtx.restore();
-              }
-            }
-          }
-        }
-      }
-    }
-
-    // Per-character Viseme tracks
-    STATE.characters.forEach((char, ci) => {
-      const cy = yChars + ci * TL_CHAR_H;
-      if (cy > h) return;
-      tlCtx.fillStyle = char.id === STATE.activeCharacterId ? "#1b1f29" : "#151820";
-      tlCtx.fillRect(TL_LEFT_GUTTER, cy, w - TL_LEFT_GUTTER, TL_CHAR_H);
-      for (let vi = 0; vi < char.visemes.length; vi++) {
-        const seg = char.visemes[vi];
-        const sx0 = timeToX(seg.start);
-        const sx1 = timeToX(seg.end);
-        if (sx1 < TL_LEFT_GUTTER || sx0 > w) continue;
-        const drawX = Math.max(TL_LEFT_GUTTER, sx0);
-        const drawW = Math.max(1, sx1 - drawX);
-        const vObj = VISEME_BY_ID.get(seg.visemeId) || MASTER_VISEMES[0];
-        const isSel = STATE.selectedSegment && STATE.selectedSegment.charId === char.id && STATE.selectedSegment.index === vi;
-
-        tlCtx.fillStyle = vObj.color;
-        tlCtx.fillRect(drawX, cy + 4, drawW, TL_CHAR_H - 8);
-        drawVisemePattern(tlCtx, vObj.pattern, drawX, cy + 4, drawW, TL_CHAR_H - 8);
-
-        // Edge separator handle
-        tlCtx.strokeStyle = isSel ? "#ffffff" : "rgba(10,12,16,0.65)";
-        tlCtx.lineWidth = isSel ? 2 : 1;
-        tlCtx.strokeRect(drawX + 0.5, cy + 4.5, Math.max(1, drawW - 1), TL_CHAR_H - 9);
-
-        if (drawW >= 24) {
-          tlCtx.save();
-          tlCtx.beginPath(); tlCtx.rect(drawX + 3, cy + 4, drawW - 6, TL_CHAR_H - 8); tlCtx.clip();
-          tlCtx.fillStyle = "#101216";
-          tlCtx.font = '700 11px "JetBrains Mono", monospace';
-          tlCtx.fillText(vObj.code, drawX + 6, cy + TL_CHAR_H * 0.52);
-          tlCtx.restore();
-        }
-      }
-      tlCtx.strokeStyle = "#252a34";
-      tlCtx.beginPath(); tlCtx.moveTo(0, cy + TL_CHAR_H - 0.5); tlCtx.lineTo(w, cy + TL_CHAR_H - 0.5); tlCtx.stroke();
-    });
-
-    // Left Track Header Gutter
+    // 4. Compact Left Gutter Labels
     tlCtx.fillStyle = "#181b22";
-    tlCtx.fillRect(0, TL_RULER_H, TL_LEFT_GUTTER, h - TL_RULER_H);
+    tlCtx.fillRect(0, m.yWave, TL_LEFT_GUTTER, h - m.yWave);
     tlCtx.strokeStyle = "#2a2f3a";
     tlCtx.beginPath(); tlCtx.moveTo(TL_LEFT_GUTTER - 0.5, 0); tlCtx.lineTo(TL_LEFT_GUTTER - 0.5, h); tlCtx.stroke();
 
-    tlCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-    tlCtx.fillStyle = "#9aa3b2";
-    tlCtx.fillText("Audio", 10, yWave + TL_WAVE_H * 0.5);
-    tlCtx.fillText("Phrases", 10, yPhrase + TL_PHRASE_H * 0.5);
-    tlCtx.fillText("Words", 10, yWord + TL_WORD_H * 0.5);
-    STATE.characters.forEach((char, ci) => {
-      const cy = yChars + ci * TL_CHAR_H;
-      if (cy > h) return;
-      tlCtx.fillStyle = char.id === STATE.activeCharacterId ? "#f09a36" : "#d0d6e0";
-      tlCtx.fillText(char.name.slice(0, 11), 10, cy + TL_CHAR_H * 0.5);
-    });
+    tlCtx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    tlCtx.fillStyle = "#7e899b";
+    tlCtx.fillText("CAST", 10, TL_OVERHEAD_H * 0.5);
+    tlCtx.fillText(STATE.timeDisplayUnit === "f" ? "FRAME" : "SEC", 10, m.yRuler + TL_RULER_H * 0.5);
 
-    // Playhead
+    tlCtx.fillStyle = "#9aa3b2";
+    tlCtx.fillText("Phrase", 10, py + (m.wavePhraseH - 4) * 0.5);
+    tlCtx.fillText("Word", 10, wy + (m.waveWordH - 4) * 0.5);
+    tlCtx.fillText("Viseme", 10, vy + m.waveVisH * 0.5);
+
+    // 5. Active Selection Range Bracket
+    if (STATE.selectionRange) {
+      const sx0 = Math.max(TL_LEFT_GUTTER, timeToX(STATE.selectionRange.start));
+      const sx1 = Math.min(w, timeToX(STATE.selectionRange.end));
+      if (sx1 > sx0) {
+        tlCtx.fillStyle = "rgba(240,154,54,0.08)";
+        tlCtx.fillRect(sx0, m.yRuler, sx1 - sx0, h - m.yRuler);
+        tlCtx.strokeStyle = "rgba(240,154,54,0.82)";
+        tlCtx.lineWidth = 1.5;
+        tlCtx.beginPath();
+        tlCtx.moveTo(sx0, m.yRuler); tlCtx.lineTo(sx0, h);
+        tlCtx.moveTo(sx1, m.yRuler); tlCtx.lineTo(sx1, h);
+        tlCtx.stroke();
+      }
+    }
+
+    // 6. Playhead
     const phX = timeToX(STATE.playhead);
     if (phX >= TL_LEFT_GUTTER - 1 && phX <= w) {
       tlCtx.strokeStyle = "#f09a36";
       tlCtx.lineWidth = 2;
-      tlCtx.beginPath();
-      tlCtx.moveTo(phX, 0);
-      tlCtx.lineTo(phX, h);
-      tlCtx.stroke();
+      tlCtx.beginPath(); tlCtx.moveTo(phX, m.yRuler); tlCtx.lineTo(phX, h); tlCtx.stroke();
       tlCtx.fillStyle = "#f09a36";
       tlCtx.beginPath();
-      tlCtx.moveTo(phX - 6, 0);
-      tlCtx.lineTo(phX + 6, 0);
-      tlCtx.lineTo(phX, 9);
+      tlCtx.moveTo(phX - 6, m.yRuler); tlCtx.lineTo(phX + 6, m.yRuler); tlCtx.lineTo(phX, m.yRuler + 9);
       tlCtx.closePath();
       tlCtx.fill();
     }
   }
 
   function hitTestTimeline(x, y) {
-    const yChars = TL_RULER_H + TL_WAVE_H + TL_PHRASE_H + TL_WORD_H;
-    if (y >= yChars && x >= TL_LEFT_GUTTER) {
-      const ci = Math.floor((y - yChars) / TL_CHAR_H);
-      const char = STATE.characters[ci];
-      if (!char) return { type: "ruler" };
-      const t = xToTime(x);
-      // Check magnetic edge boundary first (within 9px)
-      for (let i = 0; i < char.visemes.length - 1; i++) {
-        const edgeX = timeToX(char.visemes[i].end);
-        if (Math.abs(x - edgeX) <= 9) return { type: "edge", char, leftIndex: i };
+    const m = getTlMetrics();
+    const yWave = m.yWave - (STATE.timelineScrollY || 0);
+    if (x < TL_LEFT_GUTTER || y < m.yWave) return { type: "ruler" };
+
+    const t = xToTime(x);
+    const pyEnd = yWave + m.wavePhraseH;
+    const wyEnd = yWave + m.wavePhraseH + m.waveWordH;
+    const charById = new Map(STATE.characters.map((c) => [c.id, c]));
+
+    // Tier 1: Phrases across ALL characters
+    if (y < pyEnd) {
+      for (const s of STATE.sentences) {
+        const char = charById.get(s.charId);
+        if (!char || !s.phrases) continue;
+        for (const p of s.phrases) {
+          if (t >= p.start && t <= p.end) return { type: "phrase", char, item: p };
+        }
       }
-      const hit = getVisemeAt(char, t);
-      return { type: "segment", char, index: hit.index };
+      return { type: "ruler" };
+    }
+
+    // Tier 2: Words across ALL characters
+    if (y < wyEnd) {
+      for (const s of STATE.sentences) {
+        const char = charById.get(s.charId);
+        if (!char || !s.phrases) continue;
+        for (const p of s.phrases) {
+          for (const wd of (p.words || [])) {
+            if (t >= wd.start && t <= wd.end) return { type: "word", char, item: wd };
+          }
+        }
+      }
+      return { type: "ruler" };
+    }
+
+    // Tier 3: Unified Visemes with generous 11px touch edge hitboxes
+    const slices = getUnifiedVisemeSlices();
+    for (const sl of slices) {
+      const edgeX = timeToX(sl.seg.end);
+      if (sl.index < sl.char.visemes.length - 1 && Math.abs(x - edgeX) <= 11 && STATE.timelineTool === "edit") {
+        return { type: "edge", char: sl.char, leftIndex: sl.index };
+      }
+    }
+    for (const sl of slices) {
+      if (t >= sl.start && t <= sl.end) {
+        return { type: "segment", char: sl.char, index: sl.index };
+      }
+    }
+
+    // Fallback to active character segment for blank areas
+    const activeChar = getActiveCharacter();
+    if (activeChar) {
+      const hit = getVisemeAt(activeChar, t);
+      return { type: "segment", char: activeChar, index: hit.index };
     }
     return { type: "ruler" };
   }
 
   function fitTimelineToView() {
     const usable = Math.max(200, tlWrap.clientWidth - TL_LEFT_GUTTER - 24);
-    STATE.timelineZoom = clamp(usable / Math.max(1, STATE.duration), 24, 600);
+    STATE.timelineZoom = clamp(usable / Math.max(1, STATE.duration), 30, 700);
     STATE.timelineScrollX = 0;
+    STATE.timelineScrollY = 0;
+    const hs = document.getElementById("hZoomSlider");
+    if (hs) hs.value = String(Math.round(STATE.timelineZoom));
   }
 
   // @BM-07: EXPORTERS (MOHO, RHUBARB, HYBRID .PGO) & AI BLENDING ENGINE
@@ -2978,10 +3899,11 @@
   }
 
   function updateLexiconUI() {
-    document.getElementById("lexBuiltInCount").textContent = String(Object.keys(BUILTIN_LEXICON).length);
+    const offSize = getOfflineCmuMap().size || Object.keys(BUILTIN_LEXICON).length;
+    document.getElementById("lexBuiltInCount").textContent = `${offSize.toLocaleString()} words`;
     document.getElementById("lexCmuStatus").textContent = STATE.cmuLoadedCount
       ? `${STATE.cmuLoadedCount.toLocaleString()} words`
-      : "Not cached";
+      : "Not cached (offline active)";
   }
 
   function updateCharacterInspector() {
@@ -3137,6 +4059,7 @@
   }
 
   function splitSelectedSegment() {
+    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char) return;
@@ -3157,6 +4080,7 @@
   }
 
   function deleteSelectedSegment() {
+    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char || char.visemes.length <= 1) return;
@@ -3235,6 +4159,14 @@
     updateUndoButtons();
     updateTransportButtons();
     updateTimecode();
+    const cs = document.getElementById("controlScriptInput");
+    if (cs && !cs.matches(":focus")) {
+      cs.value = STATE.controlScriptText || buildControlScriptFromSentences(STATE.sentences, STATE.timeDisplayUnit);
+    }
+    renderAfterScript();
+    updateUnknownWordsUI();
+    updateBakeBannerUI();
+    updateSelectionUI();
   }
 
   function escapeHtml(s) {
@@ -3449,6 +4381,1325 @@
   /* =========================================================================
    * EVENT WIRING & MAIN ANIMATION LOOP
    * ========================================================================= */
+  // @BM-11: LOCAL TTS BAKER, VOICE MODULATOR & SESSION AUDIO STORE
+  const VOICE_PRESETS = Object.freeze({
+    natural:  { speed: 1.0,  pitchSt: 0,  formant: 1.0,  modDepth: 0,  drive: 0 },
+    baritone: { speed: 0.94, pitchSt: -4, formant: 0.82, modDepth: 0,  drive: 10 },
+    alto:     { speed: 1.05, pitchSt: 4,  formant: 1.18, modDepth: 0,  drive: 0 },
+    deep:     { speed: 0.88, pitchSt: -8, formant: 0.72, modDepth: 10, drive: 18 },
+    helium:   { speed: 1.24, pitchSt: 9,  formant: 1.48, modDepth: 0,  drive: 0 },
+    robot:    { speed: 0.96, pitchSt: -2, formant: 1.0,  modDepth: 85, drive: 22 },
+    radio:    { speed: 1.02, pitchSt: 1,  formant: 1.08, modDepth: 12, drive: 58 },
+    whisper:  { speed: 0.92, pitchSt: 2,  formant: 1.32, modDepth: 0,  drive: 6 }
+  });
+
+  const FORMANT_TARGETS = Object.freeze({
+    0: [350, 900, 2200, 0.0],
+    1: [760, 1220, 2500, 1.0],
+    2: [420, 2120, 2780, 0.88],
+    3: [540, 880, 2400, 0.92],
+    4: [320, 740, 2250, 0.78],
+    5: [300, 660, 2100, 0.72],
+    6: [480, 1500, 2600, 0.35],
+    7: [390, 1650, 2650, 0.62],
+    8: [240, 950, 2100, 0.14],
+    9: [460, 1750, 2700, 0.42]
+  });
+
+  function encodeWavBlob(audioBuffer) {
+    const numCh = 1;
+    const sr = audioBuffer.sampleRate;
+    const src = audioBuffer.getChannelData(0);
+    const dataLen = src.length * 2;
+    const buf = new ArrayBuffer(44 + dataLen);
+    const view = new DataView(buf);
+    const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + dataLen, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, numCh, true);
+    view.setUint32(24, sr, true);
+    view.setUint32(28, sr * numCh * 2, true);
+    view.setUint16(32, numCh * 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, dataLen, true);
+    let offset = 44;
+    for (let i = 0; i < src.length; i++, offset += 2) {
+      const s = clamp(src[i], -1, 1);
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  function makeDistortionCurve(amount) {
+    const k = amount * 0.9;
+    const n = 256;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = k <= 0.1 ? x : ((1 + k * 0.12) * x) / (1 + k * 0.12 * Math.abs(x));
+    }
+    return curve;
+  }
+
+  const SESSION_AUDIO = {
+    store(audioBuffer, sourceName, charId = null) {
+      this.clear(false);
+      const wavBlob = encodeWavBlob(audioBuffer);
+      // Session-only temporary storage; never persists unsupported formats or permanent data
+      if (wavBlob.type !== "audio/wav") {
+        makeToast("Unsupported session audio format rejected.", "error");
+        return null;
+      }
+      const objectUrl = URL.createObjectURL(wavBlob);
+      STATE.sessionAudio = {
+        active: true,
+        sourceName,
+        wavBlob,
+        objectUrl,
+        bytes: wavBlob.size,
+        sampleRate: audioBuffer.sampleRate,
+        bakedAt: Date.now(),
+        charId
+      };
+      AUDIO_ENGINE.buffer = audioBuffer;
+      STATE.audioName = sourceName;
+      STATE.duration = Math.max(1.0, Number(audioBuffer.duration.toFixed(4)));
+      AUDIO_ENGINE.computeWaveform(audioBuffer, Math.min(4096, Math.max(800, Math.ceil(audioBuffer.duration * 160))));
+      updateSessionAudioUI();
+      return STATE.sessionAudio;
+    },
+    clear(notify = true) {
+      if (STATE.sessionAudio && STATE.sessionAudio.objectUrl) {
+        URL.revokeObjectURL(STATE.sessionAudio.objectUrl);
+      }
+      STATE.sessionAudio = null;
+      updateSessionAudioUI();
+      if (notify) makeToast("Cleared temporary session audio.", "info");
+    },
+    saveWav() {
+      if (!STATE.sessionAudio || !STATE.sessionAudio.wavBlob) return;
+      const fname = (STATE.sessionAudio.sourceName || "tts_baked.wav").replace(/[^a-zA-Z0-9._-]/g, "_");
+      downloadBlob(STATE.sessionAudio.wavBlob, fname.endsWith(".wav") ? fname : `${fname}.wav`);
+      makeToast(`Saved session WAV: ${fname}`, "success");
+    }
+  };
+
+  function updateSessionAudioUI() {
+    const label = document.getElementById("sessionAudioStatus");
+    const saveBtn = document.getElementById("btnSaveSessionWav");
+    const clrBtn = document.getElementById("btnClearSessionAudio");
+    if (!label) return;
+    if (STATE.sessionAudio && STATE.sessionAudio.active) {
+      const kb = Math.max(1, Math.round(STATE.sessionAudio.bytes / 1024));
+      label.textContent = `Session WAV · ${kb} KB`;
+      label.style.color = "var(--teal)";
+      saveBtn.disabled = false;
+      clrBtn.disabled = false;
+    } else {
+      label.textContent = "No baked file";
+      label.style.color = "var(--text-muted)";
+      saveBtn.disabled = true;
+      clrBtn.disabled = true;
+    }
+  }
+
+  /** Applies pitch/speed/formant/dubbing-modulator FX chain via OfflineAudioContext. */
+  async function applyVoiceModulatorToBuffer(sourceBuffer, modCfg = STATE.voiceMod) {
+    const sr = sourceBuffer.sampleRate;
+    const speed = clamp(modCfg.speed || 1.0, 0.5, 2.0);
+    const outDur = Math.max(0.5, sourceBuffer.duration / speed);
+    const off = new OfflineAudioContext(1, Math.ceil(outDur * sr), sr);
+    const src = off.createBufferSource();
+    src.buffer = sourceBuffer;
+    src.playbackRate.value = speed;
+
+    const pitchShiftSemis = clamp(modCfg.pitchSt || 0, -12, 12);
+    const formant = clamp(modCfg.formant || 1.0, 0.65, 1.55);
+
+    const eq1 = off.createBiquadFilter();
+    eq1.type = "peaking";
+    eq1.frequency.value = clamp(520 * formant * Math.pow(2, pitchShiftSemis / 24), 180, 1400);
+    eq1.Q.value = 1.6;
+    eq1.gain.value = modCfg.preset === "radio" ? 8 : 5;
+
+    const eq2 = off.createBiquadFilter();
+    eq2.type = "peaking";
+    eq2.frequency.value = clamp(1850 * formant * Math.pow(2, pitchShiftSemis / 24), 600, 4600);
+    eq2.Q.value = 2.1;
+    eq2.gain.value = modCfg.preset === "whisper" ? 12 : 4;
+
+    const hp = off.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = modCfg.preset === "radio" ? 360 : modCfg.preset === "whisper" ? 900 : 75;
+
+    const shaper = off.createWaveShaper();
+    shaper.curve = makeDistortionCurve(modCfg.drive || 0);
+    shaper.oversample = "2x";
+
+    const modGain = off.createGain();
+    modGain.gain.value = 1.0;
+
+    if ((modCfg.modDepth || 0) > 2) {
+      const lfo = off.createOscillator();
+      const lfoAmt = off.createGain();
+      lfo.type = modCfg.preset === "robot" ? "square" : "sine";
+      lfo.frequency.value = modCfg.preset === "robot" ? 44 : 11;
+      lfoAmt.gain.value = clamp(modCfg.modDepth / 100, 0, 1) * 0.48;
+      lfo.connect(lfoAmt);
+      lfoAmt.connect(modGain.gain);
+      lfo.start(0);
+    }
+
+    const master = off.createGain();
+    master.gain.value = 0.88;
+
+    src.connect(hp);
+    hp.connect(eq1);
+    eq1.connect(eq2);
+    eq2.connect(shaper);
+    shaper.connect(modGain);
+    modGain.connect(master);
+    master.connect(off.destination);
+    src.start(0);
+    return off.startRendering();
+  }
+
+  /** Local offline formant synthesizer baking aligned visemes into real PCM AudioBuffer + session WAV. */
+  async function bakeLocalTtsFromScript() {
+    const activeChar = getActiveCharacter();
+    if (!activeChar) return;
+    if (!STATE.sentences.length) {
+      makeToast("Add a dialogue line in Script first.", "error");
+      return;
+    }
+    pushHistory();
+    alignSentencesToTimeline();
+    const sr = 22050;
+    const speed = clamp(STATE.voiceMod.speed || 1.0, 0.5, 2.0);
+    const baseDur = Math.max(1.2, STATE.duration);
+    const rawBuf = new AudioBuffer({ numberOfChannels: 1, length: Math.ceil(baseDur * sr), sampleRate: sr });
+    const data = rawBuf.getChannelData(0);
+    const pitchMul = Math.pow(2, clamp(STATE.voiceMod.pitchSt || 0, -12, 12) / 12);
+    const formMul = clamp(STATE.voiceMod.formant || 1.0, 0.65, 1.55);
+    const whisperMode = STATE.voiceMod.preset === "whisper";
+
+    let phase = 0;
+    let f1 = 500, f2 = 1500;
+    let b1 = 0, b2 = 0;
+    for (let i = 0; i < data.length; i++) {
+      const t = i / sr;
+      // Pick speaking character at time t (prioritize active)
+      let seg = getVisemeAt(activeChar, t);
+      let charBasePitch = activeChar.assetKey === "maya" ? 218 : 138;
+      if (seg.visemeId === 0) {
+        for (const c of STATE.characters) {
+          const alt = getVisemeAt(c, t);
+          if (alt.visemeId !== 0) {
+            seg = alt;
+            charBasePitch = c.assetKey === "maya" ? 218 : 138;
+            break;
+          }
+        }
+      }
+      const target = FORMANT_TARGETS[seg.visemeId] || FORMANT_TARGETS[0];
+      f1 += (target[0] * formMul - f1) * 0.008;
+      f2 += (target[1] * formMul - f2) * 0.008;
+      const amp = target[3] * clamp(seg.intensity, 0.3, 1.8) * 0.28;
+      const f0 = charBasePitch * pitchMul * (1 + 0.04 * Math.sin(2 * Math.PI * 1.4 * t) + 0.015 * Math.sin(2 * Math.PI * 5.2 * t));
+      phase += (2 * Math.PI * f0) / sr;
+      const glottal = whisperMode
+        ? (Math.random() * 2 - 1) * 0.65
+        : (0.55 * Math.sin(phase) + 0.26 * Math.sin(2 * phase) + 0.14 * Math.sin(3 * phase) + 0.07 * Math.sin(4 * phase));
+      // Smooth dual resonant formant envelope
+      b1 += (Math.sin((2 * Math.PI * f1) / sr * i * 0.001 + phase) * 0.45 + glottal * 0.55 - b1) * clamp(f1 / sr * 6.2, 0.04, 0.65);
+      b2 += (glottal - b2) * clamp(f2 / sr * 5.0, 0.06, 0.72);
+      data[i] = clamp((b1 * 0.62 + (b2 - glottal * 0.25) * 0.38) * amp, -0.95, 0.95);
+    }
+
+    // Mix any inline <effect> tags declared on cues/sentences
+    for (const s of STATE.sentences) {
+      const effs = s.effects || [];
+      if (!effs.length) continue;
+      const span = Math.max(0.2, s.end - s.start);
+      for (const ef of effs) {
+        const pcm = synthesizeEffectPcm(ef.tag, sr);
+        const startIdx = Math.max(0, Math.floor((s.start + clamp(ef.ratio || 0, 0, 0.9) * span) * sr));
+        for (let i = 0; i < pcm.length && startIdx + i < data.length; i++) {
+          data[startIdx + i] = clamp(data[startIdx + i] * 0.45 + pcm[i], -0.95, 0.95);
+        }
+      }
+    }
+
+    const modulated = await applyVoiceModulatorToBuffer(rawBuf, { ...STATE.voiceMod, speed });
+    // Rescale sentence/viseme timestamps proportionally if speed !== 1
+    if (Math.abs(speed - 1.0) > 0.02) {
+      const scale = 1 / speed;
+      STATE.sentences.forEach((s) => { s.start *= scale; s.end *= scale; });
+      STATE.duration = Math.max(1.0, Number(modulated.duration.toFixed(4)));
+      alignSentencesToTimeline();
+    }
+    const fname = `${STATE.projectName}_${STATE.voiceMod.preset}_${speed.toFixed(2)}x.wav`.replace(/[^a-zA-Z0-9._-]/g, "_");
+    SESSION_AUDIO.store(modulated, fname, activeChar.id);
+    fitTimelineToView();
+    syncAllUI();
+    makeToast(`Baked session TTS (${fname}).`, "success");
+  }
+
+  function previewWithWebSpeech() {
+    if (!("speechSynthesis" in window)) {
+      makeToast("Web Speech preview unavailable; use Bake TTS Audio.", "info");
+      return;
+    }
+    const activeChar = getActiveCharacter();
+    const lines = STATE.sentences.filter((s) => !activeChar || s.charId === activeChar.id).map((s) => s.text).join(" ").trim();
+    if (!lines) { makeToast("Enter dialogue text first.", "error"); return; }
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(lines);
+    utt.rate = clamp(STATE.voiceMod.speed || 1.0, 0.5, 2.0);
+    utt.pitch = clamp(1.0 + (STATE.voiceMod.pitchSt || 0) / 14, 0.3, 2.0);
+    window.speechSynthesis.speak(utt);
+    makeToast("Previewing voice via Web Speech API…", "info");
+  }
+
+  // @BM-12: SPECIALIZED BLINK KEYFRAME ENGINE (TYPE 1 & TYPE 2)
+  /** Case-insensitive normalizer for Type 1 unified blink switch labels. */
+  function normalizeBlinkToken(token, outCase = "blink") {
+    const low = String(token || "").trim().toLowerCase();
+    if (low === "blink" || low === "closed" || low === "both") {
+      if (outCase === "BLINK") return "BLINK";
+      if (outCase === "Blink") return "Blink";
+      return "blink";
+    }
+    return outCase === "BLINK" ? "OPEN" : outCase === "Blink" ? "Open" : "open";
+  }
+
+  /** Type 1: Unified single-track blink keyframes (case-insensitive normalization). */
+  function generateType1BlinkKeyframes(char, fps = STATE.fps, cfg = STATE.blinkConfig) {
+    const dur = Math.max(1.0, STATE.duration);
+    const cadence = Math.max(1.2, Number(cfg.type1Cadence) || 3.2);
+    const holdFrames = Math.max(1, Math.round(cfg.type1HoldFrames || 3));
+    const closedLabel = normalizeBlinkToken("blink", cfg.type1Case || "blink");
+    const openLabel = normalizeBlinkToken("open", cfg.type1Case || "blink");
+
+    const events = [];
+    // Deterministic seeded auto-blinks
+    let t = Math.min(dur * 0.4, 1.15);
+    while (t < dur - 0.12) {
+      events.push({ time: Number(t.toFixed(4)), holdFrames, source: "auto" });
+      t += cadence;
+    }
+    // Merge manual markers (both / left / right unified into Type 1 blink)
+    for (const mb of STATE.manualBlinks) {
+      if (mb.charId === char.id) {
+        events.push({ time: Number(mb.time.toFixed(4)), holdFrames: mb.holdFrames || holdFrames, source: "manual" });
+      }
+    }
+    events.sort((a, b) => a.time - b.time);
+
+    const keyframes = [{ frame: 1, time: 0, state: openLabel, normalized: "open" }];
+    for (const ev of events) {
+      const fStart = Math.max(1, Math.round(ev.time * fps) + 1);
+      const fEnd = Math.min(Math.round(dur * fps) + 1, fStart + ev.holdFrames);
+      keyframes.push({ frame: fStart, time: Number((fStart - 1) / fps), state: closedLabel, normalized: "blink", source: ev.source });
+      keyframes.push({ frame: fEnd, time: Number((fEnd - 1) / fps), state: openLabel, normalized: "open", source: ev.source });
+    }
+    keyframes.sort((a, b) => a.frame - b.frame);
+    // Deduplicate identical consecutive frames
+    const deduped = [];
+    for (const kf of keyframes) {
+      if (deduped.length && deduped[deduped.length - 1].frame === kf.frame) deduped[deduped.length - 1] = kf;
+      else deduped.push(kf);
+    }
+    return deduped;
+  }
+
+  /** Type 2: Split blinkL + blinkR independent eyelid keyframe tracks with stagger & winks. */
+  function generateType2BlinkKeyframes(char, fps = STATE.fps, cfg = STATE.blinkConfig) {
+    const dur = Math.max(1.0, STATE.duration);
+    const cadence = Math.max(1.2, Number(cfg.type2Cadence) || 3.4);
+    const holdFrames = Math.max(1, Math.round(cfg.type2HoldFrames || 3));
+    const staggerSec = clamp(Number(cfg.type2StaggerMs) || 25, 0, 150) / 1000;
+
+    const eventsL = [];
+    const eventsR = [];
+    let t = Math.min(dur * 0.4, 1.25);
+    let idx = 0;
+    while (t < dur - 0.14) {
+      const delayR = (idx % 2 === 0 ? 1 : -1) * staggerSec;
+      eventsL.push({ time: clamp(t, 0, dur), holdFrames, source: "auto" });
+      eventsR.push({ time: clamp(t + delayR, 0, dur), holdFrames, source: "auto" });
+      t += cadence;
+      idx++;
+    }
+    for (const mb of STATE.manualBlinks) {
+      if (mb.charId !== char.id) continue;
+      if (mb.kind === "both" || mb.kind === "left") eventsL.push({ time: mb.time, holdFrames: mb.holdFrames || holdFrames, source: "manual" });
+      if (mb.kind === "both" || mb.kind === "right") eventsR.push({ time: mb.time, holdFrames: mb.holdFrames || holdFrames, source: "manual" });
+    }
+
+    const buildTrack = (events, closedName, openName) => {
+      events.sort((a, b) => a.time - b.time);
+      const out = [{ frame: 1, time: 0, state: openName }];
+      for (const ev of events) {
+        const fStart = Math.max(1, Math.round(ev.time * fps) + 1);
+        const fEnd = Math.min(Math.round(dur * fps) + 1, fStart + ev.holdFrames);
+        out.push({ frame: fStart, time: Number(((fStart - 1) / fps).toFixed(4)), state: closedName, source: ev.source });
+        out.push({ frame: fEnd, time: Number(((fEnd - 1) / fps).toFixed(4)), state: openName, source: ev.source });
+      }
+      out.sort((a, b) => a.frame - b.frame);
+      const dedup = [];
+      for (const kf of out) {
+        if (dedup.length && dedup[dedup.length - 1].frame === kf.frame) dedup[dedup.length - 1] = kf;
+        else dedup.push(kf);
+      }
+      return dedup;
+    };
+
+    return {
+      blinkL: buildTrack(eventsL, "blinkL", "openL"),
+      blinkR: buildTrack(eventsR, "blinkR", "openR")
+    };
+  }
+
+  function exportBlinkType1(format) {
+    const targetId = document.getElementById("exportCharSelect").value || STATE.activeCharacterId;
+    const char = STATE.characters.find((c) => c.id === targetId) || getActiveCharacter();
+    if (!char) return;
+    const kfs = generateType1BlinkKeyframes(char, STATE.fps, STATE.blinkConfig);
+    const base = `${STATE.projectName}_${char.name}_blink_type1`.replace(/[^a-zA-Z0-9._-]/g, "_");
+    if (format === "dat") {
+      const content = ["MOHOSwitch1", ...kfs.map((k) => `${k.frame} ${k.state}`)].join("\n") + "\n";
+      downloadBlob(new Blob([content], { type: "text/plain;charset=utf-8" }), `${base}.dat`);
+    } else if (format === "tsv") {
+      const content = ["frame\ttime_sec\tstate\tnormalized", ...kfs.map((k) => `${k.frame}\t${k.time.toFixed(4)}\t${k.state}\t${k.normalized}`)].join("\n") + "\n";
+      downloadBlob(new Blob([content], { type: "text/tab-separated-values;charset=utf-8" }), `${base}.tsv`);
+    } else {
+      const payload = { schema: "lip-sync-studio-blink-type1", caseInsensitive: true, character: char.name, fps: STATE.fps, duration: STATE.duration, keyframes: kfs };
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `${base}.json`);
+    }
+    makeToast(`Exported Type 1 unified blink (.${format}).`, "success");
+  }
+
+  function exportBlinkType2(format) {
+    const targetId = document.getElementById("exportCharSelect").value || STATE.activeCharacterId;
+    const char = STATE.characters.find((c) => c.id === targetId) || getActiveCharacter();
+    if (!char) return;
+    const tracks = generateType2BlinkKeyframes(char, STATE.fps, STATE.blinkConfig);
+    const base = `${STATE.projectName}_${char.name}_blinkLR_type2`.replace(/[^a-zA-Z0-9._-]/g, "_");
+    if (format === "dat") {
+      const content = [
+        "MOHOSwitch1",
+        "# track: blinkL",
+        ...tracks.blinkL.map((k) => `${k.frame} ${k.state}`),
+        "# track: blinkR",
+        ...tracks.blinkR.map((k) => `${k.frame} ${k.state}`)
+      ].join("\n") + "\n";
+      downloadBlob(new Blob([content], { type: "text/plain;charset=utf-8" }), `${base}.dat`);
+    } else if (format === "tsv") {
+      const frameSet = new Set([...tracks.blinkL.map((k) => k.frame), ...tracks.blinkR.map((k) => k.frame)]);
+      const sortedFrames = Array.from(frameSet).sort((a, b) => a - b);
+      let stL = "openL", stR = "openR";
+      const mapL = new Map(tracks.blinkL.map((k) => [k.frame, k.state]));
+      const mapR = new Map(tracks.blinkR.map((k) => [k.frame, k.state]));
+      const rows = ["frame\ttime_sec\tblinkL\tblinkR"];
+      for (const f of sortedFrames) {
+        if (mapL.has(f)) stL = mapL.get(f);
+        if (mapR.has(f)) stR = mapR.get(f);
+        rows.push(`${f}\t${((f - 1) / STATE.fps).toFixed(4)}\t${stL}\t${stR}`);
+      }
+      downloadBlob(new Blob([rows.join("\n") + "\n"], { type: "text/tab-separated-values;charset=utf-8" }), `${base}.tsv`);
+    } else {
+      const payload = { schema: "lip-sync-studio-blink-type2", character: char.name, fps: STATE.fps, duration: STATE.duration, staggerMs: STATE.blinkConfig.type2StaggerMs, tracks };
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `${base}.json`);
+    }
+    makeToast(`Exported Type 2 split blinkL+blinkR (.${format}).`, "success");
+  }
+
+  function addManualBlink(kind) {
+    const c = getActiveCharacter();
+    if (!c) return;
+    STATE.manualBlinks.push({ id: uid("mb"), charId: c.id, time: Number(STATE.playhead.toFixed(4)), kind, holdFrames: STATE.blinkConfig.type1HoldFrames || 3 });
+    updateManualBlinkUI();
+    makeToast(`Added ${kind === "both" ? "unified blink" : kind === "left" ? "blinkL" : "blinkR"} marker at ${STATE.playhead.toFixed(2)}s.`, "info");
+  }
+
+  function updateManualBlinkUI() {
+    const el = document.getElementById("manualBlinkCount");
+    if (el) el.textContent = `${STATE.manualBlinks.length} mark${STATE.manualBlinks.length === 1 ? "" : "s"}`;
+  }
+
+  function setTimelineTool(tool) {
+    STATE.timelineTool = tool;
+    for (const [id, name] of [["toolSelect", "select"], ["toolEdit", "edit"], ["toolPan", "pan"]]) {
+      const b = document.getElementById(id);
+      if (b) b.setAttribute("aria-pressed", String(tool === name));
+    }
+    tlCanvas.style.cursor = tool === "pan" ? "grab" : tool === "edit" ? "ew-resize" : "pointer";
+  }
+
+  function updateSelectionUI() {
+    const r = document.getElementById("selectionReadout");
+    const playBtn = document.getElementById("btnPlaySelection");
+    const editBtn = document.getElementById("btnEditShape");
+    if (!r || !playBtn) return;
+    if (STATE.selectionRange) {
+      const d = STATE.timeDisplayUnit === "f"
+        ? `${Math.max(1, Math.round((STATE.selectionRange.end - STATE.selectionRange.start) * STATE.fps))}f`
+        : `${Math.max(0, STATE.selectionRange.end - STATE.selectionRange.start).toFixed(2)}s`;
+      r.textContent = `${STATE.selectionRange.label} · ${d}`;
+      playBtn.disabled = false;
+    } else {
+      r.textContent = "Tap wave to select";
+      playBtn.disabled = true;
+    }
+    if (editBtn) {
+      editBtn.disabled = !STATE.selectedSegment || Boolean(STATE.pendingBake && STATE.pendingBake.active);
+    }
+  }
+
+  function playSelectionRangeImmediate(range) {
+    if (!range) return;
+    STATE.selectionRange = range;
+    STATE.playingSelectionOnly = true;
+    STATE.playhead = range.start;
+    AUDIO_ENGINE.play(range.start);
+    updateSelectionUI();
+    updateTransportButtons();
+    updateTimecode();
+  }
+
+  function swapSelectedSegment(dir) {
+    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (!STATE.selectedSegment) return;
+    const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
+    if (!char) return;
+    const i = STATE.selectedSegment.index;
+    const j = i + dir;
+    if (j < 0 || j >= char.visemes.length) return;
+    pushHistory();
+    const a = char.visemes[i], b = char.visemes[j];
+    const tmpId = a.visemeId, tmpInt = a.intensity, tmpWord = a.word;
+    a.visemeId = b.visemeId; a.intensity = b.intensity; a.word = b.word;
+    b.visemeId = tmpId; b.intensity = tmpInt; b.word = tmpWord;
+    STATE.selectedSegment = { charId: char.id, index: j };
+    updateSegmentInspector();
+    renderVisemePalette();
+  }
+
+  function scaleSelectedSegmentSpan(factor) {
+    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (!STATE.selectedSegment) return;
+    const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
+    if (!char) return;
+    const i = STATE.selectedSegment.index;
+    const seg = char.visemes[i];
+    if (!seg) return;
+    pushHistory();
+    const curDur = seg.end - seg.start;
+    const nextDur = clamp(curDur * factor, 0.04, Math.min(2.5, STATE.duration * 0.5));
+    const delta = nextDur - curDur;
+    if (i < char.visemes.length - 1) {
+      const right = char.visemes[i + 1];
+      const maxDelta = Math.max(0, right.end - right.start - 0.03);
+      const applied = clamp(delta, -Math.max(0, curDur - 0.04), maxDelta);
+      seg.end = Number((seg.end + applied).toFixed(4));
+      right.start = seg.end;
+    } else if (i > 0) {
+      const left = char.visemes[i - 1];
+      const applied = clamp(delta, -Math.max(0, curDur - 0.04), Math.max(0, left.end - left.start - 0.03));
+      seg.start = Number((seg.start - applied).toFixed(4));
+      left.end = seg.start;
+    }
+    normalizeCharacterVisemes(char);
+    updateSegmentInspector();
+  }
+
+  // @BM-13: CONTROL SCRIPT, WIZARDS & WORD BREAKDOWN
+  const EFFECT_TAGS = Object.freeze(["laugh", "sigh", "gasp", "chuckle", "cough", "pause", "whisper", "shout"]);
+
+  function ensureCharacterByName(name) {
+    const clean = String(name || "").trim();
+    if (!clean) return getActiveCharacter();
+    const existing = STATE.characters.find((c) => c.name.toLowerCase() === clean.toLowerCase());
+    if (existing) return existing;
+    const palette = ["#34526b", "#5c3d4f", "#3e5c4a", "#6b4f2f", "#4a436e", "#2f5f66"];
+    const skins = ["#e8be9e", "#c99674", "#f0ccb0", "#a67052"];
+    const idx = STATE.characters.length;
+    const ch = {
+      id: uid("char"),
+      name: clean,
+      assetKey: idx % 2 === 0 ? "alex" : "maya",
+      skin: skins[idx % skins.length],
+      hair: idx % 2 === 0 ? "#2f241f" : "#3a2520",
+      shirt: palette[idx % palette.length],
+      mouthScale: 1.0,
+      mouthX: 0,
+      mouthY: 52,
+      blinkSec: 3.2 + (idx % 3) * 0.4,
+      visemes: [{ id: uid("v"), start: 0, end: STATE.duration, visemeId: 0, intensity: 1.0, word: "" }],
+      customAssets: null
+    };
+    STATE.characters.push(ch);
+    normalizeCharacterVisemes(ch);
+    return ch;
+  }
+
+  function parseTimerValue(raw, defaultUnit = STATE.timeDisplayUnit, fps = STATE.fps) {
+    const s = String(raw || "").trim().replace(/^(?:s|e)\s*=\s*/i, "");
+    if (!s) return 0;
+    const lower = s.toLowerCase();
+    if (lower.endsWith("ms")) return Math.max(0, (parseFloat(lower) || 0) / 1000);
+    if (lower.endsWith("s")) return Math.max(0, parseFloat(lower) || 0);
+    if (lower.endsWith("f")) return Math.max(0, (parseFloat(lower) || 0) / fps);
+    if (s.includes(":")) {
+      const parts = s.replace(",", ".").split(":").map((p) => parseFloat(p) || 0);
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+    }
+    const num = parseFloat(s);
+    if (!Number.isFinite(num)) return 0;
+    if (defaultUnit === "f") return Math.max(0, num / fps);
+    return Math.max(0, num);
+  }
+
+  function extractEffectsAndCleanText(rawText) {
+    const effects = [];
+    const totalLen = Math.max(1, rawText.length);
+    let clean = rawText.replace(/<([a-zA-Z0-9_-]+)>/g, (match, tag, offset) => {
+      effects.push({ tag: tag.toLowerCase(), ratio: clamp(offset / totalLen, 0, 1) });
+      return " ";
+    });
+    clean = clean.replace(/\s+/g, " ").trim();
+    return { cleanText: clean, effects };
+  }
+
+  function parseControlScript(rawText, fps = STATE.fps) {
+    const lines = String(rawText || "").split(/\r?\n/);
+    const cues = [];
+    const re = /^\s*\{([^}]+)\}\s*\[([^\]]+)\]\s*(.*)$/;
+    let cursor = 0;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const m = trimmed.match(re);
+      if (m) {
+        const charName = m[1].trim();
+        const timerRaw = m[2].trim();
+        const bodyRaw = m[3].trim();
+        const dashIdx = timerRaw.indexOf("-");
+        let start = cursor;
+        let end = cursor + 2.0;
+        if (dashIdx >= 0) {
+          const left = timerRaw.slice(0, dashIdx).trim();
+          const right = timerRaw.slice(dashIdx + 1).trim();
+          const hasSecHint = /[se]=|s$/i.test(left) || /[se]=|s$/i.test(right) || left.includes(".") || right.includes(".");
+          const unitHint = hasSecHint ? "s" : STATE.timeDisplayUnit;
+          start = parseTimerValue(left, unitHint, fps);
+          end = parseTimerValue(right, unitHint, fps);
+        } else {
+          const hasSecHint = /[se]=|s$/i.test(timerRaw) || timerRaw.includes(".");
+          start = parseTimerValue(timerRaw, hasSecHint ? "s" : STATE.timeDisplayUnit, fps);
+          end = start + 2.0;
+        }
+        if (end <= start + 0.08) end = start + 0.5;
+        const { cleanText, effects } = extractEffectsAndCleanText(bodyRaw);
+        cues.push({ id: uid("cue"), charName, start: Number(start.toFixed(4)), end: Number(end.toFixed(4)), rawText: bodyRaw, text: cleanText, effects });
+        cursor = end + 0.1;
+      } else {
+        // Plain fallback line assigned to active character
+        const active = getActiveCharacter();
+        const { cleanText, effects } = extractEffectsAndCleanText(trimmed);
+        if (cleanText || effects.length) {
+          cues.push({
+            id: uid("cue"),
+            charName: active ? active.name : "Alex",
+            start: Number(cursor.toFixed(4)),
+            end: Number((cursor + 2.2).toFixed(4)),
+            rawText: trimmed,
+            text: cleanText,
+            effects
+          });
+          cursor += 2.3;
+        }
+      }
+    }
+    return cues;
+  }
+
+  function buildControlScriptFromSentences(sentences = STATE.sentences, unit = STATE.timeDisplayUnit) {
+    return sentences.map((s) => {
+      const ch = STATE.characters.find((c) => c.id === s.charId);
+      const name = ch ? ch.name : "Alex";
+      const tStart = unit === "f" ? `${Math.round(s.start * STATE.fps)}` : `s=${s.start.toFixed(2)}`;
+      const tEnd = unit === "f" ? `${Math.round(s.end * STATE.fps)}` : `E=${s.end.toFixed(2)}`;
+      const effStr = (s.effects || []).map((e) => `<${e.tag}>`).join(" ");
+      const body = [effStr, s.text || ""].filter(Boolean).join(" ").trim();
+      return `{${name}} [${tStart}-${tEnd}] ${body}`;
+    }).join("\n");
+  }
+
+  function buildAfterScriptPlainText(sentences = STATE.sentences) {
+    return sentences.map((s) => {
+      const ch = STATE.characters.find((c) => c.id === s.charId);
+      const clean = String(s.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      if (!clean) return "";
+      return `${ch ? ch.name : "Speaker"}: ${clean}`;
+    }).filter(Boolean).join("\n");
+  }
+
+  function renderAfterScript() {
+    const box = document.getElementById("afterScriptView");
+    if (!box) return;
+    if (!STATE.sentences.length) {
+      box.textContent = "No dialogue lines yet.";
+      return;
+    }
+    box.innerHTML = "";
+    for (const s of STATE.sentences) {
+      const clean = String(s.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      if (!clean) continue;
+      const ch = STATE.characters.find((c) => c.id === s.charId);
+      const row = document.createElement("div");
+      row.className = "after-script-line";
+      const sp = document.createElement("span");
+      sp.className = "after-script-speaker";
+      sp.style.color = ch ? (ch.shirt || "var(--accent)") : "var(--accent)";
+      sp.textContent = ch ? ch.name : "Speaker";
+      const tx = document.createElement("span");
+      tx.textContent = clean;
+      row.appendChild(sp);
+      row.appendChild(tx);
+      box.appendChild(row);
+    }
+  }
+
+  function applyControlScriptToTimeline(rawText, extendDuration = true) {
+    const cues = parseControlScript(rawText, STATE.fps);
+    if (!cues.length) {
+      makeToast("No valid cues found. Use {Name} [s=0.0-E=2.5] text.", "error");
+      return;
+    }
+    pushHistory();
+    const maxEnd = Math.max(...cues.map((c) => c.end), 1.0);
+    if (extendDuration && maxEnd > STATE.duration) STATE.duration = Number((maxEnd + 0.4).toFixed(2));
+    STATE.controlScriptText = rawText;
+    STATE.scriptCues = cues;
+    STATE.sentences = cues.map((c) => {
+      const ch = ensureCharacterByName(c.charName);
+      return {
+        id: uid("s"),
+        charId: ch.id,
+        start: clamp(c.start, 0, Math.max(0.2, STATE.duration - 0.1)),
+        end: clamp(c.end, Math.min(c.start + 0.12, STATE.duration), STATE.duration),
+        text: c.text || "",
+        effects: c.effects || [],
+        phrases: []
+      };
+    });
+    alignSentencesToTimeline();
+    fitTimelineToView();
+    syncAllUI();
+    makeToast(`Parsed ${cues.length} cue${cues.length === 1 ? "" : "s"} into unified timeline.`, "success");
+  }
+
+  function toggleTimeDisplayUnit() {
+    STATE.timeDisplayUnit = STATE.timeDisplayUnit === "s" ? "f" : "s";
+    const btn = document.getElementById("btnToggleTimeUnit");
+    if (btn) btn.textContent = STATE.timeDisplayUnit === "f" ? "f | s" : "s | f";
+    const lbl = document.getElementById("ttsStartUnitLbl");
+    if (lbl) lbl.textContent = STATE.timeDisplayUnit;
+    const inp = document.getElementById("ttsStartInput");
+    if (inp) {
+      inp.step = STATE.timeDisplayUnit === "f" ? "1" : "0.05";
+      inp.value = STATE.timeDisplayUnit === "f"
+        ? String(Math.round((STATE.ttsStartTime || 0) * STATE.fps))
+        : (STATE.ttsStartTime || 0).toFixed(2);
+    }
+    updateTimecode();
+    updateSelectionUI();
+    renderTimeline();
+  }
+
+  // Script Builder Wizard
+  function updateScriptWizardPreview() {
+    const chSel = document.getElementById("wizCharSelect");
+    const unit = document.getElementById("wizUnitSelect").value;
+    const st = parseFloat(document.getElementById("wizStartInput").value) || 0;
+    const en = parseFloat(document.getElementById("wizEndInput").value) || (unit === "f" ? st + 48 : st + 2.5);
+    const body = document.getElementById("wizLineInput").value.trim();
+    const charName = chSel.options[chSel.selectedIndex]?.textContent || "Alex";
+    const timer = unit === "f" ? `${Math.round(st)}-${Math.round(en)}` : `s=${st.toFixed(2)}-E=${en.toFixed(2)}`;
+    document.getElementById("wizPreviewLine").textContent = `{${charName}} [${timer}] ${body}`;
+  }
+
+  function openScriptWizard() {
+    const chSel = document.getElementById("wizCharSelect");
+    chSel.innerHTML = "";
+    STATE.characters.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.name;
+      if (c.id === STATE.activeCharacterId) opt.selected = true;
+      chSel.appendChild(opt);
+    });
+    const unitSel = document.getElementById("wizUnitSelect");
+    unitSel.value = STATE.timeDisplayUnit;
+    document.getElementById("wizStartInput").value = STATE.timeDisplayUnit === "f"
+      ? String(Math.round(STATE.playhead * STATE.fps))
+      : STATE.playhead.toFixed(2);
+    document.getElementById("wizEndInput").value = STATE.timeDisplayUnit === "f"
+      ? String(Math.round((STATE.playhead + 2.5) * STATE.fps))
+      : (STATE.playhead + 2.5).toFixed(2);
+
+    const chips = document.getElementById("wizEffectChips");
+    chips.innerHTML = "";
+    EFFECT_TAGS.forEach((tag) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "effect-chip";
+      b.textContent = `<${tag}>`;
+      b.addEventListener("click", () => {
+        const ta = document.getElementById("wizLineInput");
+        ta.value = `${ta.value}${ta.value && !ta.value.endsWith(" ") ? " " : ""}<${tag}> `;
+        ta.focus();
+        updateScriptWizardPreview();
+      });
+      chips.appendChild(b);
+    });
+    updateScriptWizardPreview();
+    document.getElementById("scriptWizardModal").classList.add("open");
+  }
+
+  // Unrecognized Word Breakdown Wizard
+  let _wizWordSeq = [];
+  function renderWordWizardSeq() {
+    const bar = document.getElementById("wizWordSeqBar");
+    bar.innerHTML = "";
+    if (!_wizWordSeq.length) {
+      const empty = document.createElement("span");
+      empty.style.cssText = "font-size:11px;color:var(--text-muted);";
+      empty.textContent = "Click viseme shapes below to build pronunciation.";
+      bar.appendChild(empty);
+      return;
+    }
+    _wizWordSeq.forEach((vid, idx) => {
+      const vObj = VISEME_BY_ID.get(vid) || MASTER_VISEMES[0];
+      const tok = document.createElement("button");
+      tok.type = "button";
+      tok.className = "wizard-seq-token";
+      tok.style.borderColor = vObj.color;
+      tok.textContent = `${vObj.code} ×`;
+      tok.addEventListener("click", () => {
+        _wizWordSeq.splice(idx, 1);
+        renderWordWizardSeq();
+      });
+      bar.appendChild(tok);
+    });
+  }
+
+  function openWordWizard() {
+    const list = document.getElementById("wordWizardList");
+    list.innerHTML = "";
+    if (!STATE.unrecognizedWords.length) {
+      const note = document.createElement("div");
+      note.className = "section-note";
+      note.textContent = "All words in the current script matched a dictionary. You can still add custom pronunciations below.";
+      list.appendChild(note);
+    } else {
+      STATE.unrecognizedWords.forEach((item, i) => {
+        const row = document.createElement("div");
+        row.className = "wizard-word-row";
+        row.setAttribute("aria-selected", String(i === 0));
+        const gText = item.g2pGuess.map((id) => (VISEME_BY_ID.get(id) || MASTER_VISEMES[0]).code).join(" ");
+        row.innerHTML = `<span class="mono" style="font-weight:700;color:var(--amber);">${escapeHtml(item.word)}</span><span class="mono" style="font-size:11px;color:var(--text-muted);">G2P: ${escapeHtml(gText)} (${item.count}×)</span>`;
+        row.addEventListener("click", () => {
+          Array.from(list.children).forEach((el) => el.setAttribute("aria-selected", "false"));
+          row.setAttribute("aria-selected", "true");
+          document.getElementById("wizWordInput").value = item.word;
+          _wizWordSeq = item.g2pGuess.slice();
+          renderWordWizardSeq();
+        });
+        list.appendChild(row);
+      });
+      document.getElementById("wizWordInput").value = STATE.unrecognizedWords[0].word;
+      _wizWordSeq = STATE.unrecognizedWords[0].g2pGuess.slice();
+    }
+
+    const grid = document.getElementById("wizWordVisemeGrid");
+    grid.innerHTML = "";
+    MASTER_VISEMES.forEach((v) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wizard-viseme-chip";
+      const mini = document.createElement("canvas");
+      mini.width = 44; mini.height = 24;
+      const mctx = mini.getContext("2d");
+      drawProceduralMouth(mctx, v.id, 22, 12, 16, 1.0);
+      const lbl = document.createElement("span");
+      lbl.textContent = v.code;
+      btn.appendChild(mini);
+      btn.appendChild(lbl);
+      btn.addEventListener("click", () => {
+        _wizWordSeq.push(v.id);
+        renderWordWizardSeq();
+      });
+      grid.appendChild(btn);
+    });
+    renderWordWizardSeq();
+    document.getElementById("wordWizardModal").classList.add("open");
+  }
+
+  // @BM-14: INTELLIGENT BAKE SPLICER & EFFECT SYNTH
+  function synthesizeEffectPcm(tag, sr = 22050) {
+    const low = String(tag || "").toLowerCase();
+    if (low === "pause") return new Float32Array(Math.floor(0.45 * sr));
+    const durMap = { laugh: 0.72, chuckle: 0.42, sigh: 0.65, gasp: 0.38, cough: 0.34, whisper: 0.42, shout: 0.50 };
+    const dur = durMap[low] || 0.42;
+    const len = Math.floor(dur * sr);
+    const out = new Float32Array(len);
+    let phase = 0;
+    let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const u = t / dur;
+      let val = 0;
+      if (low === "laugh" || low === "chuckle") {
+        const rate = low === "laugh" ? 5.6 : 7.0;
+        const burst = Math.max(0, Math.sin(2 * Math.PI * rate * t));
+        const f0 = (low === "laugh" ? 260 : 210) * (1 - 0.18 * u) * (1 + 0.12 * burst);
+        phase += (2 * Math.PI * f0) / sr;
+        const voiced = Math.sin(phase) * 0.55 + Math.sin(2 * phase) * 0.25;
+        const breath = (Math.random() * 2 - 1) * 0.28;
+        val = (voiced + breath) * Math.pow(burst, 1.4) * Math.sin(Math.PI * u) * 0.5;
+      } else if (low === "sigh" || low === "whisper") {
+        const env = Math.sin(Math.PI * u) * (1 - 0.45 * u);
+        lp += ((Math.random() * 2 - 1) - lp) * (low === "sigh" ? 0.12 : 0.28);
+        val = lp * env * 0.42;
+      } else if (low === "gasp") {
+        const env = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), 0.7);
+        lp += ((Math.random() * 2 - 1) - lp) * 0.35;
+        val = lp * env * 0.48;
+      } else if (low === "cough") {
+        const b1 = Math.exp(-Math.pow((t - 0.08) / 0.04, 2));
+        const b2 = Math.exp(-Math.pow((t - 0.21) / 0.05, 2));
+        val = ((Math.random() * 2 - 1) * 0.75 + Math.sin(2 * Math.PI * 120 * t) * 0.25) * (b1 + b2 * 0.8) * 0.5;
+      } else if (low === "shout") {
+        const f0 = 240 + 80 * Math.sin(Math.PI * u);
+        phase += (2 * Math.PI * f0) / sr;
+        val = Math.tanh((Math.sin(phase) + 0.6 * Math.sin(2 * phase) + 0.3 * Math.sin(3 * phase)) * 1.6) * Math.sin(Math.PI * u) * 0.36;
+      }
+      out[i] = clamp(val, -0.95, 0.95);
+    }
+    return out;
+  }
+
+  /** Intelligently speed-fits insertBuffer into [startSec, endSec] and raised-cosine crossfades both sides. */
+  async function spliceBufferWithCrossfade(origBuf, insertBuf, startSec, endSec, fadeSec = 0.045) {
+    const sr = origBuf.sampleRate;
+    const sIdx = Math.max(0, Math.floor(startSec * sr));
+    const slotDur = Math.max(0.12, endSec - startSec);
+    const eIdx = Math.min(origBuf.length, Math.floor((startSec + slotDur) * sr));
+
+    // Speed-fit replacement phrase intelligently so it fits inside the selected slot
+    let fittedBuf = insertBuf;
+    const ratio = clamp(insertBuf.duration / slotDur, 0.6, 2.25);
+    if (Math.abs(ratio - 1.0) > 0.04 || insertBuf.sampleRate !== sr) {
+      const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(slotDur * sr)), sr);
+      const src = off.createBufferSource();
+      src.buffer = insertBuf;
+      src.playbackRate.value = ratio;
+      src.connect(off.destination);
+      src.start(0);
+      fittedBuf = await off.startRendering();
+    }
+
+    const outLen = Math.max(origBuf.length, sIdx + fittedBuf.length);
+    const outBuf = new AudioBuffer({ numberOfChannels: 1, length: outLen, sampleRate: sr });
+    const dst = outBuf.getChannelData(0);
+    const orig = origBuf.getChannelData(0);
+    const ins = fittedBuf.getChannelData(0);
+    dst.set(orig);
+
+    const fadeN = Math.min(Math.floor(fadeSec * sr), Math.floor(fittedBuf.length * 0.25));
+    const targetEnd = Math.min(outLen, sIdx + fittedBuf.length);
+    for (let i = 0; i < targetEnd - sIdx; i++) {
+      const idx = sIdx + i;
+      const aOrig = idx < orig.length ? orig[idx] : 0;
+      const aIns = i < ins.length ? ins[i] : 0;
+      let mix = 1.0;
+      if (i < fadeN) mix = 0.5 - 0.5 * Math.cos((Math.PI * i) / Math.max(1, fadeN));
+      else if (i >= targetEnd - sIdx - fadeN) {
+        const rem = targetEnd - sIdx - 1 - i;
+        mix = 0.5 - 0.5 * Math.cos((Math.PI * rem) / Math.max(1, fadeN));
+      }
+      dst[idx] = clamp(aOrig * (1 - mix) + aIns * mix, -0.98, 0.98);
+    }
+    // Gently clear residual tail inside [targetEnd, eIdx) if slot was longer
+    if (targetEnd < eIdx) {
+      for (let idx = targetEnd; idx < eIdx && idx < outLen; idx++) dst[idx] *= 0.15;
+    }
+    return { buffer: outBuf, fittedRatio: ratio, actualEnd: Number((targetEnd / sr).toFixed(4)) };
+  }
+
+  async function synthesizePhraseBufferWithEffects(text, char, startSec, endSec, sr = 22050) {
+    const { cleanText, effects } = extractEffectsAndCleanText(text);
+    const words = cleanText.split(/\s+/).filter(Boolean);
+    const visSeq = [];
+    for (const w of words) visSeq.push(...wordToVisemeIds(w));
+    if (!visSeq.length && !effects.length) visSeq.push(1, 2, 3, 7, 1);
+
+    const dur = Math.max(0.25, endSec - startSec);
+    const len = Math.max(1, Math.ceil(dur * sr));
+    const buf = new AudioBuffer({ numberOfChannels: 1, length: len, sampleRate: sr });
+    const data = buf.getChannelData(0);
+    const pitchMul = Math.pow(2, clamp(STATE.voiceMod.pitchSt || 0, -12, 12) / 12);
+    const formMul = clamp(STATE.voiceMod.formant || 1.0, 0.65, 1.55);
+    const baseF0 = char && char.assetKey === "maya" ? 218 : 138;
+    const whisperMode = STATE.voiceMod.preset === "whisper";
+
+    if (visSeq.length) {
+      let phase = 0, f1 = 500, f2 = 1500, b1 = 0, b2 = 0;
+      for (let i = 0; i < data.length; i++) {
+        const u = i / data.length;
+        const vid = visSeq[Math.min(visSeq.length - 1, Math.floor(u * visSeq.length))];
+        const target = FORMANT_TARGETS[vid] || FORMANT_TARGETS[0];
+        f1 += (target[0] * formMul - f1) * 0.01;
+        f2 += (target[1] * formMul - f2) * 0.01;
+        const amp = target[3] * 0.30;
+        const t = i / sr;
+        const f0 = baseF0 * pitchMul * (1 + 0.04 * Math.sin(2 * Math.PI * 1.6 * t));
+        phase += (2 * Math.PI * f0) / sr;
+        const glot = whisperMode ? (Math.random() * 2 - 1) * 0.6 : (0.55 * Math.sin(phase) + 0.28 * Math.sin(2 * phase) + 0.14 * Math.sin(3 * phase));
+        b1 += (glot - b1) * clamp((f1 / sr) * 6.0, 0.04, 0.65);
+        b2 += (glot - b2) * clamp((f2 / sr) * 5.0, 0.06, 0.72);
+        data[i] = clamp((b1 * 0.6 + b2 * 0.4) * amp, -0.95, 0.95);
+      }
+    }
+
+    // Mix synthesized <effect> tags directly at their relative ratios
+    for (const ef of effects) {
+      const pcm = synthesizeEffectPcm(ef.tag, sr);
+      const offset = Math.floor(clamp(ef.ratio, 0, 0.85) * data.length);
+      for (let i = 0; i < pcm.length && offset + i < data.length; i++) {
+        data[offset + i] = clamp(data[offset + i] * 0.45 + pcm[i], -0.95, 0.95);
+      }
+    }
+    return applyVoiceModulatorToBuffer(buf, { ...STATE.voiceMod, speed: 1.0 });
+  }
+
+  function updateBakeBannerUI() {
+    const banner = document.getElementById("bakePreviewBanner");
+    const txt = document.getElementById("bakeBannerText");
+    if (!banner || !txt) return;
+    if (STATE.pendingBake && STATE.pendingBake.active) {
+      banner.classList.add("open");
+      txt.textContent = `Editing locked during Bake Preview · ${STATE.pendingBake.label} [${formatUnit(STATE.pendingBake.startSec)}–${formatUnit(STATE.pendingBake.endSec)}]`;
+    } else {
+      banner.classList.remove("open");
+    }
+  }
+
+  async function startBakePreview(mode) {
+    if (!AUDIO_ENGINE.buffer) {
+      makeToast("Load or generate audio before baking.", "error");
+      return;
+    }
+    const origBuf = AUDIO_ENGINE.buffer;
+    const sr = origBuf.sampleRate;
+    const activeChar = getActiveCharacter();
+    let startSec = 0, endSec = Math.min(origBuf.duration, 2.5), insertBuf = null, label = "TTS Insert";
+
+    if (mode === "dub") {
+      if (!STATE.selectionRange) {
+        makeToast("Select a phrase, word, or viseme range on the waveform first.", "error");
+        return;
+      }
+      startSec = STATE.selectionRange.start;
+      endSec = Math.max(startSec + 0.2, STATE.selectionRange.end);
+      if (STATE.dubAudioBuffer) {
+        insertBuf = await applyVoiceModulatorToBuffer(STATE.dubAudioBuffer, { ...STATE.voiceMod, speed: 1.0 });
+        label = `Dub (${STATE.dubAudioName || "clip"})`;
+      } else {
+        const text = document.getElementById("ttsInsertText").value.trim() || STATE.selectionRange.label || "hello";
+        insertBuf = await synthesizePhraseBufferWithEffects(text, activeChar, startSec, endSec, sr);
+        label = "Dub TTS";
+      }
+    } else {
+      const rawVal = parseFloat(document.getElementById("ttsStartInput").value) || 0;
+      startSec = clamp(STATE.timeDisplayUnit === "f" ? rawVal / STATE.fps : rawVal, 0, Math.max(0, origBuf.duration - 0.1));
+      const text = document.getElementById("ttsInsertText").value.trim() || (STATE.sentences[0]?.text || "hello world");
+      const estDur = Math.max(0.6, Math.min(6.0, text.split(/\s+/).length * 0.36 / clamp(STATE.voiceMod.speed || 1.0, 0.5, 2.0)));
+      endSec = clamp(startSec + estDur, startSec + 0.25, Math.max(origBuf.duration, startSec + estDur));
+      insertBuf = await synthesizePhraseBufferWithEffects(text, activeChar, startSec, endSec, sr);
+      label = "TTS Insert";
+    }
+
+    const spliced = await spliceBufferWithCrossfade(origBuf, insertBuf, startSec, endSec, 0.045);
+    STATE.pendingBake = {
+      active: true,
+      mode,
+      origBuffer: origBuf,
+      origDuration: STATE.duration,
+      origPeaks: STATE.waveformPeaks.slice(),
+      previewBuffer: spliced.buffer,
+      startSec: Number(startSec.toFixed(4)),
+      endSec: spliced.actualEnd,
+      label: `${label} (${spliced.fittedRatio.toFixed(2)}× fit)`
+    };
+
+    AUDIO_ENGINE.buffer = spliced.buffer;
+    STATE.duration = Math.max(1.0, Number(spliced.buffer.duration.toFixed(4)));
+    AUDIO_ENGINE.computeWaveform(spliced.buffer, Math.min(4096, Math.max(800, Math.ceil(spliced.buffer.duration * 160))));
+    updateBakeBannerUI();
+    renderTimeline();
+    makeToast("Bake preview ready — timeline editing locked until Apply or Discard.", "info");
+  }
+
+  function applyPendingBake() {
+    if (!STATE.pendingBake || !STATE.pendingBake.active) return;
+    pushHistory();
+    const pb = STATE.pendingBake;
+    STATE.pendingBake = null;
+    const fname = `${STATE.projectName}_baked.wav`.replace(/[^a-zA-Z0-9._-]/g, "_");
+    SESSION_AUDIO.store(pb.previewBuffer, fname, STATE.activeCharacterId);
+    alignSentencesToTimeline();
+    updateBakeBannerUI();
+    syncAllUI();
+    makeToast("Applied bake with smooth crossfade into session audio.", "success");
+  }
+
+  function discardPendingBake() {
+    if (!STATE.pendingBake || !STATE.pendingBake.active) return;
+    const pb = STATE.pendingBake;
+    STATE.pendingBake = null;
+    AUDIO_ENGINE.buffer = pb.origBuffer;
+    STATE.duration = pb.origDuration;
+    STATE.waveformPeaks = pb.origPeaks;
+    updateBakeBannerUI();
+    renderTimeline();
+    makeToast("Discarded bake preview and restored original audio.", "info");
+  }
+
+  // @BM-15: UNIVERSAL SUBTITLE TRANSPOSER
+  function detectSubtitleFormat(rawText, filename = "") {
+    const ext = String(filename || "").toLowerCase().split(".").pop();
+    const t = String(rawText || "").trim();
+    if (!t) return "txt";
+    if (ext === "json" || t.startsWith("{") || t.startsWith("[")) return "json";
+    if (ext === "vtt" || /^WEBVTT\b/i.test(t)) return "vtt";
+    if (ext === "ass" || ext === "ssa" || /\[Script Info\]|Dialogue:\s*\d+/i.test(t)) return "ass";
+    if (ext === "ttml" || ext === "xml" || /<tt[\s>]|<p\s+begin=/i.test(t)) return "ttml";
+    if (ext === "sub" || /^\{\d+\}\{\d+\}/.test(t)) return "sub";
+    if (ext === "lrc" || /^\[\d{1,2}:\d{2}(?:\.\d+)?\]/m.test(t)) return "lrc";
+    if (ext === "sbv" || /^\d+:\d{2}:\d{2}\.\d+,\d+:\d{2}:\d{2}\.\d+/m.test(t)) return "sbv";
+    if (ext === "srt" || /\d{2}:\d{2}:\d{2},\d{3}\s*-->\s*\d{2}:\d{2}:\d{2},\d{3}/.test(t)) return "srt";
+    if (/\d{1,2}:\d{2}(?::\d{2})?[.,]\d+\s*-->\s*/.test(t)) return "vtt";
+    return "txt";
+  }
+
+  function parseSubTimestamp(ts) {
+    const clean = String(ts || "").trim().replace(",", ".");
+    const parts = clean.split(":").map((p) => parseFloat(p) || 0);
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    return parts[0] || 0;
+  }
+
+  function splitSpeakerPrefix(line) {
+    const vMatch = line.match(/^<v\s+([^>]+)>\s*(.*)$/i);
+    if (vMatch) return { charName: vMatch[1].trim(), text: vMatch[2].trim() };
+    const bMatch = line.match(/^\{([^}]+)\}\s*(?:\[[^\]]+\]\s*)?(.*)$/);
+    if (bMatch) return { charName: bMatch[1].trim(), text: bMatch[2].trim() };
+    const cMatch = line.match(/^([A-Za-z][A-Za-z0-9 _.-]{0,22}):\s+(.+)$/);
+    if (cMatch) return { charName: cMatch[1].trim(), text: cMatch[2].trim() };
+    return { charName: getActiveCharacter()?.name || "Alex", text: line.trim() };
+  }
+
+  function parseSubtitlesToCues(rawText, filename = "", fps = STATE.fps) {
+    const format = detectSubtitleFormat(rawText, filename);
+    const cues = [];
+    const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
+
+    if (format === "json") {
+      try {
+        const parsed = JSON.parse(text);
+        const arr = Array.isArray(parsed) ? parsed : (parsed.cues || parsed.subtitles || parsed.entries || []);
+        for (const item of arr) {
+          const st = Number(item.start ?? item.begin ?? item.from ?? 0);
+          const en = Number(item.end ?? item.to ?? st + 2.0);
+          const rawLine = String(item.text || item.line || "");
+          const { cleanText, effects } = extractEffectsAndCleanText(rawLine);
+          cues.push({ charName: item.character || item.speaker || item.charName || "Alex", start: st, end: Math.max(st + 0.15, en), text: cleanText, effects });
+        }
+      } catch (_) {}
+    } else if (format === "srt" || format === "vtt") {
+      const blocks = text.replace(/^WEBVTT[^\n]*\n+/i, "").split(/\n\s*\n/);
+      for (const blk of blocks) {
+        const lines = blk.split("\n").map((l) => l.trim()).filter(Boolean);
+        const tIdx = lines.findIndex((l) => l.includes("-->"));
+        if (tIdx < 0) continue;
+        const [lTs, rTs] = lines[tIdx].split("-->").map((s) => s.trim().split(/\s+/)[0]);
+        const st = parseSubTimestamp(lTs);
+        const en = Math.max(st + 0.15, parseSubTimestamp(rTs));
+        const body = lines.slice(tIdx + 1).join(" ").replace(/<\/?(?!laugh|sigh|gasp|chuckle|cough|pause|whisper|shout)[a-z][^>]*>/gi, "");
+        const sp = splitSpeakerPrefix(body);
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        if (cleanText || effects.length) cues.push({ charName: sp.charName, start: st, end: en, text: cleanText, effects });
+      }
+    } else if (format === "ass") {
+      for (const line of text.split("\n")) {
+        if (!/^Dialogue:/i.test(line.trim())) continue;
+        const parts = line.replace(/^Dialogue:\s*/i, "").split(",");
+        if (parts.length < 10) continue;
+        const st = parseSubTimestamp(parts[1]);
+        const en = Math.max(st + 0.15, parseSubTimestamp(parts[2]));
+        const speaker = (parts[4] || parts[3] || "Alex").trim();
+        const body = parts.slice(9).join(",").replace(/\{[^}]*\}/g, "").replace(/\\N/gi, " ").trim();
+        const { cleanText, effects } = extractEffectsAndCleanText(body);
+        if (cleanText || effects.length) cues.push({ charName: speaker || "Alex", start: st, end: en, text: cleanText, effects });
+      }
+    } else if (format === "lrc") {
+      const items = [];
+      for (const line of text.split("\n")) {
+        const m = line.match(/^\[(\d{1,2}:\d{2}(?:\.\d+)?)\]\s*(.*)$/);
+        if (m) items.push({ start: parseSubTimestamp(m[1]), body: m[2].trim() });
+      }
+      for (let i = 0; i < items.length; i++) {
+        const st = items[i].start;
+        const en = i < items.length - 1 ? Math.max(st + 0.2, items[i + 1].start) : st + 2.5;
+        const sp = splitSpeakerPrefix(items[i].body);
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        if (cleanText || effects.length) cues.push({ charName: sp.charName, start: st, end: en, text: cleanText, effects });
+      }
+    } else if (format === "sbv") {
+      const blocks = text.split(/\n\s*\n/);
+      for (const blk of blocks) {
+        const lines = blk.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2 || !lines[0].includes(",")) continue;
+        const [lTs, rTs] = lines[0].split(",");
+        const st = parseSubTimestamp(lTs);
+        const en = Math.max(st + 0.15, parseSubTimestamp(rTs));
+        const sp = splitSpeakerPrefix(lines.slice(1).join(" "));
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        if (cleanText || effects.length) cues.push({ charName: sp.charName, start: st, end: en, text: cleanText, effects });
+      }
+    } else if (format === "sub") {
+      for (const line of text.split("\n")) {
+        const m = line.match(/^\{(\d+)\}\{(\d+)\}(.*)$/);
+        if (!m) continue;
+        const st = Number(m[1]) / fps;
+        const en = Math.max(st + 0.15, Number(m[2]) / fps);
+        const sp = splitSpeakerPrefix(m[3].replace(/\|/g, " "));
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        if (cleanText || effects.length) cues.push({ charName: sp.charName, start: st, end: en, text: cleanText, effects });
+      }
+    } else if (format === "ttml") {
+      const re = /<p[^>]*begin="([^"]+)"[^>]*end="([^"]+)"[^>]*>([\s\S]*?)<\/p>/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const st = parseTimerValue(m[1], "s", fps);
+        const en = Math.max(st + 0.15, parseTimerValue(m[2], "s", fps));
+        const body = m[3].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        const sp = splitSpeakerPrefix(body);
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        if (cleanText || effects.length) cues.push({ charName: sp.charName, start: st, end: en, text: cleanText, effects });
+      }
+    } else {
+      // Plain transcript / fallback
+      let cursor = 0;
+      for (const line of text.split("\n")) {
+        const tr = line.trim();
+        if (!tr) continue;
+        const sp = splitSpeakerPrefix(tr);
+        const { cleanText, effects } = extractEffectsAndCleanText(sp.text);
+        const dur = Math.max(1.2, cleanText.split(/\s+/).length * 0.42);
+        cues.push({ charName: sp.charName, start: Number(cursor.toFixed(2)), end: Number((cursor + dur).toFixed(2)), text: cleanText, effects });
+        cursor += dur + 0.2;
+      }
+    }
+    return { format, cues };
+  }
+
+  function fmtSrtTime(sec, sep = ",") {
+    const s = Math.max(0, sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = Math.floor(s % 60);
+    const ms = Math.round((s - Math.floor(s)) * 1000);
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}${sep}${String(ms).padStart(3, "0")}`;
+  }
+
+  function fmtAssTime(sec) {
+    const s = Math.max(0, sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = Math.floor(s % 60);
+    const cs = Math.round((s - Math.floor(s)) * 100);
+    return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+  }
+
+  function serializeCuesToSubtitle(format = "srt", fps = STATE.fps) {
+    const rows = STATE.sentences.map((s) => {
+      const ch = STATE.characters.find((c) => c.id === s.charId);
+      return { charName: ch ? ch.name : "Alex", start: s.start, end: s.end, text: String(s.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() };
+    }).filter((r) => r.text);
+
+    if (format === "srt") {
+      return rows.map((r, i) => `${i + 1}\n${fmtSrtTime(r.start, ",")} --> ${fmtSrtTime(r.end, ",")}\n${r.charName}: ${r.text}`).join("\n\n") + "\n";
+    }
+    if (format === "vtt") {
+      return "WEBVTT\n\n" + rows.map((r) => `${fmtSrtTime(r.start, ".")} --> ${fmtSrtTime(r.end, ".")}\n<v ${r.charName}>${r.text}`).join("\n\n") + "\n";
+    }
+    if (format === "ass") {
+      const head = "[Script Info]\nScriptType: v4.00+\nTitle: Lip Sync Studio Export\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n";
+      return head + rows.map((r) => `Dialogue: 0,${fmtAssTime(r.start)},${fmtAssTime(r.end)},Default,${r.charName},0,0,0,,${r.text}`).join("\n") + "\n";
+    }
+    if (format === "lrc") {
+      return rows.map((r) => {
+        const m = Math.floor(r.start / 60);
+        const s = (r.start % 60).toFixed(2).padStart(5, "0");
+        return `[${String(m).padStart(2, "0")}:${s}]${r.charName}: ${r.text}`;
+      }).join("\n") + "\n";
+    }
+    if (format === "sbv") {
+      return rows.map((r) => `${fmtSrtTime(r.start, ".")},${fmtSrtTime(r.end, ".")}\n${r.charName}: ${r.text}`).join("\n\n") + "\n";
+    }
+    if (format === "sub") {
+      return rows.map((r) => `{${Math.round(r.start * fps)}}{${Math.round(r.end * fps)}}${r.charName}: ${r.text}`).join("\n") + "\n";
+    }
+    if (format === "ttml") {
+      const body = rows.map((r) => `      <p begin="${r.start.toFixed(3)}s" end="${r.end.toFixed(3)}s">${escapeHtml(r.charName)}: ${escapeHtml(r.text)}</p>`).join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/ns/ttml">\n  <body>\n    <div>\n${body}\n    </div>\n  </body>\n</tt>\n`;
+    }
+    if (format === "json") {
+      return JSON.stringify({ schema: "lip-sync-studio-subtitles-v1", fps, cues: rows }, null, 2);
+    }
+    return rows.map((r) => `${r.charName}: ${r.text}`).join("\n") + "\n";
+  }
+
+  function refreshSubtitleImportPreview(rawText, filename = "") {
+    const { format, cues } = parseSubtitlesToCues(rawText, filename, STATE.fps);
+    STATE.subtitleDetectedFormat = format;
+    const lbl = document.getElementById("subModalDetectLabel");
+    if (lbl) lbl.textContent = `Detected: ${format.toUpperCase()} (${cues.length} cue${cues.length === 1 ? "" : "s"})`;
+    const badge = document.getElementById("subtitleDetectedBadge");
+    if (badge) badge.textContent = `Last: ${format.toUpperCase()}`;
+    const prev = document.getElementById("subModalPreview");
+    if (prev) {
+      if (!cues.length) {
+        prev.textContent = "No cues detected yet.";
+      } else {
+        prev.textContent = cues.map((c) => `{${c.charName}} [s=${c.start.toFixed(2)}-E=${c.end.toFixed(2)}] ${c.effects.map((e) => `<${e.tag}> `).join("")}${c.text}`).join("\n");
+      }
+    }
+  }
+
   function wireEvents() {
     // Tabs
     for (const id of ["characters", "script", "visemes", "export"]) {
@@ -3727,12 +5978,19 @@
     });
     document.getElementById("btnResetDemo").addEventListener("click", () => {
       AUDIO_ENGINE.pause();
+      SESSION_AUDIO.clear(false);
+      STATE.manualBlinks = [];
+      STATE.selectionRange = null;
+      STATE.playingSelectionOnly = false;
       loadDefaultDemoProject();
+      updateManualBlinkUI();
+      updateSelectionUI();
       makeToast("Demo project reset.", "info");
     });
 
     // Transport Controls
     document.getElementById("btnPlayPause").addEventListener("click", () => {
+      STATE.playingSelectionOnly = false;
       if (STATE.playing) AUDIO_ENGINE.pause();
       else {
         if (STATE.playhead >= STATE.duration - 0.02) STATE.playhead = 0;
@@ -3762,12 +6020,6 @@
       STATE.snap = !STATE.snap;
       ev.currentTarget.setAttribute("aria-pressed", String(STATE.snap));
     });
-    document.getElementById("btnZoomOut").addEventListener("click", () => {
-      STATE.timelineZoom = clamp(STATE.timelineZoom * 0.78, 24, 900);
-    });
-    document.getElementById("btnZoomIn").addEventListener("click", () => {
-      STATE.timelineZoom = clamp(STATE.timelineZoom * 1.28, 24, 900);
-    });
     document.getElementById("btnZoomFit").addEventListener("click", fitTimelineToView);
     document.getElementById("btnUndo").addEventListener("click", () => {
       if (!STATE.history.length) return;
@@ -3780,7 +6032,114 @@
       applySnapshot(STATE.future.pop());
     });
 
-    // Touch-First Timeline Pointer Gestures (tap-to-scrub, magnetic edge drag, 2-finger pinch zoom/pan)
+    // v2.3 Touch Timeline Tool Mode, Selection Playback, H/V Zoom & TTS/Blink Handlers
+    document.getElementById("toolSelect").addEventListener("click", () => setTimelineTool("select"));
+    document.getElementById("toolEdit").addEventListener("click", () => setTimelineTool("edit"));
+    document.getElementById("toolPan").addEventListener("click", () => setTimelineTool("pan"));
+
+    document.getElementById("btnPlaySelection").addEventListener("click", () => {
+      if (!STATE.selectionRange) return;
+      STATE.playingSelectionOnly = true;
+      STATE.playhead = STATE.selectionRange.start;
+      AUDIO_ENGINE.play(STATE.selectionRange.start);
+      updateTimecode();
+    });
+    document.getElementById("btnLoopSelection").addEventListener("click", (ev) => {
+      STATE.playSelectionLoop = !STATE.playSelectionLoop;
+      ev.currentTarget.setAttribute("aria-pressed", String(STATE.playSelectionLoop));
+    });
+
+    const syncHZoom = (val) => {
+      STATE.timelineZoom = clamp(val, 30, 700);
+      document.getElementById("hZoomSlider").value = String(Math.round(STATE.timelineZoom));
+    };
+    const syncVZoom = (val) => {
+      STATE.timelineVZoom = clamp(val, 0.65, 2.2);
+      document.getElementById("vZoomSlider").value = STATE.timelineVZoom.toFixed(2);
+    };
+    document.getElementById("hZoomSlider").addEventListener("input", (ev) => syncHZoom(Number(ev.target.value)));
+    document.getElementById("btnZoomOut").addEventListener("click", () => syncHZoom(STATE.timelineZoom * 0.8));
+    document.getElementById("btnZoomIn").addEventListener("click", () => syncHZoom(STATE.timelineZoom * 1.25));
+    document.getElementById("vZoomSlider").addEventListener("input", (ev) => syncVZoom(Number(ev.target.value)));
+    document.getElementById("btnVZoomOut").addEventListener("click", () => syncVZoom(STATE.timelineVZoom - 0.15));
+    document.getElementById("btnVZoomIn").addEventListener("click", () => syncVZoom(STATE.timelineVZoom + 0.15));
+
+    // Segment Scale & Swap
+    document.getElementById("btnScaleDown").addEventListener("click", () => scaleSelectedSegmentSpan(0.85));
+    document.getElementById("btnScaleUp").addEventListener("click", () => scaleSelectedSegmentSpan(1.18));
+    document.getElementById("btnMoveSegLeft").addEventListener("click", () => swapSelectedSegment(-1));
+    document.getElementById("btnMoveSegRight").addEventListener("click", () => swapSelectedSegment(1));
+
+    // TTS & Voice Modulator
+    const syncModUI = () => {
+      document.getElementById("ttsSpeed").value = String(STATE.voiceMod.speed);
+      document.getElementById("valTtsSpeed").textContent = `${STATE.voiceMod.speed.toFixed(2)}×`;
+      document.getElementById("ttsPitch").value = String(STATE.voiceMod.pitchSt);
+      document.getElementById("valTtsPitch").textContent = `${STATE.voiceMod.pitchSt > 0 ? "+" : ""}${STATE.voiceMod.pitchSt} st`;
+      document.getElementById("ttsFormant").value = String(STATE.voiceMod.formant);
+      document.getElementById("valTtsFormant").textContent = `${STATE.voiceMod.formant.toFixed(2)}×`;
+      document.getElementById("ttsModDepth").value = String(STATE.voiceMod.modDepth);
+      document.getElementById("valTtsModDepth").textContent = `${STATE.voiceMod.modDepth}%`;
+      document.getElementById("ttsDrive").value = String(STATE.voiceMod.drive);
+      document.getElementById("valTtsDrive").textContent = `${STATE.voiceMod.drive}%`;
+    };
+    document.getElementById("ttsPreset").addEventListener("change", (ev) => {
+      const p = VOICE_PRESETS[ev.target.value] || VOICE_PRESETS.natural;
+      STATE.voiceMod = { preset: ev.target.value, ...p };
+      syncModUI();
+    });
+    document.getElementById("ttsSpeed").addEventListener("input", (ev) => { STATE.voiceMod.speed = Number(ev.target.value); syncModUI(); });
+    document.getElementById("ttsPitch").addEventListener("input", (ev) => { STATE.voiceMod.pitchSt = Number(ev.target.value); syncModUI(); });
+    document.getElementById("ttsFormant").addEventListener("input", (ev) => { STATE.voiceMod.formant = Number(ev.target.value); syncModUI(); });
+    document.getElementById("ttsModDepth").addEventListener("input", (ev) => { STATE.voiceMod.modDepth = Number(ev.target.value); syncModUI(); });
+    document.getElementById("ttsDrive").addEventListener("input", (ev) => { STATE.voiceMod.drive = Number(ev.target.value); syncModUI(); });
+    document.getElementById("btnPreviewWebSpeech").addEventListener("click", previewWithWebSpeech);
+    document.getElementById("btnBakeTts").addEventListener("click", bakeLocalTtsFromScript);
+    document.getElementById("btnModulateAudio").addEventListener("click", async () => {
+      if (!AUDIO_ENGINE.buffer) { makeToast("Load or bake audio first.", "error"); return; }
+      const modBuf = await applyVoiceModulatorToBuffer(AUDIO_ENGINE.buffer, STATE.voiceMod);
+      SESSION_AUDIO.store(modBuf, `${STATE.projectName}_dub_${STATE.voiceMod.preset}.wav`);
+      fitTimelineToView();
+      syncAllUI();
+      makeToast(`Applied ${STATE.voiceMod.preset} modulator (${STATE.voiceMod.speed.toFixed(2)}×).`, "success");
+    });
+    document.getElementById("btnSaveSessionWav").addEventListener("click", () => SESSION_AUDIO.saveWav());
+    document.getElementById("btnClearSessionAudio").addEventListener("click", () => SESSION_AUDIO.clear(true));
+
+    // Manual Blink Markers + Type 1 / Type 2 Exports
+    document.getElementById("btnMarkBlinkBoth").addEventListener("click", () => addManualBlink("both"));
+    document.getElementById("btnMarkBlinkL").addEventListener("click", () => addManualBlink("left"));
+    document.getElementById("btnMarkBlinkR").addEventListener("click", () => addManualBlink("right"));
+    document.getElementById("blinkType1Case").addEventListener("change", (ev) => { STATE.blinkConfig.type1Case = ev.target.value; });
+    document.getElementById("blink1Cadence").addEventListener("input", (ev) => {
+      STATE.blinkConfig.type1Cadence = Number(ev.target.value);
+      document.getElementById("valBlink1Cad").textContent = Number(ev.target.value).toFixed(1);
+    });
+    document.getElementById("blink1Hold").addEventListener("input", (ev) => {
+      STATE.blinkConfig.type1HoldFrames = Number(ev.target.value);
+      document.getElementById("valBlink1Hold").textContent = String(ev.target.value);
+    });
+    document.getElementById("blink2Cadence").addEventListener("input", (ev) => {
+      STATE.blinkConfig.type2Cadence = Number(ev.target.value);
+      document.getElementById("valBlink2Cad").textContent = Number(ev.target.value).toFixed(1);
+    });
+    document.getElementById("blink2Stagger").addEventListener("input", (ev) => {
+      STATE.blinkConfig.type2StaggerMs = Number(ev.target.value);
+      document.getElementById("valBlink2Stag").textContent = String(ev.target.value);
+    });
+    document.getElementById("btnExpBlink1Dat").addEventListener("click", () => exportBlinkType1("dat"));
+    document.getElementById("btnExpBlink1Tsv").addEventListener("click", () => exportBlinkType1("tsv"));
+    document.getElementById("btnExpBlink1Json").addEventListener("click", () => exportBlinkType1("json"));
+    document.getElementById("btnExpBlink2Dat").addEventListener("click", () => exportBlinkType2("dat"));
+    document.getElementById("btnExpBlink2Tsv").addEventListener("click", () => exportBlinkType2("tsv"));
+    document.getElementById("btnExpBlink2Json").addEventListener("click", () => exportBlinkType2("json"));
+    document.getElementById("btnClearBlinkMarks").addEventListener("click", () => {
+      STATE.manualBlinks = [];
+      updateManualBlinkUI();
+      makeToast("Cleared manual blink markers.", "info");
+    });
+
+    // Touch-First Unified Timeline Pointer Gestures (Select | Edit reorder/resize | Pan H/V | Double-tap/dblclick play in BOTH modes)
     let lastTapTime = 0, lastTapKey = "";
     tlCanvas.addEventListener("pointerdown", (ev) => {
       tlCanvas.setPointerCapture(ev.pointerId);
@@ -3792,32 +6151,88 @@
       if (TL_GESTURE.activePointers.size === 2) {
         const pts = Array.from(TL_GESTURE.activePointers.values());
         TL_GESTURE.mode = "pinch";
-        TL_GESTURE.pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        TL_GESTURE.pinchStartZoom = STATE.timelineZoom;
+        TL_GESTURE.pinchStartDX = Math.max(12, Math.abs(pts[1].x - pts[0].x));
+        TL_GESTURE.pinchStartDY = Math.max(12, Math.abs(pts[1].y - pts[0].y));
+        TL_GESTURE.pinchStartHZoom = STATE.timelineZoom;
+        TL_GESTURE.pinchStartVZoom = STATE.timelineVZoom;
         return;
       }
 
+      if (STATE.timelineTool === "pan") {
+        TL_GESTURE.mode = "pan";
+        TL_GESTURE.startX = x;
+        TL_GESTURE.startY = y;
+        TL_GESTURE.startScrollX = STATE.timelineScrollX;
+        TL_GESTURE.startScrollY = STATE.timelineScrollY;
+        tlCanvas.style.cursor = "grabbing";
+        return;
+      }
+
+      const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
       const hit = hitTestTimeline(x, y);
-      if (hit.type === "edge") {
+      const now = performance.now();
+
+      if (hit.type === "edge" && STATE.timelineTool === "edit" && !bakeLocked) {
         pushHistory();
         TL_GESTURE.mode = "edge";
         TL_GESTURE.dragEdge = { charId: hit.char.id, leftIndex: hit.leftIndex };
+      } else if (hit.type === "phrase" || hit.type === "word") {
+        STATE.activeCharacterId = hit.char.id;
+        const range = {
+          kind: hit.type,
+          charId: hit.char.id,
+          id: hit.item.id,
+          start: hit.item.start,
+          end: hit.item.end,
+          label: hit.item.text.slice(0, 18)
+        };
+        STATE.selectionRange = range;
+        STATE.playhead = hit.item.start;
+        updateCharacterInspector();
+        updateSelectionUI();
+        updateTimecode();
+        TL_GESTURE.mode = "scrub";
+
+        const key = `${hit.type}:${hit.item.id}`;
+        if (now - lastTapTime < 340 && lastTapKey === key) {
+          playSelectionRangeImmediate(range);
+          lastTapTime = 0;
+        } else {
+          lastTapTime = now;
+          lastTapKey = key;
+        }
       } else if (hit.type === "segment") {
         STATE.activeCharacterId = hit.char.id;
         STATE.selectedSegment = { charId: hit.char.id, index: hit.index };
+        const seg = hit.char.visemes[hit.index];
+        const vObj = VISEME_BY_ID.get(seg.visemeId) || MASTER_VISEMES[0];
+        const range = {
+          kind: "viseme",
+          charId: hit.char.id,
+          id: seg.id,
+          start: seg.start,
+          end: seg.end,
+          label: seg.word ? `${seg.word}:${vObj.code}` : vObj.code
+        };
+        STATE.selectionRange = range;
         STATE.playhead = snapTime(xToTime(x));
         if (STATE.playing) AUDIO_ENGINE.play(STATE.playhead);
         updateCharacterInspector();
         updateSegmentInspector();
         renderVisemePalette();
+        updateSelectionUI();
         updateTimecode();
-        TL_GESTURE.mode = "scrub";
 
-        // Double-tap / double-click opens viseme quick-picker popover
-        const now = performance.now();
-        const key = `${hit.char.id}:${hit.index}`;
+        if (STATE.timelineTool === "edit" && !bakeLocked) {
+          TL_GESTURE.mode = "reorder";
+          TL_GESTURE.dragReorder = { charId: hit.char.id, index: hit.index, origX: x };
+        } else {
+          TL_GESTURE.mode = "scrub";
+        }
+
+        const key = `seg:${hit.char.id}:${hit.index}`;
         if (now - lastTapTime < 340 && lastTapKey === key) {
-          openPopoverForSegment(hit.char, hit.index, ev.clientX, ev.clientY);
+          playSelectionRangeImmediate(range);
           lastTapTime = 0;
         } else {
           lastTapTime = now;
@@ -3832,6 +6247,34 @@
       }
     });
 
+    tlCanvas.addEventListener("dblclick", (ev) => {
+      const rect = tlCanvas.getBoundingClientRect();
+      const x = ev.clientX - rect.left;
+      const y = ev.clientY - rect.top;
+      const hit = hitTestTimeline(x, y);
+      if (hit.type === "phrase" || hit.type === "word") {
+        playSelectionRangeImmediate({
+          kind: hit.type,
+          charId: hit.char.id,
+          id: hit.item.id,
+          start: hit.item.start,
+          end: hit.item.end,
+          label: hit.item.text.slice(0, 18)
+        });
+      } else if (hit.type === "segment") {
+        const seg = hit.char.visemes[hit.index];
+        const vObj = VISEME_BY_ID.get(seg.visemeId) || MASTER_VISEMES[0];
+        playSelectionRangeImmediate({
+          kind: "viseme",
+          charId: hit.char.id,
+          id: seg.id,
+          start: seg.start,
+          end: seg.end,
+          label: seg.word ? `${seg.word}:${vObj.code}` : vObj.code
+        });
+      }
+    });
+
     tlCanvas.addEventListener("pointermove", (ev) => {
       const rect = tlCanvas.getBoundingClientRect();
       const x = ev.clientX - rect.left;
@@ -3839,18 +6282,28 @@
       if (TL_GESTURE.activePointers.has(ev.pointerId)) {
         TL_GESTURE.activePointers.set(ev.pointerId, { x, y });
       }
+      const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
       if (!TL_GESTURE.mode) {
+        if (STATE.timelineTool === "pan") { tlCanvas.style.cursor = "grab"; return; }
         const hit = hitTestTimeline(x, y);
-        tlCanvas.style.cursor = hit.type === "edge" ? "ew-resize" : "pointer";
+        tlCanvas.style.cursor = (hit.type === "edge" && STATE.timelineTool === "edit" && !bakeLocked) ? "ew-resize" : "pointer";
         return;
       }
       if (TL_GESTURE.mode === "pinch" && TL_GESTURE.activePointers.size === 2) {
         const pts = Array.from(TL_GESTURE.activePointers.values());
-        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        if (TL_GESTURE.pinchStartDist > 10) {
-          STATE.timelineZoom = clamp(TL_GESTURE.pinchStartZoom * (dist / TL_GESTURE.pinchStartDist), 24, 900);
-        }
-      } else if (TL_GESTURE.mode === "edge" && TL_GESTURE.dragEdge) {
+        const curDX = Math.max(12, Math.abs(pts[1].x - pts[0].x));
+        const curDY = Math.max(12, Math.abs(pts[1].y - pts[0].y));
+        const dxRatio = curDX / TL_GESTURE.pinchStartDX;
+        const dyRatio = curDY / TL_GESTURE.pinchStartDY;
+        if (Math.abs(dxRatio - 1) > 0.04) syncHZoom(TL_GESTURE.pinchStartHZoom * dxRatio);
+        if (Math.abs(dyRatio - 1) > 0.04) syncVZoom(TL_GESTURE.pinchStartVZoom * dyRatio);
+      } else if (TL_GESTURE.mode === "pan") {
+        const maxScrollX = Math.max(0, STATE.duration * STATE.timelineZoom - (tlWrap.clientWidth - TL_LEFT_GUTTER) + 80);
+        STATE.timelineScrollX = clamp(TL_GESTURE.startScrollX - (x - TL_GESTURE.startX), 0, maxScrollX);
+        const m = getTlMetrics();
+        const maxScrollY = Math.max(0, m.yWave + m.waveH - tlWrap.clientHeight);
+        STATE.timelineScrollY = clamp(TL_GESTURE.startScrollY - (y - TL_GESTURE.startY), 0, maxScrollY);
+      } else if (TL_GESTURE.mode === "edge" && TL_GESTURE.dragEdge && !bakeLocked) {
         const char = STATE.characters.find((c) => c.id === TL_GESTURE.dragEdge.charId);
         if (!char) return;
         const i = TL_GESTURE.dragEdge.leftIndex;
@@ -3861,6 +6314,26 @@
         left.end = Number(clampedT.toFixed(4));
         right.start = Number(clampedT.toFixed(4));
         updateSegmentInspector();
+      } else if (TL_GESTURE.mode === "reorder" && TL_GESTURE.dragReorder && !bakeLocked) {
+        const char = STATE.characters.find((c) => c.id === TL_GESTURE.dragReorder.charId);
+        if (!char) return;
+        const t = xToTime(x);
+        const hit = getVisemeAt(char, t);
+        if (hit.index !== TL_GESTURE.dragReorder.index && Math.abs(x - TL_GESTURE.dragReorder.origX) > 14) {
+          pushHistory();
+          const a = char.visemes[TL_GESTURE.dragReorder.index];
+          const b = char.visemes[hit.index];
+          if (a && b) {
+            const tmpV = a.visemeId, tmpI = a.intensity, tmpW = a.word;
+            a.visemeId = b.visemeId; a.intensity = b.intensity; a.word = b.word;
+            b.visemeId = tmpV; b.intensity = tmpI; b.word = tmpW;
+            TL_GESTURE.dragReorder.index = hit.index;
+            TL_GESTURE.dragReorder.origX = x;
+            STATE.selectedSegment = { charId: char.id, index: hit.index };
+            updateSegmentInspector();
+            renderVisemePalette();
+          }
+        }
       } else if (TL_GESTURE.mode === "scrub" && x >= TL_LEFT_GUTTER) {
         STATE.playhead = snapTime(xToTime(x));
         if (STATE.playing) AUDIO_ENGINE.play(STATE.playhead);
@@ -3873,6 +6346,8 @@
       if (TL_GESTURE.activePointers.size === 0) {
         TL_GESTURE.mode = null;
         TL_GESTURE.dragEdge = null;
+        TL_GESTURE.dragReorder = null;
+        if (STATE.timelineTool === "pan") tlCanvas.style.cursor = "grab";
       }
     };
     tlCanvas.addEventListener("pointerup", endPointer);
@@ -3880,12 +6355,15 @@
 
     tlCanvas.addEventListener("wheel", (ev) => {
       ev.preventDefault();
-      if (ev.ctrlKey || ev.metaKey || Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
-        const factor = ev.deltaY < 0 ? 1.15 : 0.87;
-        STATE.timelineZoom = clamp(STATE.timelineZoom * factor, 24, 900);
-      } else {
+      if (ev.ctrlKey || ev.metaKey) {
+        syncHZoom(STATE.timelineZoom * (ev.deltaY < 0 ? 1.15 : 0.87));
+      } else if (ev.shiftKey) {
+        syncVZoom(STATE.timelineVZoom + (ev.deltaY < 0 ? 0.1 : -0.1));
+      } else if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {
         const maxScroll = Math.max(0, STATE.duration * STATE.timelineZoom - (tlWrap.clientWidth - TL_LEFT_GUTTER) + 60);
         STATE.timelineScrollX = clamp(STATE.timelineScrollX + ev.deltaX, 0, maxScroll);
+      } else {
+        syncHZoom(STATE.timelineZoom * (ev.deltaY < 0 ? 1.12 : 0.89));
       }
     }, { passive: false });
 
@@ -3906,9 +6384,9 @@
         ev.preventDefault();
         AUDIO_ENGINE.stop();
       } else if (ev.key === "+" || ev.key === "=") {
-        STATE.timelineZoom = clamp(STATE.timelineZoom * 1.25, 24, 900);
+        syncHZoom(STATE.timelineZoom * 1.25);
       } else if (ev.key === "-") {
-        STATE.timelineZoom = clamp(STATE.timelineZoom * 0.8, 24, 900);
+        syncHZoom(STATE.timelineZoom * 0.8);
       } else if ((ev.key === "s" || ev.key === "S") && !ev.ctrlKey && !ev.metaKey) {
         splitSelectedSegment();
       } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
@@ -3921,15 +6399,213 @@
       }
     });
 
+    // v2.4 Controls Wiring: s|f switch, Edit Shape, Bake Preview Banner, Control Script, Wizards, Dubbing & Subtitles
+    document.getElementById("btnToggleTimeUnit").addEventListener("click", toggleTimeDisplayUnit);
+    document.getElementById("btnEditShape").addEventListener("click", () => {
+      if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+      if (!STATE.selectedSegment) return;
+      const ch = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
+      if (ch) {
+        const rect = tlWrap.getBoundingClientRect();
+        openPopoverForSegment(ch, STATE.selectedSegment.index, rect.left + 180, rect.top - 10);
+      }
+    });
+
+    // Bake Preview Banner
+    document.getElementById("btnPlayBakePreview").addEventListener("click", () => {
+      STATE.playingSelectionOnly = false;
+      STATE.playhead = 0;
+      AUDIO_ENGINE.play(0);
+      updateTransportButtons();
+    });
+    document.getElementById("btnApplyBake").addEventListener("click", applyPendingBake);
+    document.getElementById("btnDiscardBake").addEventListener("click", discardPendingBake);
+
+    // Unified Main Dialogue & After Script
+    document.getElementById("btnParseControlScript").addEventListener("click", () => {
+      applyControlScriptToTimeline(document.getElementById("controlScriptInput").value, true);
+    });
+    document.getElementById("btnSyncScriptFromLines").addEventListener("click", () => {
+      const generated = buildControlScriptFromSentences(STATE.sentences, STATE.timeDisplayUnit);
+      STATE.controlScriptText = generated;
+      document.getElementById("controlScriptInput").value = generated;
+      renderAfterScript();
+      makeToast("Pulled unified control script from cue list.", "info");
+    });
+    document.getElementById("btnCopyAfterScript").addEventListener("click", async () => {
+      const txt = buildAfterScriptPlainText(STATE.sentences);
+      if (!txt) { makeToast("No dialogue lines to copy.", "error"); return; }
+      try { await navigator.clipboard.writeText(txt); makeToast("Copied clean After Script.", "success"); }
+      catch (_) { makeToast("Clipboard blocked — select text manually.", "info"); }
+    });
+
+    // TTS Start Point & Voice Insertion + Dubbing Clip
+    document.getElementById("ttsStartInput").addEventListener("input", (ev) => {
+      const v = parseFloat(ev.target.value) || 0;
+      STATE.ttsStartTime = STATE.timeDisplayUnit === "f" ? v / STATE.fps : v;
+    });
+    document.getElementById("btnTtsUsePlayhead").addEventListener("click", () => {
+      STATE.ttsStartTime = STATE.playhead;
+      document.getElementById("ttsStartInput").value = STATE.timeDisplayUnit === "f"
+        ? String(Math.round(STATE.playhead * STATE.fps))
+        : STATE.playhead.toFixed(2);
+    });
+    document.getElementById("btnPreviewInsertBake").addEventListener("click", () => startBakePreview("tts"));
+    document.getElementById("btnPreviewDubBake").addEventListener("click", () => startBakePreview("dub"));
+    document.getElementById("btnLoadDubAudio").addEventListener("click", () => {
+      const inp = document.getElementById("dubAudioFileInput");
+      inp.value = "";
+      inp.click();
+    });
+    document.getElementById("dubAudioFileInput").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        const arr = await file.arrayBuffer();
+        const ctx = AUDIO_ENGINE.ensure();
+        const decoded = await ctx.decodeAudioData(arr);
+        STATE.dubAudioBuffer = decoded;
+        STATE.dubAudioName = file.name;
+        document.getElementById("dubClipStatus").textContent = `${file.name.slice(0, 16)} · ${decoded.duration.toFixed(2)}s`;
+        document.getElementById("btnClearDubAudio").disabled = false;
+        makeToast(`Loaded dub clip: ${file.name}`, "success");
+      } catch (err) {
+        makeToast(`Could not decode dub audio: ${err.message}`, "error");
+      }
+    });
+    document.getElementById("btnClearDubAudio").addEventListener("click", () => {
+      STATE.dubAudioBuffer = null;
+      STATE.dubAudioName = "";
+      document.getElementById("dubClipStatus").textContent = "No dub clip";
+      document.getElementById("btnClearDubAudio").disabled = true;
+    });
+
+    // Script Builder Wizard Modal
+    document.getElementById("btnOpenScriptWizard").addEventListener("click", openScriptWizard);
+    document.getElementById("btnCloseScriptWizard").addEventListener("click", () => document.getElementById("scriptWizardModal").classList.remove("open"));
+    for (const id of ["wizCharSelect", "wizUnitSelect", "wizStartInput", "wizEndInput", "wizLineInput"]) {
+      document.getElementById(id).addEventListener("input", updateScriptWizardPreview);
+      document.getElementById(id).addEventListener("change", updateScriptWizardPreview);
+    }
+    document.getElementById("btnWizUsePlayhead").addEventListener("click", () => {
+      const u = document.getElementById("wizUnitSelect").value;
+      document.getElementById("wizStartInput").value = u === "f" ? String(Math.round(STATE.playhead * STATE.fps)) : STATE.playhead.toFixed(2);
+      document.getElementById("wizEndInput").value = u === "f" ? String(Math.round((STATE.playhead + 2.5) * STATE.fps)) : (STATE.playhead + 2.5).toFixed(2);
+      updateScriptWizardPreview();
+    });
+    document.getElementById("btnWizAppend").addEventListener("click", () => {
+      const line = document.getElementById("wizPreviewLine").textContent.trim();
+      const ta = document.getElementById("controlScriptInput");
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n${line}` : line;
+      STATE.controlScriptText = ta.value;
+      document.getElementById("wizLineInput").value = "";
+      document.getElementById("scriptWizardModal").classList.remove("open");
+      applyControlScriptToTimeline(ta.value, true);
+    });
+
+    // Word Breakdown Wizard Modal
+    document.getElementById("btnOpenWordWizard").addEventListener("click", openWordWizard);
+    document.getElementById("btnCloseWordWizard").addEventListener("click", () => document.getElementById("wordWizardModal").classList.remove("open"));
+    document.getElementById("btnWizGuessG2p").addEventListener("click", () => {
+      const w = document.getElementById("wizWordInput").value.trim();
+      if (!w) return;
+      _wizWordSeq = g2pToVisemeIds(w);
+      renderWordWizardSeq();
+    });
+    document.getElementById("btnWizClearSeq").addEventListener("click", () => {
+      _wizWordSeq = [];
+      renderWordWizardSeq();
+    });
+    document.getElementById("btnWizClearSaved").addEventListener("click", () => {
+      STATE.customWordLexicon = {};
+      saveCustomWordLexicon();
+      alignSentencesToTimeline();
+      openWordWizard();
+      makeToast("Cleared saved custom word pronunciations.", "info");
+    });
+    document.getElementById("btnWizSaveWord").addEventListener("click", () => {
+      const w = document.getElementById("wizWordInput").value.toLowerCase().replace(/[^a-z']/g, "");
+      if (!w || !_wizWordSeq.length) {
+        makeToast("Enter a word and pick at least one viseme.", "error");
+        return;
+      }
+      STATE.customWordLexicon[w] = _wizWordSeq.slice();
+      saveCustomWordLexicon();
+      alignSentencesToTimeline();
+      syncAllUI();
+      openWordWizard();
+      makeToast(`Saved custom breakdown for "${w}" and re-aligned.`, "success");
+    });
+
+    // Universal Subtitles Import / Export Transposer
+    document.getElementById("btnOpenSubtitleImport").addEventListener("click", () => {
+      refreshSubtitleImportPreview(document.getElementById("subtitlePasteInput").value, "");
+      document.getElementById("subtitleImportModal").classList.add("open");
+    });
+    document.getElementById("btnCloseSubtitleImport").addEventListener("click", () => document.getElementById("subtitleImportModal").classList.remove("open"));
+    document.getElementById("btnCancelSubtitleImport").addEventListener("click", () => document.getElementById("subtitleImportModal").classList.remove("open"));
+    document.getElementById("btnPickSubtitleFile").addEventListener("click", () => {
+      const inp = document.getElementById("subtitleFileInput");
+      inp.value = "";
+      inp.click();
+    });
+    document.getElementById("subtitleFileInput").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      document.getElementById("subtitlePasteInput").value = text;
+      refreshSubtitleImportPreview(text, file.name);
+    });
+    document.getElementById("subtitlePasteInput").addEventListener("input", (ev) => {
+      refreshSubtitleImportPreview(ev.target.value, "");
+    });
+    document.getElementById("btnApplySubtitleImport").addEventListener("click", () => {
+      const raw = document.getElementById("subtitlePasteInput").value;
+      const { format, cues } = parseSubtitlesToCues(raw, "", STATE.fps);
+      if (!cues.length) { makeToast("No subtitle cues found to import.", "error"); return; }
+      const script = cues.map((c) => {
+        const effs = (c.effects || []).map((e) => `<${e.tag}> `).join("");
+        return `{${c.charName}} [s=${c.start.toFixed(2)}-E=${c.end.toFixed(2)}] ${effs}${c.text}`;
+      }).join("\n");
+      document.getElementById("controlScriptInput").value = script;
+      document.getElementById("subtitleImportModal").classList.remove("open");
+      applyControlScriptToTimeline(script, true);
+      makeToast(`Imported & transposed ${cues.length} ${format.toUpperCase()} cue${cues.length === 1 ? "" : "s"}.`, "success");
+    });
+    document.getElementById("btnExportSubtitles").addEventListener("click", () => {
+      const fmt = document.getElementById("subtitleFormatSelect").value || "srt";
+      STATE.subtitleFormat = fmt;
+      const out = serializeCuesToSubtitle(fmt, STATE.fps);
+      const mime = fmt === "json" ? "application/json" : fmt === "ttml" ? "application/xml" : "text/plain;charset=utf-8";
+      const fname = `${STATE.projectName}_subtitles.${fmt}`.replace(/[^a-zA-Z0-9._-]/g, "_");
+      downloadBlob(new Blob([out], { type: mime }), fname);
+      makeToast(`Exported ${fmt.toUpperCase()} subtitles (${fname}).`, "success");
+    });
+
     window.addEventListener("resize", resizeCanvases);
+    setTimelineTool("select");
+    updateSelectionUI();
+    updateManualBlinkUI();
+    updateSessionAudioUI();
+    updateBakeBannerUI();
+    updateUnknownWordsUI();
   }
 
   let _lastFrameTime = 0;
   function mainLoop(ts) {
     if (STATE.playing) {
       STATE.playhead = AUDIO_ENGINE.getCurrentTime();
+      if (STATE.playingSelectionOnly && STATE.selectionRange && STATE.playhead >= STATE.selectionRange.end) {
+        if (STATE.playSelectionLoop) {
+          STATE.playhead = STATE.selectionRange.start;
+          AUDIO_ENGINE.play(STATE.selectionRange.start);
+        } else {
+          AUDIO_ENGINE.pause();
+          STATE.playingSelectionOnly = false;
+          STATE.playhead = STATE.selectionRange.end;
+        }
+      }
       updateTimecode();
-      // Keep playhead in view when playing
       const phX = timeToX(STATE.playhead);
       const visW = tlWrap.clientWidth;
       if (phX > visW - 40) {
