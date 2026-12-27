@@ -13,3 +13,12 @@
 - **Double-Tap / Double-Click Contract**: Triggers immediate selection playback in both `select` and `edit` modes. Viseme shape editing opens via the explicit `Edit Shape` button (or the Visemes tab).
 - **Bake Preview Lock**: While `STATE.pendingBake.active === true`, edge resizing, drag-reorder, swap, scale, split, delete, and shape editing are locked while full-track scrubbing and playback stay active.
 - **Custom Word Persistence**: User breakdowns saved in the Word Breakdown Wizard persist under `localStorage["lip_sync_custom_words_v1"]` and take highest lookup priority before IndexedDB CMU, offline 2,000-word CMU fallback, built-in lexicon, and G2P.
+
+
+## v2.5 Handover Update
+- Default voice engine switched to **System OS (Android/Windows)** (`STATE.ttsEngine = "os"`) with segmented toggle to **Built-in** formant synthesizer.
+- Per-character OS voice assignments (URI, rate, pitch) persist in `localStorage["lip_sync_os_voices_v1"]` and hybrid `.pgo` footer metadata.
+- Heavy rendering pauses (`mainLoop` throttled to ~4.5 Hz tracker-only) during `STATE.osIsolatedBusy` for crash-safe capture on Android Chrome / low-memory devices.
+- Central `isEditingLocked()` guard locks editing during OS capture or visible Bake Preview, and temporarily unlocks editing when the Effect Audio Layer Eye toggle hides effects.
+- Fixed `AUDIO_ENGINE.ensure()` calls to use `AUDIO_ENGINE.ensureContext()`.
+- Full history archives saved to `/CONVERSATION_LOG.md` and `/IMPLEMENTATION_PLANS_ARCHIVE.md`.

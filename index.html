@@ -1044,6 +1044,159 @@
       font-family: var(--font-mono);
       font-weight: 700;
     }
+    /* v2.5 System OS TTS & Effect Audio Layer */
+    .engine-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+    }
+    .engine-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      min-height: 36px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .engine-btn[aria-pressed="true"] {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .os-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .os-voice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .os-voice-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .os-voice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .os-voice-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 0;
+    }
+    .os-voice-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .os-voice-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .preformat-preview {
+      width: 100%;
+      min-height: 52px;
+      max-height: 108px;
+      overflow-y: auto;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+    .effect-eye-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .effect-eye-btn[aria-pressed="false"] {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .os-source-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .os-source-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+    .os-source-card:hover {
+      border-color: var(--border-strong);
+    }
+    .os-source-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+    .os-source-card strong {
+      font-size: 13px;
+    }
+    .os-source-card span {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .isolated-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(232, 163, 62, 0.12);
+      border: 1px solid rgba(232, 163, 62, 0.45);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .isolated-strip.open {
+      display: flex;
+    }
+    @media (max-width: 720px) {
+      .engine-btn, .effect-eye-btn { min-height: 44px; }
+      .os-source-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1200,8 +1353,41 @@
 
             <hr class="divider" />
             <div class="section-head">
-              <h2 class="section-title">Local TTS Baker &amp; Voice Insert</h2>
+              <h2 class="section-title">Voice Engine &amp; TTS Baker</h2>
             </div>
+            <div class="engine-seg" role="group" aria-label="TTS engine selector">
+              <button type="button" class="engine-btn" id="btnEngineOs" aria-pressed="true">System OS</button>
+              <button type="button" class="engine-btn" id="btnEngineBuiltin" aria-pressed="false">Built-in</button>
+            </div>
+
+            <div class="isolated-strip" id="osIsolatedStrip" role="status" aria-live="polite">
+              <span id="osIsolatedText">System OS speech capture active — heavy tasks paused.</span>
+              <button type="button" class="btn btn-sm btn-danger" id="btnCancelOsCapture">Cancel</button>
+            </div>
+
+            <div class="os-panel" id="osTtsPanel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:12px;font-weight:600;">Android / Windows OS Voices</span>
+                <button type="button" class="btn btn-sm" id="btnRefreshOsVoices" style="min-height:30px;padding:3px 9px;">Refresh Voices</button>
+              </div>
+              <p class="section-note" id="osVoiceCountNote" style="font-size:11px;">Checking available system voices…</p>
+              <div class="os-voice-list" id="osVoiceList"></div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;margin-top:2px;">
+                <input type="checkbox" id="chkOsPreformat" checked />
+                <span>Pre-format text for OS speech</span>
+              </label>
+              <details id="osPreformatDetails">
+                <summary style="font-size:11px;color:var(--text-muted);cursor:pointer;">Preview pre-formatted speech text</summary>
+                <div class="preformat-preview" id="osPreformatPreview">Formatted OS text will appear here.</div>
+              </details>
+              <p class="section-note" style="font-size:11px;">Tags like &lt;laugh&gt; or &lt;sigh&gt; are hidden from OS voices and rebuilt as a separate Effect Audio Layer with the Filler button after pre-baking.</p>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnPreviewOsSpeech">Speak OS Preview</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnBakeOsSpeech">Bake OS Speech</button>
+                <button type="button" class="btn btn-sm" id="btnStopOsSpeech">Stop</button>
+              </div>
+            </div>
+
             <div class="field-grid">
               <div class="field">
                 <label for="ttsStartInput">Start Point (<span id="ttsStartUnitLbl">s</span>)</label>
@@ -1215,46 +1401,49 @@
               <label for="ttsInsertText">Personal Voice Insertion (optional)</label>
               <input id="ttsInsertText" class="input" type="text" placeholder="Extra dialogue or <effect> inserted at Start Point" />
             </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="ttsPreset">Voice Preset</label>
-                <select id="ttsPreset" class="select" style="min-height:32px;padding:4px 8px;">
-                  <option value="natural">Natural</option>
-                  <option value="baritone">Warm Baritone</option>
-                  <option value="alto">Bright Alto</option>
-                  <option value="deep">Deep Bass</option>
-                  <option value="helium">Helium High</option>
-                  <option value="robot">Robot Dub</option>
-                  <option value="radio">Broadcast Radio</option>
-                  <option value="whisper">Soft Whisper</option>
-                </select>
+
+            <div id="builtinTtsPanel" hidden>
+              <div class="field-grid" style="margin-bottom:8px;">
+                <div class="field">
+                  <label for="ttsPreset">Voice Preset</label>
+                  <select id="ttsPreset" class="select" style="min-height:32px;padding:4px 8px;">
+                    <option value="natural">Natural</option>
+                    <option value="baritone">Warm Baritone</option>
+                    <option value="alto">Bright Alto</option>
+                    <option value="deep">Deep Bass</option>
+                    <option value="helium">Helium High</option>
+                    <option value="robot">Robot Dub</option>
+                    <option value="radio">Broadcast Radio</option>
+                    <option value="whisper">Soft Whisper</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ttsSpeed">Speed <span class="mono" id="valTtsSpeed">1.00×</span></label>
+                  <input id="ttsSpeed" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="ttsPitch">Pitch Shift <span class="mono" id="valTtsPitch">0 st</span></label>
+                  <input id="ttsPitch" type="range" min="-12" max="12" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="ttsFormant">Formant <span class="mono" id="valTtsFormant">1.00×</span></label>
+                  <input id="ttsFormant" type="range" min="0.65" max="1.55" step="0.05" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="ttsModDepth">Dub Mod Depth <span class="mono" id="valTtsModDepth">0%</span></label>
+                  <input id="ttsModDepth" type="range" min="0" max="100" step="5" value="0" />
+                </div>
+                <div class="field">
+                  <label for="ttsDrive">Radio Drive <span class="mono" id="valTtsDrive">0%</span></label>
+                  <input id="ttsDrive" type="range" min="0" max="100" step="5" value="0" />
+                </div>
               </div>
-              <div class="field">
-                <label for="ttsSpeed">Speed <span class="mono" id="valTtsSpeed">1.00×</span></label>
-                <input id="ttsSpeed" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm" id="btnPreviewWebSpeech">Preview Voice</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnBakeTts">Bake Script TTS</button>
+                <button type="button" class="btn btn-sm" id="btnPreviewInsertBake">Preview Insert Bake</button>
+                <button type="button" class="btn btn-sm" id="btnModulateAudio">Modulate Current</button>
               </div>
-              <div class="field">
-                <label for="ttsPitch">Pitch Shift <span class="mono" id="valTtsPitch">0 st</span></label>
-                <input id="ttsPitch" type="range" min="-12" max="12" step="1" value="0" />
-              </div>
-              <div class="field">
-                <label for="ttsFormant">Formant <span class="mono" id="valTtsFormant">1.00×</span></label>
-                <input id="ttsFormant" type="range" min="0.65" max="1.55" step="0.05" value="1.0" />
-              </div>
-              <div class="field">
-                <label for="ttsModDepth">Dub Mod Depth <span class="mono" id="valTtsModDepth">0%</span></label>
-                <input id="ttsModDepth" type="range" min="0" max="100" step="5" value="0" />
-              </div>
-              <div class="field">
-                <label for="ttsDrive">Radio Drive <span class="mono" id="valTtsDrive">0%</span></label>
-                <input id="ttsDrive" type="range" min="0" max="100" step="5" value="0" />
-              </div>
-            </div>
-            <div class="row-actions">
-              <button type="button" class="btn btn-sm" id="btnPreviewWebSpeech">Preview Voice</button>
-              <button type="button" class="btn btn-primary btn-sm" id="btnBakeTts">Bake Script TTS</button>
-              <button type="button" class="btn btn-sm" id="btnPreviewInsertBake">Preview Insert Bake</button>
-              <button type="button" class="btn btn-sm" id="btnModulateAudio">Modulate Current</button>
             </div>
 
             <div class="dub-box">
@@ -1578,6 +1767,15 @@
         </div>
         <div class="row-actions">
           <button type="button" class="btn btn-sm" id="btnPlayBakePreview">Play Full Preview</button>
+          <button type="button" class="btn btn-sm" id="btnFillerBuildEffects">Filler: Build Effects</button>
+          <button type="button" class="btn btn-sm effect-eye-btn" id="btnToggleEffectEye" aria-pressed="true" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" id="effectEyeIcon">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="effectEyeLabel">Hide Effects</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnMixDownEffects" hidden>Mix Down</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnApplyBake">Apply Bake</button>
           <button type="button" class="btn btn-sm btn-danger" id="btnDiscardBake">Discard</button>
         </div>
@@ -1734,6 +1932,35 @@
     </div>
   </div>
 
+  <!-- System OS TTS Crash-Safe Capture Modal -->
+  <div class="modal-backdrop" id="osCaptureModal" role="dialog" aria-modal="true" aria-labelledby="osCaptureTitle">
+    <div class="modal-card modal-wide">
+      <div class="section-head">
+        <h2 class="section-title" id="osCaptureTitle" style="font-size:16px;">Bake System OS Speech</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseOsCaptureModal">Close</button>
+      </div>
+      <p class="section-note">Browsers cannot silently export Android or Windows OS voices directly to WAV. Choose how to capture speech while the studio pauses heavy rendering to keep the session stable.</p>
+      <div class="os-source-grid" role="group" aria-label="Capture source">
+        <button type="button" class="os-source-card" id="btnSourceTabAudio" aria-pressed="true">
+          <strong>Tab / System Audio</strong>
+          <span>Recommended on Windows &amp; desktop Chrome. Share audio when prompted to record OS voices cleanly.</span>
+        </button>
+        <button type="button" class="os-source-card" id="btnSourceMicLoopback" aria-pressed="false">
+          <strong>Microphone Loopback</strong>
+          <span>Works on Android &amp; tablets where tab audio capture is restricted. Turn up speaker volume briefly.</span>
+        </button>
+      </div>
+      <p class="section-note" style="font-size:11px;">After capture finishes, leading and between-line silence gaps are automatically re-spaced from your control script timers before loading the preview. Use <strong>Filler: Build Effects</strong> to place &lt;effect&gt; clips on their own temporary layer.</p>
+      <div class="row-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm" id="btnSwitchToBuiltinFromModal">Switch to Built-in</button>
+        <div class="row-actions">
+          <button type="button" class="btn" id="btnCancelOsCaptureModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="btnStartOsCapture">Start Capture &amp; Speak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
   <script type="module">
@@ -1872,15 +2099,45 @@
     dubAudioName: "",
     subtitleFormat: "srt",
     subtitleDetectedFormat: "none",
+    ttsEngine: "os", // "os" (Android/Windows default) | "builtin"
+    osPreformatEnabled: true,
+    osVoices: [],
+    osVoicesLoaded: false,
+    osVoicePrefs: {}, // { [charId]: { uri, rate, pitch } } persisted in localStorage
+    osIsolatedBusy: false,
+    osIsolatedStatus: "",
+    osPreformatText: "",
+    effectLayer: null, // { active, visible, buffer, peaks, regions: [{ tag, start, end }] }
     history: [],
     future: []
   };
 
   const CUSTOM_WORDS_KEY = "lip_sync_custom_words_v1";
+  const OS_VOICES_KEY = "lip_sync_os_voices_v1";
   try {
     const saved = localStorage.getItem(CUSTOM_WORDS_KEY);
     if (saved) STATE.customWordLexicon = JSON.parse(saved) || {};
   } catch (_) {}
+  try {
+    const savedVoices = localStorage.getItem(OS_VOICES_KEY);
+    if (savedVoices) STATE.osVoicePrefs = JSON.parse(savedVoices) || {};
+  } catch (_) {}
+
+  function saveOsVoicePrefs() {
+    try { localStorage.setItem(OS_VOICES_KEY, JSON.stringify(STATE.osVoicePrefs || {})); } catch (_) {}
+  }
+
+  /** Editing is locked during OS capture, or during Bake Preview unless the Effect Layer Eye toggle hides it. */
+  function isEditingLocked() {
+    if (STATE.osIsolatedBusy) return true;
+    if (STATE.pendingBake && STATE.pendingBake.active) {
+      if (STATE.effectLayer && STATE.effectLayer.active && !STATE.effectLayer.visible) {
+        return false; // Eye toggled off -> temporarily unlock editing
+      }
+      return true;
+    }
+    return false;
+  }
 
   const MAX_HISTORY = 40;
   let _idSeq = 1;
@@ -3246,6 +3503,7 @@
     const yWave = m.yWave + yOff;
     const charById = new Map(STATE.characters.map((c) => [c.id, c]));
     const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
+    const editLocked = isEditingLocked();
 
     tlCtx.fillStyle = "#12141a";
     tlCtx.fillRect(0, 0, w, h);
@@ -3302,6 +3560,50 @@
         tlCtx.lineWidth = 1.5;
         tlCtx.strokeRect(bx0 + 0.5, yWave + 1, Math.max(2, bx1 - bx0 - 1), m.waveH - 2);
         tlCtx.setLineDash([]);
+      }
+    }
+
+    // Temporary Effect Audio Layer overlay (v2.5) — shown while Eye toggle is visible
+    if (STATE.effectLayer && STATE.effectLayer.active && STATE.effectLayer.visible) {
+      const ePeaks = STATE.effectLayer.peaks;
+      const eDur = STATE.effectLayer.buffer ? STATE.effectLayer.buffer.duration : STATE.duration;
+      const laneY = yWave + m.waveH - Math.min(34, m.waveH * 0.24);
+      const laneH = Math.min(30, m.waveH * 0.22);
+      for (const rg of (STATE.effectLayer.regions || [])) {
+        const ex0 = Math.max(TL_LEFT_GUTTER, timeToX(rg.start));
+        const ex1 = Math.min(w, timeToX(rg.end));
+        if (ex1 <= TL_LEFT_GUTTER || ex0 >= w) continue;
+        const ew = Math.max(10, ex1 - ex0);
+        tlCtx.fillStyle = "rgba(167,139,250,0.22)";
+        tlCtx.fillRect(ex0, yWave, ew, m.waveH);
+        tlCtx.fillStyle = "rgba(167,139,250,0.42)";
+        tlCtx.beginPath();
+        tlCtx.roundRect(ex0, laneY, ew, laneH, 4);
+        tlCtx.fill();
+        tlCtx.strokeStyle = "rgba(232,163,62,0.85)";
+        tlCtx.lineWidth = 1;
+        tlCtx.stroke();
+        tlCtx.fillStyle = "#f7f3ff";
+        tlCtx.font = '600 10px "JetBrains Mono", monospace';
+        tlCtx.textBaseline = "middle";
+        if (ew >= 24) {
+          tlCtx.save();
+          tlCtx.beginPath(); tlCtx.rect(ex0 + 3, laneY, ew - 6, laneH); tlCtx.clip();
+          tlCtx.fillText(`<${rg.tag}>`, ex0 + 5, laneY + laneH * 0.5);
+          tlCtx.restore();
+        }
+      }
+      if (ePeaks && ePeaks.length > 0) {
+        tlCtx.fillStyle = "rgba(196,181,253,0.68)";
+        const barW = Math.max(1.2, (eDur * STATE.timelineZoom) / ePeaks.length - 0.2);
+        const eMid = laneY + laneH * 0.5;
+        for (let i = 0; i < ePeaks.length; i++) {
+          if (ePeaks[i] < 0.02) continue;
+          const px = timeToX((i / ePeaks.length) * eDur);
+          if (px < TL_LEFT_GUTTER || px > w) continue;
+          const ph = Math.max(1, ePeaks[i] * laneH * 0.44);
+          tlCtx.fillRect(px, eMid - ph, barW, ph * 2);
+        }
       }
     }
 
@@ -3387,11 +3689,11 @@
       tlCtx.fillStyle = char.shirt || "#f09a36";
       tlCtx.fillRect(sx0, vy + m.waveVisH - 3, drawW, 3);
 
-      tlCtx.strokeStyle = selV ? "#ffffff" : (STATE.timelineTool === "edit" && !bakeLocked ? "rgba(240,154,54,0.65)" : "rgba(10,12,16,0.62)");
+      tlCtx.strokeStyle = selV ? "#ffffff" : (STATE.timelineTool === "edit" && !editLocked ? "rgba(240,154,54,0.65)" : "rgba(10,12,16,0.62)");
       tlCtx.lineWidth = selV ? 2 : 1;
       tlCtx.strokeRect(sx0 + 0.5, vy + 0.5, Math.max(1, drawW - 1), m.waveVisH - 1);
 
-      if (STATE.timelineTool === "edit" && !bakeLocked && drawW >= 18) {
+      if (STATE.timelineTool === "edit" && !editLocked && drawW >= 18) {
         tlCtx.fillStyle = "rgba(255,255,255,0.65)";
         tlCtx.fillRect(sx0 + drawW - 3, vy + 6, 2, m.waveVisH - 14);
       }
@@ -3760,6 +4062,9 @@
       duration: STATE.duration,
       aiBlendOnExport: STATE.aiBlendOnExport, // Stored as preference only; never alters .pgo timeline values
       blendWindowFrames: STATE.blendWindowFrames,
+      ttsEngine: STATE.ttsEngine,
+      osPreformatEnabled: STATE.osPreformatEnabled,
+      osVoicePrefs: STATE.osVoicePrefs,
       characters: STATE.characters.map((c) => ({
         id: c.id, name: c.name, skin: c.skin, hair: c.hair, shirt: c.shirt,
         mouthScale: c.mouthScale, mouthX: c.mouthX, mouthY: c.mouthY,
@@ -4059,7 +4364,7 @@
   }
 
   function splitSelectedSegment() {
-    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (isEditingLocked()) { makeToast(STATE.osIsolatedBusy ? "Paused during OS speech capture." : "Editing locked during Bake Preview (hide Effects eye to tweak).", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char) return;
@@ -4080,7 +4385,7 @@
   }
 
   function deleteSelectedSegment() {
-    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (isEditingLocked()) { makeToast(STATE.osIsolatedBusy ? "Paused during OS speech capture." : "Editing locked during Bake Preview (hide Effects eye to tweak).", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char || char.visemes.length <= 1) return;
@@ -4167,6 +4472,9 @@
     updateUnknownWordsUI();
     updateBakeBannerUI();
     updateSelectionUI();
+    if (typeof updateTtsEngineUI === "function") updateTtsEngineUI();
+    if (typeof renderOsVoicePickers === "function") renderOsVoicePickers();
+    if (typeof updateOsPreformatPreview === "function") updateOsPreformatPreview();
   }
 
   function escapeHtml(s) {
@@ -4195,6 +4503,12 @@
       STATE.duration = Math.max(1.0, Number(footer.duration) || STATE.duration);
       STATE.aiBlendOnExport = Boolean(footer.aiBlendOnExport);
       STATE.blendWindowFrames = clamp(Number(footer.blendWindowFrames) || 2, 1, 6);
+      if (footer.ttsEngine === "os" || footer.ttsEngine === "builtin") STATE.ttsEngine = footer.ttsEngine;
+      if (typeof footer.osPreformatEnabled === "boolean") STATE.osPreformatEnabled = footer.osPreformatEnabled;
+      if (footer.osVoicePrefs && typeof footer.osVoicePrefs === "object") {
+        STATE.osVoicePrefs = { ...STATE.osVoicePrefs, ...footer.osVoicePrefs };
+        saveOsVoicePrefs();
+      }
       document.getElementById("blendWindowFrames").value = String(STATE.blendWindowFrames);
       document.getElementById("valBlendWin").textContent = String(STATE.blendWindowFrames);
       STATE.characters = footer.characters.map((c) => ({
@@ -4651,12 +4965,19 @@
   }
 
   function previewWithWebSpeech() {
+    if (STATE.ttsEngine === "os" && typeof previewOsSpeech === "function") {
+      previewOsSpeech();
+      return;
+    }
     if (!("speechSynthesis" in window)) {
-      makeToast("Web Speech preview unavailable; use Bake TTS Audio.", "info");
+      makeToast("Web Speech preview unavailable; use Bake Script TTS.", "info");
       return;
     }
     const activeChar = getActiveCharacter();
-    const lines = STATE.sentences.filter((s) => !activeChar || s.charId === activeChar.id).map((s) => s.text).join(" ").trim();
+    const lines = STATE.sentences
+      .filter((s) => !activeChar || s.charId === activeChar.id)
+      .map((s) => extractEffectsAndCleanText(s.text).cleanText)
+      .join(" ").trim();
     if (!lines) { makeToast("Enter dialogue text first.", "error"); return; }
     window.speechSynthesis.cancel();
     const utt = new SpeechSynthesisUtterance(lines);
@@ -4858,7 +5179,7 @@
       playBtn.disabled = true;
     }
     if (editBtn) {
-      editBtn.disabled = !STATE.selectedSegment || Boolean(STATE.pendingBake && STATE.pendingBake.active);
+      editBtn.disabled = !STATE.selectedSegment || isEditingLocked();
     }
   }
 
@@ -4874,7 +5195,7 @@
   }
 
   function swapSelectedSegment(dir) {
-    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (isEditingLocked()) { makeToast(STATE.osIsolatedBusy ? "Paused during OS speech capture." : "Editing locked during Bake Preview (hide Effects eye to tweak).", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char) return;
@@ -4892,7 +5213,7 @@
   }
 
   function scaleSelectedSegmentSpan(factor) {
-    if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+    if (isEditingLocked()) { makeToast(STATE.osIsolatedBusy ? "Paused during OS speech capture." : "Editing locked during Bake Preview (hide Effects eye to tweak).", "info"); return; }
     if (!STATE.selectedSegment) return;
     const char = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
     if (!char) return;
@@ -5396,12 +5717,37 @@
   function updateBakeBannerUI() {
     const banner = document.getElementById("bakePreviewBanner");
     const txt = document.getElementById("bakeBannerText");
+    const fillerBtn = document.getElementById("btnFillerBuildEffects");
+    const eyeBtn = document.getElementById("btnToggleEffectEye");
+    const eyeLabel = document.getElementById("effectEyeLabel");
+    const eyeIcon = document.getElementById("effectEyeIcon");
+    const mixBtn = document.getElementById("btnMixDownEffects");
     if (!banner || !txt) return;
-    if (STATE.pendingBake && STATE.pendingBake.active) {
+    const hasPending = Boolean(STATE.pendingBake && STATE.pendingBake.active);
+    const hasEff = Boolean(STATE.effectLayer && STATE.effectLayer.active);
+    if (hasPending) {
       banner.classList.add("open");
-      txt.textContent = `Editing locked during Bake Preview · ${STATE.pendingBake.label} [${formatUnit(STATE.pendingBake.startSec)}–${formatUnit(STATE.pendingBake.endSec)}]`;
+      const effVisible = !hasEff || STATE.effectLayer.visible;
+      const lockState = effVisible ? "Editing locked" : "Effects hidden — editing unlocked";
+      const countTxt = hasEff ? ` · ${(STATE.effectLayer.regions || []).length} effect clip(s)` : "";
+      txt.textContent = `${lockState} · ${STATE.pendingBake.label} [${formatUnit(STATE.pendingBake.startSec)}–${formatUnit(STATE.pendingBake.endSec)}]${countTxt}`;
+      if (fillerBtn) fillerBtn.hidden = hasEff;
+      if (eyeBtn) {
+        eyeBtn.hidden = !hasEff;
+        eyeBtn.setAttribute("aria-pressed", String(hasEff && STATE.effectLayer.visible));
+      }
+      if (eyeLabel) eyeLabel.textContent = (hasEff && STATE.effectLayer.visible) ? "Hide Effects" : "Show Effects";
+      if (eyeIcon) {
+        eyeIcon.innerHTML = (hasEff && STATE.effectLayer.visible)
+          ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>'
+          : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      }
+      if (mixBtn) mixBtn.hidden = !hasEff;
     } else {
       banner.classList.remove("open");
+      if (fillerBtn) fillerBtn.hidden = true;
+      if (eyeBtn) eyeBtn.hidden = true;
+      if (mixBtn) mixBtn.hidden = true;
     }
   }
 
@@ -5441,6 +5787,7 @@
     }
 
     const spliced = await spliceBufferWithCrossfade(origBuf, insertBuf, startSec, endSec, 0.045);
+    STATE.effectLayer = null;
     STATE.pendingBake = {
       active: true,
       mode,
@@ -5463,9 +5810,15 @@
 
   function applyPendingBake() {
     if (!STATE.pendingBake || !STATE.pendingBake.active) return;
+    if (STATE.effectLayer && STATE.effectLayer.active) {
+      mixDownEffectLayer();
+      return;
+    }
     pushHistory();
     const pb = STATE.pendingBake;
     STATE.pendingBake = null;
+    STATE.effectLayer = null;
+    stopEffectPreviewPlayback();
     const fname = `${STATE.projectName}_baked.wav`.replace(/[^a-zA-Z0-9._-]/g, "_");
     SESSION_AUDIO.store(pb.previewBuffer, fname, STATE.activeCharacterId);
     alignSentencesToTimeline();
@@ -5478,10 +5831,13 @@
     if (!STATE.pendingBake || !STATE.pendingBake.active) return;
     const pb = STATE.pendingBake;
     STATE.pendingBake = null;
+    STATE.effectLayer = null;
+    stopEffectPreviewPlayback();
     AUDIO_ENGINE.buffer = pb.origBuffer;
     STATE.duration = pb.origDuration;
     STATE.waveformPeaks = pb.origPeaks;
     updateBakeBannerUI();
+    updateSelectionUI();
     renderTimeline();
     makeToast("Discarded bake preview and restored original audio.", "info");
   }
@@ -5698,6 +6054,781 @@
         prev.textContent = cues.map((c) => `{${c.charName}} [s=${c.start.toFixed(2)}-E=${c.end.toFixed(2)}] ${c.effects.map((e) => `<${e.tag}> `).join("")}${c.text}`).join("\n");
       }
     }
+  }
+
+  // @BM-16: SYSTEM OS TTS & CRASH-SAFE ISOLATED CAPTURE
+  let _osCaptureAbort = null;
+  let _osTrackerTimer = null;
+  let _selectedOsCaptureSource = "tab";
+
+  function getCharOsVoicePref(charId) {
+    const existing = (STATE.osVoicePrefs || {})[charId];
+    return {
+      uri: existing?.uri || "",
+      rate: clamp(Number(existing?.rate) || 1.0, 0.5, 2.0),
+      pitch: clamp(Number(existing?.pitch) || 1.0, 0.5, 2.0)
+    };
+  }
+
+  function setCharOsVoicePref(charId, patch) {
+    const cur = getCharOsVoicePref(charId);
+    STATE.osVoicePrefs = STATE.osVoicePrefs || {};
+    STATE.osVoicePrefs[charId] = { ...cur, ...patch };
+    saveOsVoicePrefs();
+  }
+
+  function refreshOsVoices() {
+    if (!("speechSynthesis" in window)) {
+      STATE.osVoices = [];
+      STATE.osVoicesLoaded = true;
+      renderOsVoicePickers();
+      return [];
+    }
+    const voices = window.speechSynthesis.getVoices() || [];
+    STATE.osVoices = voices.slice().sort((a, b) => {
+      const langCmp = (a.lang || "").localeCompare(b.lang || "");
+      return langCmp !== 0 ? langCmp : (a.name || "").localeCompare(b.name || "");
+    });
+    STATE.osVoicesLoaded = true;
+    renderOsVoicePickers();
+    return STATE.osVoices;
+  }
+
+  function resolveOsVoiceForChar(char) {
+    const voices = STATE.osVoices || [];
+    if (!voices.length) return null;
+    const pref = char ? getCharOsVoicePref(char.id) : { uri: "" };
+    if (pref.uri) {
+      const found = voices.find((v) => v.voiceURI === pref.uri || v.name === pref.uri);
+      if (found) return found;
+    }
+    // Gentle automatic match fallback by locale / gender hint
+    const enVoices = voices.filter((v) => /^en\b/i.test(v.lang || ""));
+    const pool = enVoices.length ? enVoices : voices;
+    if (char && char.assetKey === "maya") {
+      return pool.find((v) => /female|samantha|zira|hazel|aria|jenny|karen|victoria|google.*uk.*female/i.test(v.name || "")) || pool[Math.min(1, pool.length - 1)];
+    }
+    return pool.find((v) => /male|david|mark|daniel|guy|ryan|george|google.*uk.*male/i.test(v.name || "")) || pool[0];
+  }
+
+  function updateTtsEngineUI() {
+    const isOs = STATE.ttsEngine === "os";
+    const btnOs = document.getElementById("btnEngineOs");
+    const btnBi = document.getElementById("btnEngineBuiltin");
+    const osPanel = document.getElementById("osTtsPanel");
+    const biPanel = document.getElementById("builtinTtsPanel");
+    const chk = document.getElementById("chkOsPreformat");
+    if (btnOs) btnOs.setAttribute("aria-pressed", String(isOs));
+    if (btnBi) btnBi.setAttribute("aria-pressed", String(!isOs));
+    if (osPanel) osPanel.hidden = !isOs;
+    if (biPanel) biPanel.hidden = isOs;
+    if (chk) chk.checked = Boolean(STATE.osPreformatEnabled);
+    updateIsolatedStripUI();
+  }
+
+  function updateIsolatedStripUI() {
+    const strip = document.getElementById("osIsolatedStrip");
+    const txt = document.getElementById("osIsolatedText");
+    if (!strip || !txt) return;
+    if (STATE.osIsolatedBusy) {
+      strip.classList.add("open");
+      txt.textContent = STATE.osIsolatedStatus || "System OS speech active — heavy tasks paused.";
+    } else {
+      strip.classList.remove("open");
+    }
+  }
+
+  function buildOsPreformatText(rawText) {
+    const { cleanText } = extractEffectsAndCleanText(rawText || "");
+    if (!cleanText) return "";
+    if (!STATE.osPreformatEnabled) return cleanText;
+    // Light cadence shaping so Windows / Android OS voices pause naturally on clauses
+    return cleanText
+      .replace(/\s+/g, " ")
+      .replace(/\s*([,;:])\s*/g, "$1 ")
+      .replace(/\s*([—–-])\s*/g, ", ")
+      .replace(/\.\.\./g, "… ")
+      .replace(/([!?])\s*/g, "$1 ")
+      .replace(/([.])\s+(?=[A-Z])/g, "$1  ")
+      .trim();
+  }
+
+  function getActiveOsCueList() {
+    const sorted = STATE.sentences
+      .slice()
+      .sort((a, b) => a.start - b.start)
+      .map((s) => {
+        const char = STATE.characters.find((c) => c.id === s.charId) || getActiveCharacter();
+        const { cleanText, effects } = extractEffectsAndCleanText(s.text || "");
+        return {
+          id: s.id,
+          char,
+          charName: char ? char.name : "Voice",
+          start: Math.max(0, Number(s.start) || 0),
+          end: Math.max((Number(s.start) || 0) + 0.25, Number(s.end) || ((Number(s.start) || 0) + 1.5)),
+          rawText: s.text || "",
+          cleanText,
+          spokenText: buildOsPreformatText(s.text || ""),
+          effects: (s.effects && s.effects.length) ? s.effects : effects
+        };
+      });
+    const extraText = (document.getElementById("ttsInsertText")?.value || "").trim();
+    if (extraText) {
+      const activeChar = getActiveCharacter();
+      const rawStart = parseFloat(document.getElementById("ttsStartInput")?.value) || 0;
+      const startSec = Math.max(0, STATE.timeDisplayUnit === "f" ? rawStart / STATE.fps : rawStart);
+      const { cleanText, effects } = extractEffectsAndCleanText(extraText);
+      if (cleanText) {
+        sorted.push({
+          id: uid("os_ins"),
+          char: activeChar,
+          charName: activeChar ? activeChar.name : "Voice",
+          start: startSec,
+          end: startSec + Math.max(0.8, cleanText.split(/\s+/).length * 0.38),
+          rawText: extraText,
+          cleanText,
+          spokenText: buildOsPreformatText(extraText),
+          effects
+        });
+        sorted.sort((a, b) => a.start - b.start);
+      }
+    }
+    return sorted;
+  }
+
+  function updateOsPreformatPreview() {
+    const box = document.getElementById("osPreformatPreview");
+    if (!box) return;
+    const cues = getActiveOsCueList();
+    if (!cues.length) {
+      box.textContent = "Add dialogue lines to preview OS speech text.";
+      STATE.osPreformatText = "";
+      return;
+    }
+    const out = cues.map((c) => {
+      const tagNote = c.effects.length ? `  [hidden effects: ${c.effects.map((e) => `<${e.tag}>`).join(" ")}]` : "";
+      const body = STATE.osPreformatEnabled ? c.spokenText : c.cleanText;
+      return `${c.charName} [${formatUnit(c.start)}–${formatUnit(c.end)}]: ${body}${tagNote}`;
+    }).join("\n");
+    STATE.osPreformatText = out;
+    box.textContent = out;
+  }
+
+  function renderOsVoicePickers() {
+    const list = document.getElementById("osVoiceList");
+    const note = document.getElementById("osVoiceCountNote");
+    if (!list || !note) return;
+    const supported = "speechSynthesis" in window;
+    const voices = STATE.osVoices || [];
+    if (!supported) {
+      note.textContent = "System OS speech synthesis is unavailable in this browser. Switch to Built-in for local synthesis.";
+      list.innerHTML = "";
+      return;
+    }
+    note.textContent = voices.length
+      ? `${voices.length} system voice${voices.length === 1 ? "" : "s"} detected. Assign a voice per character below.`
+      : "No OS voices loaded yet — tap Refresh Voices (common on Android Chrome) or switch to Built-in.";
+
+    list.innerHTML = "";
+    for (const char of STATE.characters) {
+      const pref = getCharOsVoicePref(char.id);
+      const resolved = resolveOsVoiceForChar(char);
+      const card = document.createElement("div");
+      card.className = "os-voice-card";
+
+      const head = document.createElement("div");
+      head.className = "os-voice-head";
+      const nm = document.createElement("span");
+      nm.className = "os-voice-name";
+      nm.innerHTML = `<span class="os-voice-swatch" style="background:${escapeHtml(char.shirt || "#f09a36")};"></span>${escapeHtml(char.name)}`;
+      const testBtn = document.createElement("button");
+      testBtn.type = "button";
+      testBtn.className = "btn btn-sm";
+      testBtn.style.minHeight = "28px";
+      testBtn.style.padding = "2px 8px";
+      testBtn.textContent = "Test";
+      testBtn.addEventListener("click", () => speakSingleOsSample(char));
+      head.append(nm, testBtn);
+
+      const sel = document.createElement("select");
+      sel.className = "select";
+      sel.style.minHeight = "32px";
+      sel.style.padding = "4px 8px";
+      sel.setAttribute("aria-label", `${char.name} system OS voice`);
+      const autoOpt = document.createElement("option");
+      autoOpt.value = "";
+      autoOpt.textContent = resolved ? `Auto (${resolved.name})` : "Auto (System default)";
+      sel.appendChild(autoOpt);
+      for (const v of voices) {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI || v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (pref.uri === opt.value) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener("change", () => setCharOsVoicePref(char.id, { uri: sel.value }));
+
+      const sliders = document.createElement("div");
+      sliders.className = "os-voice-sliders";
+      const rateWrap = document.createElement("div");
+      rateWrap.className = "field";
+      rateWrap.innerHTML = `<label>Rate <span class="mono">${pref.rate.toFixed(2)}×</span></label>`;
+      const rateIn = document.createElement("input");
+      rateIn.type = "range"; rateIn.min = "0.5"; rateIn.max = "2.0"; rateIn.step = "0.05"; rateIn.value = String(pref.rate);
+      rateIn.addEventListener("input", () => {
+        const val = Number(rateIn.value);
+        rateWrap.querySelector("span").textContent = `${val.toFixed(2)}×`;
+        setCharOsVoicePref(char.id, { rate: val });
+      });
+      rateWrap.appendChild(rateIn);
+
+      const pitchWrap = document.createElement("div");
+      pitchWrap.className = "field";
+      pitchWrap.innerHTML = `<label>Pitch <span class="mono">${pref.pitch.toFixed(2)}</span></label>`;
+      const pitchIn = document.createElement("input");
+      pitchIn.type = "range"; pitchIn.min = "0.5"; pitchIn.max = "2.0"; pitchIn.step = "0.05"; pitchIn.value = String(pref.pitch);
+      pitchIn.addEventListener("input", () => {
+        const val = Number(pitchIn.value);
+        pitchWrap.querySelector("span").textContent = val.toFixed(2);
+        setCharOsVoicePref(char.id, { pitch: val });
+      });
+      pitchWrap.appendChild(pitchIn);
+
+      sliders.append(rateWrap, pitchWrap);
+      card.append(head, sel, sliders);
+      list.appendChild(card);
+    }
+  }
+
+  function stopOsSpeechAndIsolation() {
+    if (_osCaptureAbort) {
+      try { _osCaptureAbort(); } catch (_) {}
+      _osCaptureAbort = null;
+    }
+    if (_osTrackerTimer) {
+      clearInterval(_osTrackerTimer);
+      _osTrackerTimer = null;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    STATE.osIsolatedBusy = false;
+    STATE.osIsolatedStatus = "";
+    updateIsolatedStripUI();
+    updateSelectionUI();
+  }
+
+  function speakSingleOsSample(char) {
+    if (!("speechSynthesis" in window)) {
+      makeToast("System OS speech unavailable in this browser.", "error");
+      return;
+    }
+    stopOsSpeechAndIsolation();
+    const pref = getCharOsVoicePref(char.id);
+    const voice = resolveOsVoiceForChar(char);
+    const utt = new SpeechSynthesisUtterance(buildOsPreformatText(`Hello, I am ${char.name}. Ready to record.`));
+    if (voice) utt.voice = voice;
+    utt.rate = pref.rate;
+    utt.pitch = pref.pitch;
+    window.speechSynthesis.speak(utt);
+  }
+
+  /** Serialized, crash-safe OS speech playback with live playhead tracker across cue boundaries. */
+  async function speakLinesWithOsTts(cues, opts = {}) {
+    if (!("speechSynthesis" in window)) throw new Error("System OS speech synthesis is unavailable.");
+    const list = (cues || []).filter((c) => (c.spokenText || c.cleanText || "").trim().length > 0);
+    if (!list.length) throw new Error("No speakable dialogue text found after hiding <effect> tags.");
+
+    const isCancelled = opts.isCancelled || (() => false);
+    const onCueStart = opts.onCueStart || (() => {});
+    const onStatus = opts.onStatus || (() => {});
+
+    window.speechSynthesis.cancel();
+    await new Promise((r) => setTimeout(r, 60));
+
+    for (let i = 0; i < list.length; i++) {
+      if (isCancelled()) break;
+      const cue = list[i];
+      const text = STATE.osPreformatEnabled ? cue.spokenText : cue.cleanText;
+      const pref = cue.char ? getCharOsVoicePref(cue.char.id) : { rate: 1.0, pitch: 1.0 };
+      const voice = resolveOsVoiceForChar(cue.char);
+      STATE.playhead = cue.start;
+      onCueStart(cue, i);
+      onStatus(`OS Speech ${i + 1}/${list.length} · ${cue.charName}`);
+      updateTimecode();
+
+      await new Promise((resolve) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          if (_osTrackerTimer) { clearInterval(_osTrackerTimer); _osTrackerTimer = null; }
+          clearTimeout(guardTimer);
+          resolve();
+        };
+
+        const cueSpan = Math.max(0.45, cue.end - cue.start);
+        const estMs = Math.max(1200, Math.min(25000, Math.max(cueSpan * 1200, text.length * 95 / Math.max(0.5, pref.rate)) + 1600));
+        const startedAt = performance.now();
+        const guardTimer = setTimeout(finish, estMs);
+
+        // Lightweight timeline tracker fallback when Android/Windows skips onboundary
+        _osTrackerTimer = setInterval(() => {
+          if (isCancelled()) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+            finish();
+            return;
+          }
+          const frac = clamp((performance.now() - startedAt) / Math.max(400, estMs - 1400), 0, 1);
+          STATE.playhead = cue.start + frac * cueSpan;
+          updateTimecode();
+        }, 120);
+
+        const utt = new SpeechSynthesisUtterance(text);
+        if (voice) utt.voice = voice;
+        utt.rate = pref.rate;
+        utt.pitch = pref.pitch;
+        utt.onboundary = (ev) => {
+          if (ev && typeof ev.charIndex === "number" && text.length > 0) {
+            const frac = clamp(ev.charIndex / text.length, 0, 1);
+            STATE.playhead = cue.start + frac * cueSpan;
+          }
+        };
+        utt.onend = finish;
+        utt.onerror = finish;
+        try {
+          window.speechSynthesis.speak(utt);
+        } catch (_) {
+          finish();
+        }
+      });
+
+      // Slight inter-utterance breath pause keeps Android speech queue stable
+      if (!isCancelled() && i < list.length - 1) {
+        await new Promise((r) => setTimeout(r, 110));
+      }
+    }
+  }
+
+  async function previewOsSpeech() {
+    if (!("speechSynthesis" in window)) {
+      makeToast("System OS speech unavailable; switch to Built-in.", "error");
+      return;
+    }
+    const cues = getActiveOsCueList();
+    if (!cues.length) {
+      makeToast("Add dialogue lines before previewing OS speech.", "error");
+      return;
+    }
+    if (STATE.playing) AUDIO_ENGINE.pause();
+    stopEffectPreviewPlayback();
+    stopOsSpeechAndIsolation();
+
+    let cancelled = false;
+    _osCaptureAbort = () => { cancelled = true; };
+    STATE.osIsolatedBusy = true;
+    STATE.osIsolatedStatus = "OS Preview playing — canvas throttled for stability.";
+    updateIsolatedStripUI();
+    updateSelectionUI();
+
+    try {
+      await speakLinesWithOsTts(cues, {
+        isCancelled: () => cancelled,
+        onStatus: (msg) => {
+          STATE.osIsolatedStatus = msg;
+          updateIsolatedStripUI();
+        }
+      });
+      if (!cancelled) makeToast("Finished System OS speech preview.", "success");
+    } catch (err) {
+      makeToast(err.message || "OS speech preview failed.", "error");
+    } finally {
+      STATE.osIsolatedBusy = false;
+      STATE.osIsolatedStatus = "";
+      _osCaptureAbort = null;
+      updateIsolatedStripUI();
+      updateSelectionUI();
+      renderTimeline();
+    }
+  }
+
+  function pickBestRecorderMime() {
+    if (typeof MediaRecorder === "undefined") return "";
+    const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    for (const mime of candidates) {
+      try {
+        if (MediaRecorder.isTypeSupported(mime)) return mime;
+      } catch (_) {}
+    }
+    return "";
+  }
+
+  /** Strictly isolated capture pipeline: stops audio graph, throttles canvas, records OS speech, auto re-spaces gaps. */
+  async function captureOsSpeechIsolated(sourceMode = "tab") {
+    if (!("speechSynthesis" in window)) {
+      makeToast("System OS speech synthesis unavailable; switch to Built-in.", "error");
+      return;
+    }
+    if (typeof MediaRecorder === "undefined") {
+      makeToast("MediaRecorder unavailable in this browser; switch to Built-in.", "error");
+      return;
+    }
+    const cues = getActiveOsCueList();
+    if (!cues.length) {
+      makeToast("Add dialogue lines with timings first.", "error");
+      return;
+    }
+
+    if (STATE.playing) AUDIO_ENGINE.pause();
+    stopEffectPreviewPlayback();
+    stopOsSpeechAndIsolation();
+
+    let cancelled = false;
+    let stream = null;
+    let recorder = null;
+    const chunks = [];
+    const cueTimings = [];
+    let recStartPerf = 0;
+
+    _osCaptureAbort = () => {
+      cancelled = true;
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      try { if (recorder && recorder.state === "recording") recorder.stop(); } catch (_) {}
+    };
+
+    STATE.osIsolatedBusy = true;
+    STATE.osIsolatedStatus = "Requesting capture permission…";
+    updateIsolatedStripUI();
+    updateSelectionUI();
+
+    try {
+      if (sourceMode === "tab") {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          throw new Error("Tab/System audio capture not supported here. Try Microphone Loopback or Built-in.");
+        }
+        stream = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: true });
+        // Drop video tracks immediately to save memory & CPU
+        for (const vt of stream.getVideoTracks()) {
+          vt.stop();
+          stream.removeTrack(vt);
+        }
+        if (!stream.getAudioTracks().length) {
+          throw new Error("No audio track shared. Enable 'Share audio' or switch to Microphone Loopback.");
+        }
+      } else {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Microphone capture is unavailable in this browser.");
+        }
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+
+      if (cancelled) return;
+      const mimeType = pickBestRecorderMime();
+      recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      const stopPromise = new Promise((resolve) => {
+        recorder.onstop = resolve;
+      });
+
+      STATE.osIsolatedStatus = "Capturing OS speech — heavy tasks paused…";
+      updateIsolatedStripUI();
+
+      recStartPerf = performance.now();
+      recorder.start(120);
+      await new Promise((r) => setTimeout(r, 120));
+
+      let lastCueEndPerf = recStartPerf;
+      await speakLinesWithOsTts(cues, {
+        isCancelled: () => cancelled,
+        onCueStart: (cue) => {
+          const relStart = Math.max(0, (performance.now() - recStartPerf) / 1000);
+          if (cueTimings.length) cueTimings[cueTimings.length - 1].recEnd = relStart;
+          cueTimings.push({ cue, recStart: relStart, recEnd: relStart });
+        },
+        onStatus: (msg) => {
+          STATE.osIsolatedStatus = `Capturing · ${msg}`;
+          updateIsolatedStripUI();
+        }
+      });
+      lastCueEndPerf = performance.now();
+      if (cueTimings.length) {
+        cueTimings[cueTimings.length - 1].recEnd = Math.max(cueTimings[cueTimings.length - 1].recStart + 0.2, (lastCueEndPerf - recStartPerf) / 1000);
+      }
+
+      await new Promise((r) => setTimeout(r, 180));
+      if (recorder.state === "recording") recorder.stop();
+      await stopPromise;
+
+      if (cancelled) {
+        makeToast("System OS speech capture cancelled.", "info");
+        return;
+      }
+      if (!chunks.length) {
+        throw new Error("Captured audio was empty. Check audio permissions or switch to Built-in.");
+      }
+
+      STATE.osIsolatedStatus = "Auto re-spacing empty silence gaps…";
+      updateIsolatedStripUI();
+
+      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      const arr = await blob.arrayBuffer();
+      const ctx = AUDIO_ENGINE.ensureContext();
+      const decoded = await ctx.decodeAudioData(arr);
+
+      // Re-space spoken cues back into exact control-script [start, end] positions with leading/between/trailing silence
+      const respaced = autoRespaceCapturedBuffer(decoded, cueTimings, STATE.duration);
+      const origBuf = AUDIO_ENGINE.buffer || respaced.buffer;
+      const origDur = STATE.duration;
+      const origPeaks = STATE.waveformPeaks.slice();
+
+      STATE.effectLayer = null;
+      STATE.pendingBake = {
+        active: true,
+        mode: "os_capture",
+        origBuffer: origBuf,
+        origDuration: origDur,
+        origPeaks,
+        previewBuffer: respaced.buffer,
+        startSec: 0,
+        endSec: Number(respaced.buffer.duration.toFixed(4)),
+        label: `OS Pre-Bake (${respaced.placedCount} cue${respaced.placedCount === 1 ? "" : "s"}, re-spaced)`
+      };
+
+      AUDIO_ENGINE.buffer = respaced.buffer;
+      STATE.duration = Math.max(1.0, Number(respaced.buffer.duration.toFixed(4)));
+      AUDIO_ENGINE.computeWaveform(respaced.buffer, Math.min(4096, Math.max(800, Math.ceil(respaced.buffer.duration * 160))));
+      fitTimelineToView();
+      updateBakeBannerUI();
+      renderTimeline();
+      makeToast("OS pre-bake loaded & re-spaced. Tap Filler: Build Effects to add <effect> tags.", "success");
+    } catch (err) {
+      makeToast(err.message || "OS speech capture failed. Try Built-in TTS.", "error");
+    } finally {
+      if (_osTrackerTimer) { clearInterval(_osTrackerTimer); _osTrackerTimer = null; }
+      try { if (recorder && recorder.state === "recording") recorder.stop(); } catch (_) {}
+      if (stream) {
+        for (const tr of stream.getTracks()) {
+          try { tr.stop(); } catch (_) {}
+        }
+      }
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      _osCaptureAbort = null;
+      STATE.osIsolatedBusy = false;
+      STATE.osIsolatedStatus = "";
+      updateIsolatedStripUI();
+      updateSelectionUI();
+      renderTimeline();
+    }
+  }
+
+  // @BM-17: AUTO RE-SPACING, TEMPORARY EFFECT AUDIO LAYER, EYE TOGGLE & MIX DOWN
+  let _effectPreviewSource = null;
+
+  function stopEffectPreviewPlayback() {
+    if (_effectPreviewSource) {
+      try { _effectPreviewSource.stop(); } catch (_) {}
+      try { _effectPreviewSource.disconnect(); } catch (_) {}
+      _effectPreviewSource = null;
+    }
+  }
+
+  function playEffectPreviewFrom(startSec = 0) {
+    stopEffectPreviewPlayback();
+    if (!STATE.effectLayer || !STATE.effectLayer.active || !STATE.effectLayer.visible || !STATE.effectLayer.buffer) return;
+    const ctx = AUDIO_ENGINE.ensureContext();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    const offset = clamp(startSec, 0, Math.max(0, STATE.effectLayer.buffer.duration - 0.01));
+    const src = ctx.createBufferSource();
+    src.buffer = STATE.effectLayer.buffer;
+    src.connect(ctx.destination);
+    src.onended = () => { if (_effectPreviewSource === src) _effectPreviewSource = null; };
+    src.start(0, offset);
+    _effectPreviewSource = src;
+  }
+
+  function computePeaksFromBuffer(audioBuffer, numBars = 1200) {
+    const data = audioBuffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / numBars));
+    const out = new Float32Array(numBars);
+    for (let i = 0; i < numBars; i++) {
+      const start = i * step;
+      let max = 0;
+      for (let j = 0; j < step && start + j < data.length; j++) {
+        const a = Math.abs(data[start + j]);
+        if (a > max) max = a;
+      }
+      out[i] = max;
+    }
+    return out;
+  }
+
+  /** Re-adds exact empty leading, between-cue, and trailing silence gaps derived from script timers. */
+  function autoRespaceCapturedBuffer(rawBuf, cueTimings, targetDuration = 4.0) {
+    const sr = rawBuf.sampleRate;
+    const src = rawBuf.getChannelData(0);
+    const maxCueEnd = (cueTimings || []).reduce((m, ct) => Math.max(m, ct.cue.end), 0);
+    const outDur = Math.max(1.2, Number(targetDuration) || 0, maxCueEnd + 0.35);
+    const outLen = Math.ceil(outDur * sr);
+    const outBuf = new AudioBuffer({ numberOfChannels: 1, length: outLen, sampleRate: sr });
+    const dst = outBuf.getChannelData(0);
+
+    if (!cueTimings || !cueTimings.length) {
+      dst.set(src.subarray(0, Math.min(src.length, outLen)));
+      return { buffer: outBuf, placedCount: 0 };
+    }
+
+    let placedCount = 0;
+    for (const item of cueTimings) {
+      const rStart = Math.max(0, Math.floor(item.recStart * sr));
+      const rEnd = Math.min(src.length, Math.floor(Math.max(item.recStart + 0.08, item.recEnd) * sr));
+      const segLen = rEnd - rStart;
+      if (segLen <= 16) continue;
+
+      const tStart = Math.max(0, Math.floor(item.cue.start * sr));
+      const slotDur = Math.max(0.15, item.cue.end - item.cue.start);
+      const slotLen = Math.min(outLen - tStart, Math.floor(slotDur * sr));
+      if (slotLen <= 16) continue;
+
+      // Nearest-linear fit if recorded cue exceeds slot, otherwise preserve natural pace inside slot
+      const copyLen = Math.min(segLen, slotLen);
+      const stretch = segLen > slotLen;
+      const fadeN = Math.min(Math.floor(0.015 * sr), Math.floor(copyLen * 0.15));
+
+      for (let i = 0; i < copyLen; i++) {
+        let sample = 0;
+        if (stretch) {
+          const pos = (i / Math.max(1, copyLen - 1)) * (segLen - 1);
+          const idx0 = Math.floor(pos);
+          const frac = pos - idx0;
+          const s0 = src[rStart + idx0] || 0;
+          const s1 = src[rStart + Math.min(segLen - 1, idx0 + 1)] || s0;
+          sample = s0 + (s1 - s0) * frac;
+        } else {
+          sample = src[rStart + i] || 0;
+        }
+        let env = 1.0;
+        if (i < fadeN) env = i / Math.max(1, fadeN);
+        else if (i >= copyLen - fadeN) env = (copyLen - 1 - i) / Math.max(1, fadeN);
+        const dstIdx = tStart + i;
+        if (dstIdx >= 0 && dstIdx < outLen) {
+          dst[dstIdx] = clamp(dst[dstIdx] + sample * env, -0.98, 0.98);
+        }
+      }
+      placedCount++;
+    }
+    return { buffer: outBuf, placedCount };
+  }
+
+  /** Builds a separate temporary Effect Audio Layer containing synthesized <effect> clips at cue offsets. */
+  function buildTemporaryEffectLayer() {
+    const baseBuf = (STATE.pendingBake && STATE.pendingBake.previewBuffer) || AUDIO_ENGINE.buffer;
+    if (!baseBuf) {
+      makeToast("Pre-bake or load audio before building effects.", "error");
+      return;
+    }
+    const sr = baseBuf.sampleRate;
+    const totalLen = Math.max(baseBuf.length, Math.ceil(STATE.duration * sr));
+    const effBuf = new AudioBuffer({ numberOfChannels: 1, length: totalLen, sampleRate: sr });
+    const dst = effBuf.getChannelData(0);
+    const regions = [];
+
+    for (const s of STATE.sentences) {
+      const parsed = extractEffectsAndCleanText(s.text || "");
+      const effs = (s.effects && s.effects.length) ? s.effects : parsed.effects;
+      if (!effs || !effs.length) continue;
+      const span = Math.max(0.25, s.end - s.start);
+      for (const ef of effs) {
+        const pcm = synthesizeEffectPcm(ef.tag, sr);
+        const tStart = Math.max(0, s.start + clamp(ef.ratio || 0, 0, 0.9) * span);
+        const startIdx = Math.floor(tStart * sr);
+        const fadeN = Math.min(Math.floor(0.02 * sr), Math.floor(pcm.length * 0.2));
+        for (let i = 0; i < pcm.length && startIdx + i < dst.length; i++) {
+          let env = 1.0;
+          if (i < fadeN) env = i / Math.max(1, fadeN);
+          else if (i >= pcm.length - fadeN) env = (pcm.length - 1 - i) / Math.max(1, fadeN);
+          dst[startIdx + i] = clamp(dst[startIdx + i] + pcm[i] * env, -0.95, 0.95);
+        }
+        regions.push({
+          tag: ef.tag,
+          start: Number(tStart.toFixed(4)),
+          end: Number((tStart + pcm.length / sr).toFixed(4))
+        });
+      }
+    }
+
+    if (!regions.length) {
+      makeToast("No <effect> tags found in the dialogue lines (e.g. <laugh>, <sigh>, <gasp>).", "info");
+      return;
+    }
+
+    STATE.effectLayer = {
+      active: true,
+      visible: true,
+      buffer: effBuf,
+      peaks: computePeaksFromBuffer(effBuf, Math.min(2048, Math.max(400, Math.ceil(effBuf.duration * 120)))),
+      regions
+    };
+    updateBakeBannerUI();
+    updateSelectionUI();
+    renderTimeline();
+    makeToast(`Built temporary Effect Audio Layer with ${regions.length} clip${regions.length === 1 ? "" : "s"}. Use Eye to hide & tweak, then Mix Down.`, "success");
+  }
+
+  function toggleEffectLayerVisibility() {
+    if (!STATE.effectLayer || !STATE.effectLayer.active) return;
+    STATE.effectLayer.visible = !STATE.effectLayer.visible;
+    if (!STATE.effectLayer.visible) {
+      stopEffectPreviewPlayback();
+      makeToast("Effect layer hidden — timeline editing temporarily unlocked.", "info");
+    } else {
+      makeToast("Effect layer restored — timeline editing locked.", "info");
+    }
+    updateBakeBannerUI();
+    updateSelectionUI();
+    renderTimeline();
+  }
+
+  /** Mixes speech pre-bake + temporary Effect Audio Layer into a single session WAV and unlocks editing. */
+  function mixDownEffectLayer() {
+    const baseBuf = (STATE.pendingBake && STATE.pendingBake.previewBuffer) || AUDIO_ENGINE.buffer;
+    if (!baseBuf) return;
+    stopEffectPreviewPlayback();
+    pushHistory();
+
+    const sr = baseBuf.sampleRate;
+    const effBuf = STATE.effectLayer && STATE.effectLayer.active ? STATE.effectLayer.buffer : null;
+    const outLen = Math.max(baseBuf.length, effBuf ? effBuf.length : 0);
+    const mixed = new AudioBuffer({ numberOfChannels: 1, length: outLen, sampleRate: sr });
+    const dst = mixed.getChannelData(0);
+    const bData = baseBuf.getChannelData(0);
+    const eData = effBuf ? effBuf.getChannelData(0) : null;
+
+    let peak = 0;
+    for (let i = 0; i < outLen; i++) {
+      const sv = i < bData.length ? bData[i] : 0;
+      const ev = (eData && i < eData.length) ? eData[i] : 0;
+      const sum = sv + ev * 0.92;
+      dst[i] = sum;
+      const a = Math.abs(sum);
+      if (a > peak) peak = a;
+    }
+    // Soft peak limiter to avoid digital clipping after mix down
+    if (peak > 0.96) {
+      const gain = 0.95 / peak;
+      for (let i = 0; i < outLen; i++) dst[i] *= gain;
+    }
+
+    STATE.pendingBake = null;
+    STATE.effectLayer = null;
+    const fname = `${STATE.projectName}_mixed.wav`.replace(/[^a-zA-Z0-9._-]/g, "_");
+    SESSION_AUDIO.store(mixed, fname, STATE.activeCharacterId);
+    alignSentencesToTimeline();
+    updateBakeBannerUI();
+    syncAllUI();
+    makeToast(`Mixed speech + effects into ${fname}.`, "success");
   }
 
   function wireEvents() {
@@ -6168,7 +7299,7 @@
         return;
       }
 
-      const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
+      const bakeLocked = isEditingLocked();
       const hit = hitTestTimeline(x, y);
       const now = performance.now();
 
@@ -6282,7 +7413,7 @@
       if (TL_GESTURE.activePointers.has(ev.pointerId)) {
         TL_GESTURE.activePointers.set(ev.pointerId, { x, y });
       }
-      const bakeLocked = Boolean(STATE.pendingBake && STATE.pendingBake.active);
+      const bakeLocked = isEditingLocked();
       if (!TL_GESTURE.mode) {
         if (STATE.timelineTool === "pan") { tlCanvas.style.cursor = "grab"; return; }
         const hit = hitTestTimeline(x, y);
@@ -6402,7 +7533,7 @@
     // v2.4 Controls Wiring: s|f switch, Edit Shape, Bake Preview Banner, Control Script, Wizards, Dubbing & Subtitles
     document.getElementById("btnToggleTimeUnit").addEventListener("click", toggleTimeDisplayUnit);
     document.getElementById("btnEditShape").addEventListener("click", () => {
-      if (STATE.pendingBake && STATE.pendingBake.active) { makeToast("Editing locked during Bake Preview.", "info"); return; }
+      if (isEditingLocked()) { makeToast(STATE.osIsolatedBusy ? "Paused during OS speech capture." : "Editing locked during Bake Preview (hide Effects eye to tweak).", "info"); return; }
       if (!STATE.selectedSegment) return;
       const ch = STATE.characters.find((c) => c.id === STATE.selectedSegment.charId);
       if (ch) {
@@ -6411,13 +7542,17 @@
       }
     });
 
-    // Bake Preview Banner
+    // Bake Preview Banner + Effect Audio Layer Controls
     document.getElementById("btnPlayBakePreview").addEventListener("click", () => {
       STATE.playingSelectionOnly = false;
       STATE.playhead = 0;
       AUDIO_ENGINE.play(0);
+      playEffectPreviewFrom(0);
       updateTransportButtons();
     });
+    document.getElementById("btnFillerBuildEffects").addEventListener("click", buildTemporaryEffectLayer);
+    document.getElementById("btnToggleEffectEye").addEventListener("click", toggleEffectLayerVisibility);
+    document.getElementById("btnMixDownEffects").addEventListener("click", mixDownEffectLayer);
     document.getElementById("btnApplyBake").addEventListener("click", applyPendingBake);
     document.getElementById("btnDiscardBake").addEventListener("click", discardPendingBake);
 
@@ -6462,7 +7597,7 @@
       if (!file) return;
       try {
         const arr = await file.arrayBuffer();
-        const ctx = AUDIO_ENGINE.ensure();
+        const ctx = AUDIO_ENGINE.ensureContext();
         const decoded = await ctx.decodeAudioData(arr);
         STATE.dubAudioBuffer = decoded;
         STATE.dubAudioName = file.name;
@@ -6582,6 +7717,73 @@
       makeToast(`Exported ${fmt.toUpperCase()} subtitles (${fname}).`, "success");
     });
 
+    // v2.5 System OS TTS Engine Toggle, Voice Pickers, Pre-format & Crash-Safe Capture
+    document.getElementById("btnEngineOs").addEventListener("click", () => {
+      STATE.ttsEngine = "os";
+      updateTtsEngineUI();
+      refreshOsVoices();
+      updateOsPreformatPreview();
+    });
+    document.getElementById("btnEngineBuiltin").addEventListener("click", () => {
+      stopOsSpeechAndIsolation();
+      STATE.ttsEngine = "builtin";
+      updateTtsEngineUI();
+    });
+    document.getElementById("btnRefreshOsVoices").addEventListener("click", () => {
+      const list = refreshOsVoices();
+      makeToast(list.length ? `Loaded ${list.length} OS voice${list.length === 1 ? "" : "s"}.` : "No OS voices available yet.", list.length ? "success" : "info");
+    });
+    document.getElementById("chkOsPreformat").addEventListener("change", (ev) => {
+      STATE.osPreformatEnabled = Boolean(ev.target.checked);
+      updateOsPreformatPreview();
+    });
+    document.getElementById("ttsInsertText").addEventListener("input", updateOsPreformatPreview);
+    document.getElementById("btnPreviewOsSpeech").addEventListener("click", previewOsSpeech);
+    document.getElementById("btnStopOsSpeech").addEventListener("click", () => {
+      stopOsSpeechAndIsolation();
+      makeToast("Stopped System OS speech.", "info");
+    });
+    document.getElementById("btnCancelOsCapture").addEventListener("click", () => {
+      stopOsSpeechAndIsolation();
+      makeToast("Cancelled OS speech activity.", "info");
+    });
+    document.getElementById("btnBakeOsSpeech").addEventListener("click", () => {
+      document.getElementById("osCaptureModal").classList.add("open");
+    });
+    document.getElementById("btnCloseOsCaptureModal").addEventListener("click", () => document.getElementById("osCaptureModal").classList.remove("open"));
+    document.getElementById("btnCancelOsCaptureModal").addEventListener("click", () => document.getElementById("osCaptureModal").classList.remove("open"));
+    document.getElementById("btnSourceTabAudio").addEventListener("click", () => {
+      _selectedOsCaptureSource = "tab";
+      document.getElementById("btnSourceTabAudio").setAttribute("aria-pressed", "true");
+      document.getElementById("btnSourceMicLoopback").setAttribute("aria-pressed", "false");
+    });
+    document.getElementById("btnSourceMicLoopback").addEventListener("click", () => {
+      _selectedOsCaptureSource = "mic";
+      document.getElementById("btnSourceTabAudio").setAttribute("aria-pressed", "false");
+      document.getElementById("btnSourceMicLoopback").setAttribute("aria-pressed", "true");
+    });
+    document.getElementById("btnSwitchToBuiltinFromModal").addEventListener("click", () => {
+      document.getElementById("osCaptureModal").classList.remove("open");
+      STATE.ttsEngine = "builtin";
+      updateTtsEngineUI();
+      makeToast("Switched to Built-in local formant synthesizer.", "info");
+    });
+    document.getElementById("btnStartOsCapture").addEventListener("click", () => {
+      document.getElementById("osCaptureModal").classList.remove("open");
+      captureOsSpeechIsolated(_selectedOsCaptureSource);
+    });
+
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.addEventListener("voiceschanged", refreshOsVoices);
+      } catch (_) {
+        window.speechSynthesis.onvoiceschanged = refreshOsVoices;
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && STATE.osIsolatedBusy) stopOsSpeechAndIsolation();
+    });
+
     window.addEventListener("resize", resizeCanvases);
     setTimelineTool("select");
     updateSelectionUI();
@@ -6589,18 +7791,35 @@
     updateSessionAudioUI();
     updateBakeBannerUI();
     updateUnknownWordsUI();
+    updateTtsEngineUI();
+    refreshOsVoices();
+    updateOsPreformatPreview();
   }
 
   let _lastFrameTime = 0;
+  let _lastIsolatedDraw = 0;
   function mainLoop(ts) {
+    if (STATE.osIsolatedBusy) {
+      // Activity isolation: pause 60fps canvas work during OS speech/capture (4.5 Hz tracker-only redraw)
+      if (ts - _lastIsolatedDraw >= 220) {
+        updateTimecode();
+        renderTimeline();
+        _lastIsolatedDraw = ts;
+      }
+      _lastFrameTime = ts;
+      requestAnimationFrame(mainLoop);
+      return;
+    }
     if (STATE.playing) {
       STATE.playhead = AUDIO_ENGINE.getCurrentTime();
       if (STATE.playingSelectionOnly && STATE.selectionRange && STATE.playhead >= STATE.selectionRange.end) {
         if (STATE.playSelectionLoop) {
           STATE.playhead = STATE.selectionRange.start;
           AUDIO_ENGINE.play(STATE.selectionRange.start);
+          playEffectPreviewFrom(STATE.selectionRange.start);
         } else {
           AUDIO_ENGINE.pause();
+          stopEffectPreviewPlayback();
           STATE.playingSelectionOnly = false;
           STATE.playhead = STATE.selectionRange.end;
         }
@@ -6611,6 +7830,8 @@
       if (phX > visW - 40) {
         STATE.timelineScrollX += phX - TL_LEFT_GUTTER - 80;
       }
+    } else if (_effectPreviewSource) {
+      stopEffectPreviewPlayback();
     }
     renderStageToContext(stageCtx, stageCanvas.width, stageCanvas.height, STATE.playhead, ts / 1000);
     renderTimeline();
