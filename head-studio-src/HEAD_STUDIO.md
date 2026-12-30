@@ -30,7 +30,9 @@ Single-file app: `head-studio.html`. Built by `build.py` from `head-studio-src/`
 - Rhubarb: `time<TAB>shape`, time in seconds converted to frames at the project fps.
 
 ## Open questions (for Victory)
-- Phrases in the original spec that were unclear in translation: "biker UI guide", "matte-choker", the grass and foliage note.
+- **Resolved — "biker UI guide":** typo error that was sent along; Victory will discuss it with the other agent AI. No feature planned from this phrase.
+- **Resolved — "matte-choker":** describes an **Export** mode where rendered items are drawn as a **white mask** and the background becomes **black** (alpha/luma matte pass) for cleaner VFX background removal. *(Planned for the next Head Studio pass; not yet implemented.)*
+- **Resolved — "grass and foliage note":** out of scope for Head Studio — belongs to the main **Android app**, where a full-featured animation multimedia utility build will be developed separately.
 - Back-head policy: default hides the front mouth on the back (`backMode: hide`); "swap" shows a back mouth at its own offset.
 
 ## Testing notes

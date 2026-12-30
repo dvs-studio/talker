@@ -73,11 +73,11 @@ Real microphones and phones, real touch hardware, Firefox, Safari, loading the c
 Drag, scale and rearrange phrases and words as well as shapes.
 
 ## Later: Head Studio
-Turn sheets; keyframes for head movement ("9 DOF", exact set **not decided**); pose folders; mouth from exported `.dat` without blending; PNG sequence zip; transparent or coloured background; per-character look in a finishing step; usable on a phone.
+Turn sheets; keyframes for head movement ("9 DOF", exact set **not decided**); pose folders; mouth from exported `.dat` without blending; PNG sequence zip; transparent or coloured background; per-character look in a finishing step; usable on a phone. **Next candidate:** white-on-black alpha/luma matte export ("matte-choker") so rendered items export as a white mask on a black background for VFX background removal. (*"biker UI guide"* was a typo to discuss with the other agent AI.)
 
 ## Later: Android suite (separate codebase)
 - Approach: a detailed spec in Markdown for AI Studio to build from, then review and fixing here. Web and Android develop separately and share a versioned spec for formats and new features.
 - Early idea: wrap the web tools (WebView/Capacitor) with a shared folder and cache. A fuller native motion editor came later in discussion.
-- Wanted: GIF/APNG/animated WebP layers with transparency; keyframes and easing; split, reverse, speed ramps; motion blur; chroma key; simple rigging; point tracking; camera frame; layer depth; parallax; loop and ping-pong.
+- Wanted: GIF/APNG/animated WebP layers with transparency; keyframes and easing; split, reverse, speed ramps; motion blur; chroma key; simple rigging; point tracking; camera frame; layer depth; parallax; loop and ping-pong; grass and foliage tools (moved here from Head Studio notes).
 - Later tier: 3D camera, node compositing, true 3D depth.
 - Open: should negative depth hide a layer (a separate visibility switch was suggested); parallax speed automatic or manual; is FLV required (WebM or PNG sequence suggested); publish to Play Store or private use; IbisPaint `.ipv` format not confirmed (sample file needed); meaning of the "unique placeholder system".

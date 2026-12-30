@@ -13,7 +13,8 @@ This is a summary of the working sessions, not a verbatim transcript. Newest ent
 - Preference: complete replacement files over patch commands; a heads-up on scope before writing code.
 
 ## Open items
-- Head Studio spec phrases to clarify with Victory: "biker UI guide", "matte-choker", the grass and foliage note.
+- **Head Studio next plan (after clarification):** implement white-on-black alpha/luma matte export ("matte-choker") so items export as a white mask on a black background for VFX background removal.
+- **Deferred / external:** `"biker UI guide"` was a typo (Victory will discuss with the other agent AI); `"grass and foliage"` belongs to the main Android app (full-featured animation multimedia utility build), not Head Studio.
 - Pending approval: phone check of fades and loop handle, voice changer test window with dials, track merge, zip export of padded layers, saved loop presets, text-to-speech in Audio Studio, timeline phrase and word dragging in the main app.
 
 ## Session log
@@ -23,3 +24,4 @@ This is a summary of the working sessions, not a verbatim transcript. Newest ent
 - Bundle `three-studio-suite.zip` delivered with the three apps and Markdown docs.
 - Added `API_REFERENCE.md` (line references for all three apps) and this log to the bundle.
 - Extracted updated full-source `three-studio-suite.zip` (`build.py`, `app-src/`, `studio-src/`, `head-studio-src/`), removed the zip, added Head Studio Phase 2 (icons, per-character finishing, PNG sequence `.zip` / single PNG / WebM export, wider touch grid hitboxes), updated Suite card to `Ready`, updated `AGENTS.md` / `CHANGELOG.md` / `HEAD_STUDIO.md`, and rebuilt all three standalone HTML apps.
+- Victory clarified the three Head Studio spec phrases: `"biker UI guide"` was a typo (to discuss with the other agent AI); `"matte-choker"` means a white-items-on-black-background matte export mode for VFX background removal (noted for next plan); `"grass and foliage"` belongs to the separate main Android animation multimedia utility app. Updated `head-studio-src/HEAD_STUDIO.md` and `CONVERSATION_LOG.md`. No code changes made.
