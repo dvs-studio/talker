@@ -42,3 +42,27 @@
 ## v2.5 Bookmark Additions (System OS TTS & Effect Audio Layer)
 - **@BM-16**: System OS TTS engine (Android / Windows via `window.speechSynthesis`, default `"os"`), per-character voice pickers (`lip_sync_os_voices_v1` + `.pgo` footer), optional `Pre-format text for OS speech`, serialized playback tracker (`onboundary` + timer fallback), and crash-safe activity-isolated capture (`getDisplayMedia` / `getUserMedia` + `MediaRecorder`, `try/finally` stream teardown, `visibilitychange` guard).
 - **@BM-17**: `autoRespaceCapturedBuffer()` silence gap re-spacing from case-insensitive `[s=..-E=..]` / frame timers, `buildTemporaryEffectLayer()` (`Filler: Build Effects` button), `toggleEffectLayerVisibility()` (`Hide Effects` / `Show Effects` Eye toggle coupled to `isEditingLocked()`), `mixDownEffectLayer()` peak-limited session WAV mixdown, and synchronized `playEffectPreviewFrom()` playback.
+
+
+---
+
+# v3.0 anchor map (supersedes the notes above)
+
+| Anchor | File in `app-src/` | Contents |
+| --- | --- | --- |
+| @BM-01 | core.js | viseme model, `STATE`, history, lock |
+| @BM-02 | core.js | `AUDIO_ENGINE`, peaks, region detection, `timeStretch`, WAV |
+| @BM-03 | speech.js | `estimateTiming`, `placeCue`, `alignSentencesToTimeline`, `realignActiveAudio`, Whisper |
+| @BM-04 / 05 | stage.js | procedural artwork, `renderStageToContext`, blinks |
+| @BM-06 | timeline.js | `renderTimeline`, `hitTestTimeline`, `renderOverview` |
+| @BM-07 / 08 | export.js | Moho/Rhubarb, `serializeHybridPgo`, video |
+| @BM-09 | ui.js, gestures.js | layout, lists, wiring, keyboard, pointer gestures, boot |
+| @BM-10 | export.js | `parseHybridPgo` |
+| @BM-11 | voice.js | `renderScript`, `generateAllSpeech`, voice changer |
+| @BM-12 | blink.js | blink keyframes, selection, tools |
+| @BM-13 | script.js | control script, line builder |
+| @BM-14 | voice.js | `startPreview`, `applyPendingBake`, `startBakePreview` |
+| @BM-15 | subtitles.js | 9 subtitle formats |
+| @BM-16 | osvoice.js | `syncToOsVoice`, `recordTakes`, `importTakeRecording`, `placeTakes` |
+| @BM-17 | voice.js | temporary effects layer |
+| @BM-18 | tts.js | `synthesizeLine`, `planUtterance`, `LEXICON` |

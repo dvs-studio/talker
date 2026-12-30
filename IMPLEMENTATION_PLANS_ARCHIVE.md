@@ -98,3 +98,14 @@ Use Android/Windows built-in OS speech voices by default (with a clean toggle ba
 
 ### Outcome
 Implemented and queued for final verification (`node --check`, DOM ID audit, `compile_applet`, and `lint_applet`).
+
+
+---
+
+## v3.0 plan (implemented)
+1. Offline formant engine with full CMU dictionary; audio and visemes share phoneme timings.
+2. New shell: section rail, collapsible groups (state remembered), inspector, resizable and collapsible timeline with overview, focus mode, phone layout.
+3. OS voices: measure-and-sync, per-line capture, import-and-split, preview before commit.
+4. Source split into `app-src/` with `build.py` producing one file.
+
+Speech check (automated recogniser, lower is better): new engine word error rate 0.54, eSpeak NG 0.75, on 8 sentences in 3 voice conditions. A rough guide, not a listening test.

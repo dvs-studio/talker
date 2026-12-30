@@ -1,3 +1,37 @@
+> Start with `AGENTS.md` (status and plan). This file holds contracts and history.
+
+# v3.0 Handover (current; older sections below are history)
+
+## Layout of the project
+- `index.html` is **generated** by `python3 build.py` from `app-src/`. Never hand-edit it.
+- JS is concatenated in `JS_ORDER` (build.py) into one module script, so top-level names are shared.
+- Dictionary (gzip + base64), artwork, fonts and icons are embedded. No runtime network except Whisper.
+
+## Invariants (still apply)
+- Session audio is never written to `.pgo` or `localStorage`.
+- Blink Type 1 and Type 2 pipelines stay separate.
+- Pinch preempts other gestures; Pan preempts editing; resize and reorder only in Edit mode.
+- Overhead name underline uses `char.shirt`; one unified waveform layer.
+- Double-tap / double-click plays the selection in Select and Edit.
+- `isEditingLocked()` guards preview and OS capture; hiding the effects layer unlocks.
+- Device voices are the default engine; the app falls back to Built-in when the system has none.
+- AI blending is export-only.
+
+## Changed contracts
+- Effect tags now stay **inside** `sentence.text` (old `sentence.effects` is migrated on load).
+- `sentence.timing = {text, dur, phones, words}` holds exact engine or measured timing; it is ignored once `text` changes. `placeCue()` scales it to `[start, end]`.
+- History entries are `{json, buffer, peaks, session}`: undo restores audio too.
+- Characters carry `voice: {preset, rate, pitch, formant}`.
+- Removed: `BUILTIN_LEXICON`, 2,000-word `CMU_OFFLINE_RAW`, IndexedDB/CDN dictionary, OS pre-format checkbox, auto re-spacing pass (cues are now placed directly), PNG scanning worker.
+
+## Not verified
+- Capture and sync were tested with a mock device voice in headless Chromium, not with real Windows/Android voices.
+- No testing on a physical phone, Firefox or Safari.
+- Whisper transcription was not run (no access to the model host).
+
+## Ideas for next
+- A neural offline voice (much larger file) if natural speech matters.
+- Store session audio in IndexedDB as an opt-in (changes the first invariant).
 
 ---
 

@@ -1,0 +1,58 @@
+/* Head Studio layout (phase two: icons, export, per-character finishing). Colours come from shared styles.css tokens. */
+.hs { display: grid; height: 100dvh; grid-template-columns: minmax(0,1fr) 356px; grid-template-rows: 52px minmax(0,1fr) 214px; grid-template-areas: "top top" "stage panel" "tl tl"; }
+.hs .topbar { grid-area: top; }
+.hs .stage-wrap { grid-area: stage; position: relative; min-width: 0; min-height: 0; background-color: var(--bg-canvas, #0c0e13); background-image: linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,.03) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.03) 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ball { position: absolute; right: 12px; bottom: 12px; width: 150px; height: 150px; touch-action: none; border-radius: 12px; background: rgba(18,21,28,.76); border: 1px solid var(--border); backdrop-filter: blur(4px); }
+.hs .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); pointer-events: none; text-align: center; padding: 16px; }
+.hs .panel { grid-area: panel; display: flex; flex-direction: column; min-height: 0; background: var(--bg-surface); border-left: 1px solid var(--border); }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; border-bottom: 1px solid var(--border); }
+.tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: 0; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tabs button svg.ic { width: 15px; height: 15px; flex: none; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+.tabs button[disabled] { opacity: .45; cursor: not-allowed; }
+.pbody { flex: 1; overflow: auto; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pbody > section[hidden] { display: none; }
+.pbody h3 { margin: 4px 0 2px; font-size: 12.5px; letter-spacing: .01em; }
+.pbody .block { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.pbody .block:first-child { border-top: 0; padding-top: 2px; }
+.hs .btn { min-height: 42px; gap: 6px; white-space: nowrap; }
+.hs .btn svg.ic { width: 15px; height: 15px; flex: none; }
+.hs .input, .hs .select { min-height: 42px; }
+.hs .field { display: flex; flex-direction: column; gap: 4px; }
+.hs .field label { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.hs .field input[type="range"] { width: 100%; accent-color: var(--accent); }
+.hs .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hs .list { display: flex; flex-direction: column; gap: 6px; }
+.hs .list button { justify-content: flex-start; text-align: left; }
+.hs .check { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.sheetCv, .cropCv { width: 100%; height: auto; border-radius: 8px; background: #0c0e13; touch-action: none; display: block; border: 1px solid var(--border); }
+.hs .tl { grid-area: tl; display: flex; flex-direction: column; min-height: 0; border-top: 1px solid var(--border); background: var(--bg-surface); }
+.transport { display: flex; align-items: center; gap: 6px; padding: 6px 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.transport .btn { min-height: 38px; padding: 4px 10px; font-size: 12.5px; }
+.transport select { width: auto; min-width: 72px; flex: 0 0 auto; min-height: 38px; }
+.transport .timecode { font-family: var(--mono, monospace); min-width: 76px; font-size: 12.5px; }
+.tl-scroll { flex: 1; overflow: auto; position: relative; min-height: 0; }
+#tl { display: block; height: 150px; touch-action: none; }
+.bg-row { display: flex; flex-direction: column; gap: 6px; }
+.bg-row[hidden] { display: none; }
+.swatches { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 32px; height: 28px; border-radius: 6px; border: 1px solid var(--border-strong); cursor: pointer; padding: 0; }
+.swatch:hover { border-color: var(--accent); }
+.exp-progress { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border); }
+.exp-progress[hidden] { display: none; }
+.exp-prog-bar { width: 100%; height: 8px; border-radius: 4px; background: var(--bg-base, #0c0e13); overflow: hidden; }
+.exp-prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width .12s linear; }
+.exp-prog-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.exp-prog-row .btn { min-height: 34px; padding: 3px 9px; }
+.toasts { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; gap: 6px; z-index: 90; width: min(420px, calc(100vw - 24px)); }
+.toast { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.toast.error { border-color: #ff6b6b; } .toast.success { border-color: var(--accent); }
+@media (max-width: 899px) {
+  .hs { grid-template-columns: minmax(0,1fr); grid-template-rows: 52px minmax(0,1fr) 216px; grid-template-areas: "top" "stage" "tl"; }
+  .hs .panel { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: min(68dvh, 600px); border-left: 0; border-top: 1px solid var(--border-strong); border-radius: 14px 14px 0 0; box-shadow: 0 -20px 50px rgba(0,0,0,.55); display: none; }
+  .hs.panel-open .panel { display: flex; }
+  .hs .btn, .tabs button, .transport .btn { min-height: 44px; }
+  #ball { width: 112px; height: 112px; }
+  .hs .topbar .brand span:not(.brand-mark) { display: none; }
+}
