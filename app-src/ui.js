@@ -1000,7 +1000,7 @@
     const bioEl = document.getElementById("authorBio");
     const licLinksEl = document.getElementById("licenseLinks");
     const licTipEl = document.getElementById("licenseTooltip");
-  const licenseFullTextEl = document.getElementById("licenseFullText");
+    const licenseFullTextEl = document.getElementById("licenseFullText");
     if (avatarEl && !avatarEl.getAttribute("src")) avatarEl.src = AUTHOR_FALLBACK_ICON;
     if (bioEl) bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
     if (licTipEl) licTipEl.textContent = LICENSE_NOTICE;

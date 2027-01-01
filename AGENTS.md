@@ -21,7 +21,7 @@ Working notes for anyone (human or AI) continuing this project. Keep it current 
 The feature list agreed up to 2026-12-30 is done. Live browser speech recognition was dropped (Whisper on PC only). Stem splitting is a plain centre/side filter, not AI separation.
 
 ## Build and test
-- `npm install`, then `python3 build.py`. It writes `index.html` (from `app-src/`), `audio-studio.html` (from `studio-src/`) and `head-studio.html` (from `head-studio-src/`). Never edit the generated files.
+- `bun install` (uses `bun.lock`), then `python3 build.py`. It writes `index.html` (from `app-src/`), `audio-studio.html` (from `studio-src/`) and `head-studio.html` (from `head-studio-src/`). Never edit the generated files.
 - Audio Studio reuses `detectSpeechRegions`, `timeStretch`, `resampleLinear` (core.js), `subtitles.js`, `tts.js` and `whisper.js`, so changes there affect both apps.
 - Tests need Playwright with Chromium: `npm run test:apps`. They open the built HTML files, so build first.
 - After code changes: `python3 tools/make_api_reference.py`.

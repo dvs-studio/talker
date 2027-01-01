@@ -50,22 +50,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Install project dependencies
-        run: npm install --no-package-lock
+      - uses: oven-sh/setup-bun@v2
+      - name: Install project dependencies from bun.lock
+        run: bun install
       - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
       - name: Rebuild all three standalone apps
         run: python3 build.py
       - name: Regenerate API reference
         run: python3 tools/make_api_reference.py
       - name: Run browser regression tests
-        run: npm run test:apps
+        run: bun run test:apps
       - name: Commit generated standalone apps on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html audio-studio.html head-studio.html API_REFERENCE.md
+          git add bun.lock index.html audio-studio.html head-studio.html API_REFERENCE.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: rebuild standalone studio apps"
             git push
