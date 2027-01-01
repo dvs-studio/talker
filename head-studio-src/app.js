@@ -1601,6 +1601,7 @@ function initAboutAndAds() {
   const bioEl = document.getElementById("authorBio");
   const licLinksEl = document.getElementById("licenseLinks");
   const licTipEl = document.getElementById("licenseTooltip");
+  const licenseFullTextEl = document.getElementById("licenseFullText");
   if (avatarEl && !avatarEl.getAttribute("src")) avatarEl.src = AUTHOR_FALLBACK_ICON;
   if (bioEl) bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
   if (licTipEl) licTipEl.textContent = LICENSE_NOTICE;
@@ -1661,18 +1662,23 @@ function initAboutAndAds() {
   };
   loadAuthorBio();
 
-  // Auto-detect only the licences used by this app from LICENSES.txt (http/https only; never inline full text)
-  const detectAppLicenses = async () => {
-    if (!licLinksEl || isLocalFile) return;
-    try {
-      const res = await fetch("LICENSES.txt", { cache: "no-store" });
-      if (!res.ok) return;
-      const txt = await res.text();
-      const matched = APP_LICENSE_CANDIDATES.filter((k) => LICENSE_PATTERNS[k] && LICENSE_PATTERNS[k].test(txt));
+  // Load the complete legal text from the standalone payload or adjacent source file.
+  const loadFullLicenseText = async () => {
+    let text = "";
+    const embedded = document.getElementById("licenseData");
+    if (embedded) {
+      try { text = JSON.parse(embedded.textContent || '""'); } catch (_) {}
+    }
+    if (!text && !isLocalFile) {
+      try { const res = await fetch("LICENSES.txt", { cache: "no-store" }); if (res.ok) text = await res.text(); } catch (_) {}
+    }
+    if (licenseFullTextEl) licenseFullTextEl.textContent = text || "Full licence text is unavailable in this copy.";
+    if (text) {
+      const matched = APP_LICENSE_CANDIDATES.filter((k) => LICENSE_PATTERNS[k] && LICENSE_PATTERNS[k].test(text));
       if (matched.length) renderLicenseLinks(matched);
-    } catch (_) {}
+    }
   };
-  detectAppLicenses();
+  loadFullLicenseText();
 
   // Online-only Ads controls (off by default; non-blocking bottom-right slide-in)
   const adsCtrl = document.getElementById("adsCtrl");
@@ -1681,6 +1687,11 @@ function initAboutAndAds() {
   const adPanel = document.getElementById("adPanel");
   const adFrame = document.getElementById("adFrame");
   if (!adsCtrl || !adsToggle || !adsUrlInput || !adPanel || !adFrame) return;
+  const adsCompulsory = window.__STANDALONE_ADS_COMPULSORY === true;
+  const adsSwitch = adsCtrl.querySelector(".ads-switch");
+  if (adsSwitch) adsSwitch.hidden = adsCompulsory;
+  adsToggle.checked = adsCompulsory;
+  adsToggle.disabled = adsCompulsory;
   let adTimer = null;
   const safeHttpUrl = (raw) => {
     const s = String(raw || "").trim();
@@ -1699,7 +1710,7 @@ function initAboutAndAds() {
   const showAdPanel = () => {
     if (typeof window.__STANDALONE_NO_ADS !== "undefined" && window.__STANDALONE_NO_ADS) return hideAdPanel();
     const url = safeHttpUrl(adsUrlInput.value);
-    if (!adsToggle.checked || !url) {
+    if (!(adsCompulsory || adsToggle.checked) || !url) {
       hideAdPanel();
       if (adFrame.src !== "about:blank") adFrame.src = "about:blank";
       return;
@@ -1710,7 +1721,6 @@ function initAboutAndAds() {
     clearTimeout(adTimer);
     adTimer = setTimeout(hideAdPanel, AD_SHOW_MS);
   };
-  adsToggle.checked = false;
   adsToggle.addEventListener("change", showAdPanel);
   adsUrlInput.addEventListener("change", showAdPanel);
 }

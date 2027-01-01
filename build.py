@@ -1,5 +1,5 @@
 """Assembles the standalone index.html from app-src/. Run: npm install, then python3 build.py [node_modules_dir] [assets_dir]"""
-import base64, gzip, json, re, sys
+import base64, gzip, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -8,6 +8,9 @@ STUDIO = ROOT / "studio-src"
 NM = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "node_modules")
 ASSETS = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "public/assets/sample-mouths")
 OUT = ROOT / "index.html"
+
+# Standalone builds require ads by default; set False to retain an opt-in toggle.
+ADS_COMPULSORY = True
 sys.path.insert(0, str(SRC))
 sys.path.insert(0, str(STUDIO))
 import body
@@ -24,6 +27,16 @@ def ic(name, cls=""):
 
 def data_url(path, mime):
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def json_script(id_, value):
+    payload = json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/json" id="{id_}">{payload}</script>'
+
+
+LICENSE_TEXT = (ROOT / "LICENSES.txt").read_text(encoding="utf-8")
+LICENSE_PAYLOAD = json_script("licenseData", LICENSE_TEXT)
+ADS_BOOTSTRAP = f'<script>window.__STANDALONE_ADS_COMPULSORY = {str(ADS_COMPULSORY).lower()};</script>'
 
 def dictionary():
     """CMU Pronouncing Dictionary as 'word PHONES' lines, gzipped."""
@@ -73,6 +86,8 @@ html = f"""<!DOCTYPE html>
 <script type="application/octet-stream" id="cmuData">{cmu}</script>
 <script type="application/json" id="assetData">{json.dumps(art)}</script>
 <script type="application/json" id="iconData">{icons}</script>
+{LICENSE_PAYLOAD}
+{ADS_BOOTSTRAP}
 <script type="module">
   const PRISTINE_HTML = "<!DOCTYPE html>\\n" + document.documentElement.outerHTML; // captured before the app touches the page
 {js}
@@ -119,6 +134,8 @@ studio_html = f"""<!DOCTYPE html>
 <script>
 {lame}
 </script>
+{LICENSE_PAYLOAD}
+{ADS_BOOTSTRAP}
 <script type="module">
 const ICONS = {studio_icons};
 {studio_js}
@@ -157,6 +174,8 @@ head_html = f"""<!DOCTYPE html>
 </head>
 <body>
 {head_markup.build(ic)}
+{LICENSE_PAYLOAD}
+{ADS_BOOTSTRAP}
 <script type="module">
 {head_js}
 </script>
@@ -166,3 +185,21 @@ head_html = f"""<!DOCTYPE html>
 (ROOT / "head-studio.html").write_text(head_html, encoding="utf-8")
 (ROOT / ".build-check-head.mjs").write_text("const HEAD_ICONS={};const LIB_SVG='';\n" + head_app, encoding="utf-8")
 print(f"built head-studio.html ({len(head_html) / 1e6:.2f} MB)")
+
+
+def copy_author_assets():
+    """Keep optional author files beside each generated page."""
+    names = ("Author.png", "author.png", "author.txt", "author", ".author")
+    outputs = (OUT, ROOT / "audio-studio.html", ROOT / "head-studio.html")
+    for name in names:
+        source = ROOT / name
+        if not source.is_file():
+            continue
+        for output in outputs:
+            target = output.parent / name
+            if source.resolve() != target.resolve():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+
+
+copy_author_assets()
