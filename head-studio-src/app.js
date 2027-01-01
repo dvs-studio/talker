@@ -22,6 +22,7 @@ const S = {
   drag: null, ballDrag: false, backNow: false, nodder: null, onion: false,
   mouthPng: {}, sheetMode: "lines", cropCell: 0, lineDrag: null, blinkLen: 4,
   exporting: false, exportAbort: false,
+  matte: { pass: "colour", choke: 0, feather: 0, hard: false, level: 128, invert: false }, mattePreview: false,
   cache: new Map(), view: null, cropView: null, cropDrag: false, last: performance.now(),
 };
 
@@ -120,7 +121,7 @@ function newHead(type, name) {
     mouth: { x: 0, y: 0, scale: 1, move: 0.15 },
     backMouth: { x: 0, y: 0 }, lipAlone: false, backMode: "hide",
     eye: { x: 0.6, y: 0.35, w: 0.12, h: 0.1, ax: 0.5, mirror: true, skin: "#e8b899" },
-    warp: {},
+    warp: {}, key: { on: false, colour: "#ffffff", tol: 24 },
   };
 }
 function cellCount(hd) { return hd.type === "grid9" ? 9 : hd.type.startsWith("strip") ? hd.strip.count : 1; }
@@ -231,10 +232,43 @@ function parseLips(text, fps) {
 }
 
 /* ---------- sheet sampling ---------- */
-function pickFrame(hd, pose, back) {
-  const sheet = back && hd.back ? hd.back : hd.front;
-  if (!sheet) return null;
+const keyCache = new Map(); // head id -> { id, canvas }
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
+/** The sheet image to draw: the file itself, or a copy with its background removed. */
+function sheetImage(hd, sheet, back) {
   const im = getImg(sheet.src);
+  if (!im.naturalWidth || !hd.key || !hd.key.on) return im;
+  const slot = hd.id + (back ? ":b" : ":f"), id = `${sheet.src.length}:${sheet.src.slice(-64)}:${hd.key.colour}:${hd.key.tol}`;
+  let hit = keyCache.get(slot);
+  if (!hit || hit.id !== id) {
+    const cv = document.createElement("canvas");
+    cv.width = cv.naturalWidth = im.naturalWidth; cv.height = cv.naturalHeight = im.naturalHeight;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.drawImage(im, 0, 0);
+    const px = cx.getImageData(0, 0, cv.width, cv.height);
+    keyOutBackground(px.data, cv.width, cv.height, hexRgb(hd.key.colour), hd.key.tol);
+    cx.putImageData(px, 0, 0);
+    hit = { id, canvas: cv };
+    keyCache.set(slot, hit);
+  }
+  return hit.canvas;
+}
+/** True when a sheet has no see-through pixels, so its matte would be a plain rectangle. */
+function isOpaque(im) {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 64;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  cx.imageSmoothingEnabled = false;
+  cx.drawImage(im, 0, 0, 64, 64);
+  const d = cx.getImageData(0, 0, 64, 64).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return false;
+  return true;
+}
+function pickFrame(hd, pose, back) {
+  const useBack = !!(back && hd.back);
+  const sheet = useBack ? hd.back : hd.front;
+  if (!sheet) return null;
+  const im = sheetImage(hd, sheet, useBack);
   if (!im.naturalWidth) return null;
   const W = im.naturalWidth, H = im.naturalHeight;
   let idx = 0;
@@ -347,6 +381,7 @@ function _paintHeadRaw(ctx, hd, ch, pose, W, H, showMouth, tVal, padRatio = 0.8)
 }
 
 let _finCv = null;
+let pinch = null, scrubbing = false; // timeline gesture state, read by render()
 function paintHead(ctx, hd, ch, pose, alpha, W, H, showMouth, tOverride, padRatio = 0.8) {
   const tVal = typeof tOverride === "number" ? tOverride : S.t;
   const f = ensureCharFinish(ch);
@@ -357,7 +392,8 @@ function paintHead(ctx, hd, ch, pose, alpha, W, H, showMouth, tOverride, padRati
   } else {
     // Render character onto a clean scratch layer so finishing filter + tint respect alpha transparency
     if (!_finCv) _finCv = document.createElement("canvas");
-    const iw = Math.max(1, Math.round(W)), ih = Math.max(1, Math.round(H));
+    const k = ctx.getTransform().a || 1;
+    const iw = Math.max(1, Math.round(W * k)), ih = Math.max(1, Math.round(H * k));
     if (_finCv.width !== iw || _finCv.height !== ih) { _finCv.width = iw; _finCv.height = ih; }
     const fctx = _finCv.getContext("2d");
     fctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -483,7 +519,7 @@ function getExportSettings() {
   const end = Math.max(start, Math.round(parseFloat($("expEnd").value) || start));
   const prefix = ($("expPrefix").value || "head").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "head";
   const pad = clamp(Math.round(parseFloat($("expPad").value) || 4), 2, 6);
-  return { scope, bgMode, bgColor, w, h, start, end, prefix, pad };
+  return { scope, bgMode, bgColor, w, h, start, end, prefix, pad, matte: { ...S.matte } };
 }
 function getExportTargets(scope) {
   if (scope === "all") {
@@ -494,22 +530,34 @@ function getExportTargets(scope) {
   const ch = curChar(), hd = curHead();
   return ch && hd && hd.front ? [{ ch, hd }] : [];
 }
-function renderExportFrame(canvas, frameNum, opts) {
-  const ctx = canvas.getContext("2d");
+/** pass: "colour" or "matte". The matte is made from the same drawing, so the two line up pixel for pixel. */
+function renderExportFrame(canvas, frameNum, opts, pass = "colour", pose = null) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: pass === "matte" });
   if (canvas.width !== opts.w || canvas.height !== opts.h) {
     canvas.width = opts.w;
     canvas.height = opts.h;
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (opts.bgMode === "solid") {
+  ctx.clearRect(0, 0, opts.w, opts.h);
+  if (pass === "colour" && opts.bgMode === "solid") {
     ctx.fillStyle = opts.bgColor;
     ctx.fillRect(0, 0, opts.w, opts.h);
-  } else {
-    ctx.clearRect(0, 0, opts.w, opts.h);
   }
   for (const tgt of opts.targets) {
-    paintHead(ctx, tgt.hd, tgt.ch, poseAt(tgt.ch, frameNum), 1, opts.w, opts.h, true, frameNum, 0.88);
+    paintHead(ctx, tgt.hd, tgt.ch, pose || poseAt(tgt.ch, frameNum), 1, opts.w, opts.h, true, frameNum, 0.88);
   }
+  if (pass === "matte") {
+    const px = ctx.getImageData(0, 0, opts.w, opts.h);
+    matteFromRGBA(px.data, opts.w, opts.h, opts.matte);
+    ctx.putImageData(px, 0, 0);
+  }
+}
+const passesOf = (opts) => (opts.matte.pass === "both" ? ["colour", "matte"] : [opts.matte.pass]);
+const frameName = (opts, pass, f) => `${opts.prefix}${pass === "matte" ? "_matte" : ""}_${String(f).padStart(opts.pad, "0")}.png`;
+function warnOpaque(opts) {
+  if (opts.matte.pass === "colour") return;
+  const bad = opts.targets.filter((t) => { const im = sheetImage(t.hd, t.hd.front, false); return im.naturalWidth && isOpaque(im); });
+  if (bad.length) toast("A head sheet has a solid background, so its matte is a rectangle. Turn on 'Remove sheet background' in the Heads tab.", "error");
 }
 function setExportProgress(active, pct = 0, text = "") {
   S.exporting = active;
@@ -547,27 +595,29 @@ async function exportPngSequenceZip() {
   opts.targets = getExportTargets(opts.scope);
   if (!opts.targets.length) return toast("Add a character and load a front head sheet first", "error");
 
-  const total = opts.end - opts.start + 1;
+  const total = opts.end - opts.start + 1, passes = passesOf(opts);
   S.exportAbort = false;
   setExportProgress(true, 0, `Preparing ${total} frame(s)…`);
   const off = document.createElement("canvas");
   try {
     await preloadExportAssets(opts.targets);
+    warnOpaque(opts);
     const files = [];
     for (let i = 0; i < total; i++) {
       if (S.exportAbort) { toast("Export cancelled", ""); return; }
       const f = opts.start + i;
-      renderExportFrame(off, f, opts);
-      const data = await canvasToPngBytes(off);
-      const fname = `${opts.prefix}_${String(f).padStart(opts.pad, "0")}.png`;
-      files.push({ name: fname, data });
+      for (const pass of passes) {
+        renderExportFrame(off, f, opts, pass);
+        const data = await canvasToPngBytes(off);
+        files.push({ name: (passes.length > 1 ? `${pass}/` : "") + frameName(opts, pass, f), data });
+      }
       setExportProgress(true, ((i + 1) / total) * 92, `Rendering frame ${i + 1} / ${total}`);
       await new Promise((r) => setTimeout(r, 0)); // Keep phone UI responsive & Cancel clickable
     }
     setExportProgress(true, 96, "Packaging .zip…");
     await new Promise((r) => setTimeout(r, 0));
     const zipBlob = buildZip(files);
-    const zipName = `${opts.prefix}_${opts.start}-${opts.end}.zip`;
+    const zipName = `${opts.prefix}${opts.matte.pass === "matte" ? "_matte" : ""}_${opts.start}-${opts.end}.zip`;
     downloadBlob(zipBlob, zipName);
     toast(`Exported ${files.length} PNG frame(s) to ${zipName}`, "success");
   } catch (err) {
@@ -588,11 +638,16 @@ async function exportCurrentFramePng() {
   try {
     await preloadExportAssets(opts.targets);
     const f = Math.round(S.t);
-    renderExportFrame(off, f, opts);
-    const blob = await new Promise((res, rej) => off.toBlob((b) => b ? res(b) : rej(new Error("PNG encode failed")), "image/png"));
-    const fname = `${opts.prefix}_${String(f).padStart(opts.pad, "0")}.png`;
-    downloadBlob(blob, fname);
-    toast(`Saved ${fname}`, "success");
+    warnOpaque(opts);
+    const saved = [];
+    for (const pass of passesOf(opts)) {
+      renderExportFrame(off, f, opts, pass);
+      const blob = await new Promise((res, rej) => off.toBlob((b) => b ? res(b) : rej(new Error("PNG encode failed")), "image/png"));
+      const fname = frameName(opts, pass, f);
+      downloadBlob(blob, fname);
+      saved.push(fname);
+    }
+    toast(`Saved ${saved.join(" and ")}`, "success");
   } catch (err) {
     toast(err.message || "PNG export failed", "error");
   } finally {
@@ -611,42 +666,48 @@ async function exportVideoWebm() {
     .find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch (_) { return false; } }) || "";
   const total = Math.max(1, opts.end - opts.start + 1);
   const fps = Math.max(1, S.fps);
+  const passes = passesOf(opts);
   const off = document.createElement("canvas");
   off.width = opts.w; off.height = opts.h;
-  let stream = null, rec = null;
 
   S.exportAbort = false;
   setExportProgress(true, 0, "Preparing video…");
   try {
     await preloadExportAssets(opts.targets);
-    stream = off.captureStream(fps);
-    rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-    const chunks = [];
-    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    const stopped = new Promise((res) => { rec.onstop = res; });
-    rec.start(100);
-
-    const frameMs = 1000 / fps;
-    for (let i = 0; i < total; i++) {
-      if (S.exportAbort) break;
-      const f = opts.start + i;
-      renderExportFrame(off, f, opts);
-      setExportProgress(true, ((i + 1) / total) * 98, `Recording frame ${i + 1} / ${total}`);
-      await new Promise((r) => setTimeout(r, frameMs));
+    warnOpaque(opts);
+    for (const [n, pass] of passes.entries()) {
+      const stream = off.captureStream(fps);
+      let rec = null;
+      try {
+        renderExportFrame(off, opts.start, opts, pass);
+        rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6 }) : new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise((res) => { rec.onstop = res; });
+        rec.start(100);
+        const t0 = performance.now();
+        for (let i = 0; i < total; i++) {
+          if (S.exportAbort) break;
+          renderExportFrame(off, opts.start + i, opts, pass);
+          setExportProgress(true, ((n + (i + 1) / total) / passes.length) * 98, `Recording ${pass} frame ${i + 1} / ${total}`);
+          // wait until this frame's slot ends, so slow drawing does not stretch the video
+          await new Promise((r) => setTimeout(r, Math.max(0, t0 + (i + 1) * 1000 / fps - performance.now())));
+        }
+        if (rec.state === "recording") rec.stop();
+        await stopped;
+        if (S.exportAbort) { toast("Video export cancelled", ""); return; }
+        if (!chunks.length) throw new Error("Video capture produced no data");
+        const name = `${opts.prefix}${pass === "matte" ? "_matte" : ""}_${opts.start}-${opts.end}.webm`;
+        downloadBlob(new Blob(chunks, { type: mime || "video/webm" }), name);
+        toast(`Exported ${name}`, "success");
+      } finally {
+        try { if (rec && rec.state === "recording") rec.stop(); } catch (_) {}
+        for (const tr of stream.getTracks()) try { tr.stop(); } catch (_) {}
+      }
     }
-    if (rec.state === "recording") rec.stop();
-    await stopped;
-    if (S.exportAbort) { toast("Video export cancelled", ""); return; }
-    if (!chunks.length) throw new Error("Video capture produced no data");
-    const blob = new Blob(chunks, { type: mime || "video/webm" });
-    const name = `${opts.prefix}_${opts.start}-${opts.end}.webm`;
-    downloadBlob(blob, name);
-    toast(`Exported ${name}`, "success");
   } catch (err) {
     toast(err.message || "Video export failed", "error");
   } finally {
-    try { if (rec && rec.state === "recording") rec.stop(); } catch (_) {}
-    if (stream) for (const tr of stream.getTracks()) try { tr.stop(); } catch (_) {}
     off.width = 1; off.height = 1;
     setExportProgress(false);
     S.exportAbort = false;
@@ -663,12 +724,26 @@ function drawStage() {
   const ready = !!(hd && hd.front);
   $("hint").style.display = ready ? "none" : "grid";
   if (!ready) return;
+  if (S.mattePreview) return drawMattePreview(ctx, W, H);
   if (S.onion && !S.playing && !S.drag && !S.nodder) {
     const prev = lastKeyBefore(ch, S.t), next = firstKeyAfter(ch, S.t);
     if (prev) paintHead(ctx, hd, ch, prev, 0.22, W, H, false);
     if (next) paintHead(ctx, hd, ch, next, 0.22, W, H, false);
   }
   paintHead(ctx, hd, ch, currentPose(), 1, W, H, true);
+}
+
+let _matteCv = null;
+/** Exactly the matte that would be exported, scaled to fit the stage. */
+function drawMattePreview(ctx, W, H) {
+  const opts = getExportSettings();
+  opts.targets = getExportTargets(opts.scope);
+  if (!opts.targets.length) return;
+  if (!_matteCv) _matteCv = document.createElement("canvas");
+  const pose = S.drag || S.nodder ? currentPose() : null;
+  renderExportFrame(_matteCv, Math.round(S.t), opts, "matte", pose);
+  const k = Math.min(W / opts.w, H / opts.h);
+  ctx.drawImage(_matteCv, (W - opts.w * k) / 2, (H - opts.h * k) / 2, opts.w * k, opts.h * k);
 }
 
 function drawBall(pose) {
@@ -699,22 +774,26 @@ function drawTimeline() {
   const ch = curChar();
   const ppf = S.ppf;
   const maxT = Math.max(120, maxFrame(ch) + 60);
-  const w = Math.max(sc.clientWidth, Math.ceil(maxT * ppf) + 40), h = 150;
-  cv.style.width = w + "px";
+  const w = Math.max(sc.clientWidth, Math.ceil(maxT * ppf) + 40), h = 150, view = sc.clientWidth;
+  $("tlSpace").style.width = w + "px";
+  cv.style.width = view + "px";
   cv.style.height = h + "px";
   fit(cv, ctx);
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#161a22"; ctx.fillRect(0, 0, w, h);
+  const left = sc.scrollLeft;
+  ctx.clearRect(0, 0, view, h);
+  ctx.fillStyle = "#161a22"; ctx.fillRect(0, 0, view, h);
+  ctx.save();
+  ctx.translate(-left, 0);
   const step = ppf < 3 ? 24 : ppf < 6 ? 12 : ppf < 12 ? 6 : 2;
   ctx.font = "10px sans-serif"; ctx.fillStyle = "#9aa4b8"; ctx.strokeStyle = "#2c3443";
-  for (let f = 0; f <= maxT; f += step) {
+  for (let f = Math.max(0, Math.floor(left / ppf / step) * step); f <= maxT && f * ppf <= left + view; f += step) {
     const x = f * ppf;
     ctx.beginPath(); ctx.moveTo(x + 0.5, 14); ctx.lineTo(x + 0.5, h); ctx.stroke();
     const lab = S.frames ? String(f) : (f / S.fps).toFixed(1) + "s";
     ctx.fillText(lab, x + 3, 10);
   }
   const rowY = { keys: 26, blink: 66, lips: 96 };
-  ctx.fillStyle = "#7d879b"; ctx.fillText("pose", 2, rowY.keys + 10); ctx.fillText("blink", 2, rowY.blink + 10); ctx.fillText("lips", 2, rowY.lips + 10);
+  ctx.fillStyle = "#7d879b"; ctx.fillText("pose", left + 2, rowY.keys + 10); ctx.fillText("blink", left + 2, rowY.blink + 10); ctx.fillText("lips", left + 2, rowY.lips + 10);
   if (ch) {
     ctx.fillStyle = "#3c8f73";
     for (const b of ch.blinks) ctx.fillRect(b.t * ppf, rowY.blink, Math.max(3, b.len * ppf), 18);
@@ -732,6 +811,12 @@ function drawTimeline() {
   }
   ctx.fillStyle = "#ff5d8f";
   ctx.fillRect(S.t * ppf - 1, 0, 2, h);
+  ctx.restore();
+}
+/** Keeps the playhead on screen while playing or stepping. */
+function followPlayhead() {
+  const sc = $("tlScroll"), x = S.t * S.ppf;
+  if (x < sc.scrollLeft || x > sc.scrollLeft + sc.clientWidth - 24) sc.scrollLeft = Math.max(0, x - 40);
 }
 
 function drawSheet() {
@@ -864,6 +949,8 @@ function syncInputs() {
     set("eyeX", hd.eye.x); set("eyeY", hd.eye.y); set("eyeW", hd.eye.w); set("eyeH", hd.eye.h);
     set("eyeAx", hd.eye.ax); set("eyeMirror", hd.eye.mirror); set("eyeSkin", hd.eye.skin);
     set("headType", hd.type);
+    set("keyOn", hd.key.on); set("keyColour", hd.key.colour); set("keyTol", hd.key.tol);
+    $("valKeyTol").textContent = hd.key.tol;
     syncWarp();
   }
   set("blinkLen", S.blinkLen); set("onion", S.onion); set("loopOn", S.loop); set("fps", S.fps);
@@ -878,9 +965,11 @@ function syncInputs() {
     ? `Floating PNG set: ${Object.keys(S.mouthPng).length} of ${SHAPES.length} shapes loaded.`
     : "Built-in SVG library v1 (ten shapes).";
   syncExportUI();
+  syncMatteUI();
   renderLists();
 }
 function updateTime() {
+  $("btnBack").setAttribute("aria-pressed", S.backNow ? "true" : "false");
   $("time").textContent = S.frames ? `${Math.floor(S.t)} f` : `${(S.t / S.fps).toFixed(2)} s`;
   const bp = $("btnPlay");
   const icon = S.playing ? (ICONS.pause || "") : (ICONS.play || "");
@@ -893,6 +982,7 @@ function updateTime() {
 function render() {
   drawStage();
   drawBall(currentPose());
+  if (!scrubbing && !pinch) followPlayhead();
   drawTimeline();
   drawSheet();
   drawCrop();
@@ -902,7 +992,7 @@ function render() {
 /* ---------- sheet editing ---------- */
 function autoGrid(hd) {
   if (!hd.front) return toast("Load the front sheet first", "error");
-  const im = getImg(hd.front.src);
+  const im = sheetImage(hd, hd.front, false);
   if (!im.naturalWidth) return toast("Sheet still loading", "error");
   const W = im.naturalWidth, H = im.naturalHeight;
   const cv = document.createElement("canvas");
@@ -975,6 +1065,7 @@ $("addChar").onclick = () => {
   render();
 };
 $("delChar").onclick = () => {
+  if (!curChar() || !confirm(`Remove ${curChar().name} and everything on it?`)) return;
   S.chars = S.chars.filter((c) => c.id !== S.selChar);
   S.selChar = S.chars[0] ? S.chars[0].id : null;
   S.selHead = curChar() && curChar().heads[0] ? curChar().heads[0].id : null;
@@ -993,7 +1084,7 @@ $("addHead").onclick = () => {
 };
 $("delHead").onclick = () => {
   const c = curChar();
-  if (!c) return;
+  if (!c || !curHead() || !confirm(`Remove the head "${curHead().name}"?`)) return;
   c.heads = c.heads.filter((h) => h.id !== S.selHead);
   S.selHead = c.heads[0] ? c.heads[0].id : null;
   syncInputs();
@@ -1253,61 +1344,204 @@ const endBallDrag = () => {
 ball.addEventListener("pointerup", endBallDrag);
 ball.addEventListener("pointercancel", endBallDrag);
 
-// Timeline scrub and zoom
-const tl = $("tl");
-let scrubbing = false;
+// Timeline: one finger scrubs, two fingers pan and zoom
+const tl = $("tl"), tlSc = $("tlScroll");
+const tlPts = new Map();
+const tlX = (e) => e.clientX - tl.getBoundingClientRect().left;
 const scrubAt = (e) => {
-  const r = tl.getBoundingClientRect();
-  S.t = Math.max(0, Math.round((e.clientX - r.left) / S.ppf));
+  const x = tlX(e);
+  if (x > tlSc.clientWidth - 16) tlSc.scrollLeft += 12;
+  else if (x < 16) tlSc.scrollLeft -= 12;
+  S.t = Math.max(0, Math.round((x + tlSc.scrollLeft) / S.ppf));
   S.playing = false;
   render();
 };
-tl.addEventListener("pointerdown", (e) => { scrubbing = true; tl.setPointerCapture(e.pointerId); scrubAt(e); });
-tl.addEventListener("pointermove", (e) => { if (scrubbing) scrubAt(e); });
-const endScrub = () => { scrubbing = false; };
+tl.addEventListener("pointerdown", (e) => {
+  tlPts.set(e.pointerId, tlX(e));
+  tl.setPointerCapture(e.pointerId);
+  if (tlPts.size === 2) {
+    scrubbing = false;
+    const [p, q] = [...tlPts.values()];
+    pinch = { d: Math.max(20, Math.abs(p - q)), ppf: S.ppf, frame: (tlSc.scrollLeft + (p + q) / 2) / S.ppf };
+  } else { scrubbing = true; scrubAt(e); }
+});
+tl.addEventListener("pointermove", (e) => {
+  if (!tlPts.has(e.pointerId)) return;
+  tlPts.set(e.pointerId, tlX(e));
+  if (pinch && tlPts.size === 2) {
+    const [p, q] = [...tlPts.values()];
+    S.ppf = clamp(pinch.ppf * Math.max(20, Math.abs(p - q)) / pinch.d, 0.5, 40);
+    drawTimeline();
+    tlSc.scrollLeft = pinch.frame * S.ppf - (p + q) / 2;
+    drawTimeline();
+  } else if (scrubbing) scrubAt(e);
+});
+const endScrub = (e) => { tlPts.delete(e.pointerId); scrubbing = false; if (!tlPts.size) pinch = null; };
 tl.addEventListener("pointerup", endScrub);
 tl.addEventListener("pointercancel", endScrub);
-$("tlScroll").addEventListener("wheel", (e) => {
+tlSc.addEventListener("scroll", () => drawTimeline());
+tlSc.addEventListener("wheel", (e) => {
   if (!e.ctrlKey && !e.altKey) return;
   e.preventDefault();
-  S.ppf = clamp(S.ppf * (e.deltaY < 0 ? 1.15 : 0.87), 2, 40);
+  S.ppf = clamp(S.ppf * (e.deltaY < 0 ? 1.15 : 0.87), 0.5, 40);
   render();
 }, { passive: false });
 
 // Project save and open
 $("projName").addEventListener("input", (e) => { S.name = e.target.value || "Untitled head"; });
-$("btnSave").onclick = () => {
-  const data = JSON.stringify({
-    format: "head-studio", version: 1, name: S.name, fps: S.fps, blinkLen: S.blinkLen,
-    mouthPng: S.mouthPng, selChar: S.selChar, selHead: S.selHead, chars: S.chars,
+const serialize = () => JSON.stringify({
+  format: "head-studio", version: 1, name: S.name, fps: S.fps, blinkLen: S.blinkLen,
+  mouthPng: S.mouthPng, selChar: S.selChar, selHead: S.selHead, matte: S.matte, chars: S.chars,
+});
+/* A project file is input from outside: keep known fields, right types, and embedded pictures only. */
+const isNum = (v, d) => (Number.isFinite(+v) ? +v : d);
+const isText = (v, d) => (typeof v === "string" ? v : d);
+const picture = (v) => (typeof v === "string" && v.startsWith("data:image/") ? v : null);
+const shaped = (def, v) => { // same keys as the default, same types
+  const o = { ...def };
+  for (const k of Object.keys(def)) if (v && typeof v[k] === typeof def[k] && def[k] !== null && !Array.isArray(def[k]) && typeof def[k] !== "object" && (typeof v[k] !== "number" || Number.isFinite(v[k]))) o[k] = v[k];
+  return o;
+};
+const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+function cleanHead(h) {
+  const d = newHead(TYPE_NAME[h.type] ? h.type : "static", "Head");
+  const sheet = (x) => (x && picture(x.src) ? { src: x.src } : null);
+  const out = shaped(d, h);
+  out.type = d.type;
+  out.front = sheet(h.front); out.back = sheet(h.back);
+  for (const k of ["strip", "mouth", "backMouth", "eye", "key"]) out[k] = shaped(d[k], h[k]);
+  out.strip.count = clamp(Math.round(out.strip.count), 1, 15);
+  out.strip.centre = clamp(Math.round(out.strip.centre), 0, out.strip.count - 1);
+  for (const k of ["xs", "ys"]) if (Array.isArray(h[k]) && h[k].length === 4 && h[k].every(Number.isFinite)) out[k] = h[k].slice();
+  out.cen = Array.from({ length: Math.max(9, out.strip.count) }, (_, i) => (h.cen && h.cen[i] ? { x: isNum(h.cen[i].x, 0.5), y: isNum(h.cen[i].y, 0.5) } : null));
+  out.warp = {};
+  for (const s of SHAPES) if (h.warp && h.warp[s]) out.warp[s] = Object.fromEntries(WARP_KEYS.map((k) => [k, isNum(h.warp[s][k], 0)]));
+  return out;
+}
+function loadProjectData(j) {
+  if (!j || j.format !== "head-studio") throw new Error("Not a Head Studio project");
+  S.name = isText(j.name, "Untitled head");
+  S.fps = clamp(Math.round(isNum(j.fps, 24)), 1, 120);
+  S.blinkLen = clamp(Math.round(isNum(j.blinkLen, 4)), 2, 30);
+  S.mouthPng = {};
+  for (const s of SHAPES) if (j.mouthPng && picture(j.mouthPng[s])) S.mouthPng[s] = j.mouthPng[s];
+  S.matte = shaped({ pass: "colour", choke: 0, feather: 0, hard: false, level: 128, invert: false }, j.matte);
+  S.chars = list(j.chars).map((c) => {
+    const ch = {
+      id: isText(c.id, uid()), name: isText(c.name, "Character"), heads: list(c.heads).map(cleanHead),
+      keys: list(c.keys).map((k) => ({ t: Math.max(0, Math.round(isNum(k.t, 0))), yaw: clamp(isNum(k.yaw, 0), -1, 1), pitch: clamp(isNum(k.pitch, 0), -1, 1), back: !!k.back })).sort((a, b) => a.t - b.t),
+      lips: list(c.lips).map((k) => ({ t: Math.round(isNum(k.t, 0)), shape: SHAPES.includes(k.shape) ? k.shape : "rest" })).sort((a, b) => a.t - b.t),
+      blinks: list(c.blinks).map((k) => ({ t: Math.max(0, Math.round(isNum(k.t, 0))), len: clamp(Math.round(isNum(k.len, 4)), 2, 60) })),
+      finish: c.finish && typeof c.finish === "object" ? { ...c.finish } : DEFAULT_FINISH(),
+    };
+    ensureCharFinish(ch);
+    if (!/^#[0-9a-f]{6}$/i.test(ch.finish.tint)) ch.finish.tint = "#ffaa55";
+    return ch;
   });
+  S.selChar = S.chars.some((c) => c.id === j.selChar) ? j.selChar : (S.chars[0] ? S.chars[0].id : null);
+  const c = curChar();
+  S.selHead = c && c.heads.some((h) => h.id === j.selHead) ? j.selHead : (c && c.heads[0] ? c.heads[0].id : null);
+  S.t = 0; S.playing = false; S.cropCell = 0;
+  keyCache.clear();
+  for (const ch of S.chars) for (const h of ch.heads) {
+    if (h.front) getImg(h.front.src);
+    if (h.back) getImg(h.back.src);
+  }
+  syncInputs();
+  render();
+}
+
+// Autosave in IndexedDB, so a phone that drops the tab does not lose the work.
+const idb = (mode, fn) => new Promise((resolve, reject) => {
+  const open = indexedDB.open("head_studio", 1);
+  open.onupgradeneeded = () => open.result.createObjectStore("kv");
+  open.onerror = () => reject(open.error);
+  open.onsuccess = () => {
+    const tx = open.result.transaction("kv", mode), req = fn(tx.objectStore("kv"));
+    tx.oncomplete = () => { resolve(req.result); open.result.close(); };
+    tx.onerror = () => reject(tx.error);
+  };
+});
+let saveTimer = 0, saved = "", restored = false, warned = false;
+async function autosave() {
+  clearTimeout(saveTimer);
+  if (!restored) return;
+  const data = serialize();
+  if (data === saved) return;
+  try { await idb("readwrite", (st) => st.put(data, "autosave")); saved = data; }
+  catch (_) { if (!warned) { warned = true; toast("This browser cannot autosave. Use Save project.", "error"); } }
+}
+const touched = () => { clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 1200); };
+for (const type of ["input", "change", "click", "pointerup"]) document.addEventListener(type, touched, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(); });
+async function restore() {
+  try {
+    const data = await idb("readonly", (st) => st.get("autosave"));
+    if (data && !S.chars.length) { loadProjectData(JSON.parse(data)); saved = data; toast("Restored your last session.", "success"); }
+  } catch (_) { /* nothing to restore */ }
+  restored = true;
+}
+
+$("btnSave").onclick = () => {
   const fname = (S.name.replace(/[^A-Za-z0-9 _-]+/g, "").trim() || "head") + ".headstudio.json";
-  downloadBlob(new Blob([data], { type: "application/json" }), fname);
+  downloadBlob(new Blob([serialize()], { type: "application/json" }), fname);
   toast("Project saved", "success");
 };
 $("btnOpen").onclick = () => pickFile(".json,application/json", false, async (files) => {
   try {
-    const j = JSON.parse(await files[0].text());
-    if (j.format !== "head-studio") throw new Error("Not a Head Studio project");
-    S.name = j.name || "Untitled head";
-    S.fps = j.fps || 24;
-    S.blinkLen = j.blinkLen || 4;
-    S.mouthPng = j.mouthPng || {};
-    S.chars = (j.chars || []).map((c) => { ensureCharFinish(c); return c; });
-    S.selChar = S.chars.some((c) => c.id === j.selChar) ? j.selChar : (S.chars[0] ? S.chars[0].id : null);
-    const c = curChar();
-    S.selHead = c && c.heads.some((h) => h.id === j.selHead) ? j.selHead : (c && c.heads[0] ? c.heads[0].id : null);
-    for (const ch of S.chars) for (const h of ch.heads) {
-      if (h.front) getImg(h.front.src);
-      if (h.back) getImg(h.back.src);
-    }
-    syncInputs();
-    render();
+    loadProjectData(JSON.parse(await files[0].text()));
+    touched();
     toast("Project opened", "success");
   } catch (err) {
     toast(err.message, "error");
   }
 });
+$("btnNew").onclick = () => {
+  if (!confirm("Start a new empty project? Save first if you want to keep this one.")) return;
+  loadProjectData({ format: "head-studio" });
+  touched();
+};
+
+// Matte controls
+function syncMatteUI() {
+  const m = S.matte;
+  $("expPass").value = m.pass; $("matChoke").value = m.choke; $("matFeather").value = m.feather;
+  $("matHard").checked = m.hard; $("matLevel").value = m.level; $("matInvert").checked = m.invert; $("matPreview").checked = S.mattePreview;
+  $("valChoke").textContent = m.choke > 0 ? `shrink ${m.choke} px` : m.choke < 0 ? `grow ${-m.choke} px` : "0 px";
+  $("valFeather").textContent = `${m.feather} px`;
+  $("valLevel").textContent = String(m.level);
+  $("matLevelRow").hidden = !m.hard;
+}
+const matteBind = (id, fn, evt) => bind(id, (v) => { fn(v); syncMatteUI(); }, evt);
+matteBind("expPass", (v) => { S.matte.pass = v; }, "change");
+matteBind("matChoke", (v) => { S.matte.choke = num(Math.round(v), -20, 20); });
+matteBind("matFeather", (v) => { S.matte.feather = num(Math.round(v), 0, 20); });
+matteBind("matHard", (v) => { S.matte.hard = v; }, "change");
+matteBind("matLevel", (v) => { S.matte.level = num(Math.round(v), 1, 254); });
+matteBind("matInvert", (v) => { S.matte.invert = v; }, "change");
+matteBind("matPreview", (v) => { S.mattePreview = v; }, "change");
+for (const id of ["expScope", "expRes", "expW", "expH"]) $(id).addEventListener("change", () => render());
+
+// Background removal for opaque sheets
+bind("keyOn", (v) => { const h = curHead(); if (h) h.key.on = v; }, "change");
+bind("keyColour", (v) => { const h = curHead(); if (h) h.key.colour = v; }, "change");
+bind("keyTol", (v) => { const h = curHead(); if (h) h.key.tol = num(Math.round(v), 0, 128); $("valKeyTol").textContent = h ? h.key.tol : 24; }, "change");
+$("keyPick").onclick = () => {
+  const h = curHead();
+  const im = h && h.front ? getImg(h.front.src) : null;
+  if (!im || !im.naturalWidth) return toast("Load the front sheet first", "error");
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d");
+  cx.drawImage(im, 0, 0, 1, 1, 0, 0, 1, 1);
+  const p = cx.getImageData(0, 0, 1, 1).data;
+  if (p[3] < 250) return toast("That sheet is already see-through at the corner.", "");
+  h.key.colour = "#" + [p[0], p[1], p[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+  h.key.on = true;
+  syncInputs();
+  render();
+};
+$("panelClose").onclick = () => $("app").classList.remove("panel-open");
 
 // Keyboard: space plays and pauses when focus is not on a control.
 document.addEventListener("keydown", (e) => {
@@ -1336,6 +1570,7 @@ function frame(now) {
   if (S.playing || S.nodder || S.drag) {
     drawStage();
     drawBall(currentPose());
+    if (S.playing) followPlayhead();
     drawTimeline();
   }
   updateTime();
@@ -1345,10 +1580,147 @@ function frame(now) {
 syncInputs();
 render();
 requestAnimationFrame(frame);
+restore();
+
+/* About tab, Author card, Licences (acronym links) & online-only Ads */
+function initAboutAndAds() {
+  const AUTHOR_FALLBACK_ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMjQiIGZpbGw9IiNkOGRlZWEiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMDhjMi0yMiAyMC0zNiA0Mi0zNnM0MCAxNCA0MiAzNiIgZmlsbD0iI2Q4ZGVlYSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjwvc3ZnPg==";
+  const AUTHOR_FALLBACK_BIO = "A local-first 2D head-turn studio for sheet slicing, pose keyframes, mouth rigs, blinks, matte masks, and frame sequence export.";
+  const APP_LICENSE_CANDIDATES = ["ISC", "MIT", "OFL"];
+  const LICENSE_NOTICE = "All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.";
+  const LICENSE_PATTERNS = {
+    BSD: /Carnegie Mellon University|\bBSD\b/i,
+    ISC: /\bISC License\b/i,
+    LGPL: /\bLGPL\b|LAME/i,
+    MIT: /\bMIT License\b/i,
+    OFL: /\bSIL OPEN FONT LICENSE\b|\bOFL\b/i,
+  };
+  const AD_SHOW_MS = 8000;
+  const isLocalFile = location.protocol === "file:";
+  const avatarEl = document.getElementById("authorAvatar");
+  const bioEl = document.getElementById("authorBio");
+  const licLinksEl = document.getElementById("licenseLinks");
+  const licTipEl = document.getElementById("licenseTooltip");
+  if (avatarEl && !avatarEl.getAttribute("src")) avatarEl.src = AUTHOR_FALLBACK_ICON;
+  if (bioEl) bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
+  if (licTipEl) licTipEl.textContent = LICENSE_NOTICE;
+
+  const renderLicenseLinks = (keys) => {
+    if (!licLinksEl) return;
+    licLinksEl.textContent = "";
+    for (const key of keys) {
+      const a = document.createElement("a");
+      a.className = "license-link";
+      a.href = "LICENSES.txt";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = LICENSE_NOTICE;
+      a.textContent = key;
+      licLinksEl.appendChild(a);
+    }
+  };
+  renderLicenseLinks(APP_LICENSE_CANDIDATES);
+
+  // Poll Author.png / author.png every few seconds (on http/https only so file:// stays error-free)
+  let currentAuthorSrc = "";
+  const probeImg = (url) => new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => resolve(im.naturalWidth > 0 ? im.src : "");
+    im.onerror = () => resolve("");
+    im.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+  });
+  const checkAuthorPhoto = async () => {
+    if (!avatarEl || isLocalFile) return;
+    let found = await probeImg("Author.png");
+    if (!found) found = await probeImg("author.png");
+    if (found) {
+      if (currentAuthorSrc !== "photo") { avatarEl.src = found; currentAuthorSrc = "photo"; }
+    } else if (currentAuthorSrc !== "fallback") {
+      avatarEl.src = AUTHOR_FALLBACK_ICON;
+      currentAuthorSrc = "fallback";
+    }
+  };
+  if (avatarEl) {
+    avatarEl.addEventListener("error", () => { avatarEl.src = AUTHOR_FALLBACK_ICON; currentAuthorSrc = "fallback"; });
+    if (!isLocalFile) { checkAuthorPhoto(); setInterval(checkAuthorPhoto, 4000); }
+  }
+
+  // Fetch author.txt -> author -> .author (treating hidden dotfiles normally)
+  const loadAuthorBio = async () => {
+    if (!bioEl || isLocalFile) return;
+    for (const candidate of ["author.txt", "author", ".author"]) {
+      try {
+        const res = await fetch(candidate, { cache: "no-store" });
+        if (res.ok) {
+          const txt = (await res.text()).trim();
+          if (txt) { bioEl.textContent = txt; return; }
+        }
+      } catch (_) {}
+    }
+    bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
+  };
+  loadAuthorBio();
+
+  // Auto-detect only the licences used by this app from LICENSES.txt (http/https only; never inline full text)
+  const detectAppLicenses = async () => {
+    if (!licLinksEl || isLocalFile) return;
+    try {
+      const res = await fetch("LICENSES.txt", { cache: "no-store" });
+      if (!res.ok) return;
+      const txt = await res.text();
+      const matched = APP_LICENSE_CANDIDATES.filter((k) => LICENSE_PATTERNS[k] && LICENSE_PATTERNS[k].test(txt));
+      if (matched.length) renderLicenseLinks(matched);
+    } catch (_) {}
+  };
+  detectAppLicenses();
+
+  // Online-only Ads controls (off by default; non-blocking bottom-right slide-in)
+  const adsCtrl = document.getElementById("adsCtrl");
+  const adsToggle = document.getElementById("adsToggle");
+  const adsUrlInput = document.getElementById("adsUrlInput");
+  const adPanel = document.getElementById("adPanel");
+  const adFrame = document.getElementById("adFrame");
+  if (!adsCtrl || !adsToggle || !adsUrlInput || !adPanel || !adFrame) return;
+  let adTimer = null;
+  const safeHttpUrl = (raw) => {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    try {
+      const u = new URL(s);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch (_) { return ""; }
+  };
+  const hideAdPanel = () => {
+    clearTimeout(adTimer);
+    adTimer = null;
+    adPanel.classList.remove("open");
+    adPanel.setAttribute("aria-hidden", "true");
+  };
+  const showAdPanel = () => {
+    if (typeof window.__STANDALONE_NO_ADS !== "undefined" && window.__STANDALONE_NO_ADS) return hideAdPanel();
+    const url = safeHttpUrl(adsUrlInput.value);
+    if (!adsToggle.checked || !url) {
+      hideAdPanel();
+      if (adFrame.src !== "about:blank") adFrame.src = "about:blank";
+      return;
+    }
+    if (adFrame.src !== url) adFrame.src = url;
+    adPanel.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => adPanel.classList.add("open"));
+    clearTimeout(adTimer);
+    adTimer = setTimeout(hideAdPanel, AD_SHOW_MS);
+  };
+  adsToggle.checked = false;
+  adsToggle.addEventListener("change", showAdPanel);
+  adsUrlInput.addEventListener("change", showAdPanel);
+}
+
+initAboutAndAds();
 
 // Test and handover hook
 window.HeadStudio = {
   S, poseAt, parseLips, pickFrame, currentPose, cellRect, upsertKey, autoGrid, render,
   newHead, uid, curChar, curHead, ensureCharFinish, buildZip, crc32, renderExportFrame,
+  matteFromRGBA, keyOutBackground, autosave, serialize,
 };
 })();

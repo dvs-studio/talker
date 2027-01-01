@@ -1,6 +1,6 @@
-# Lip Sync Studio: quick guide (v3.3)
+# Studio suite: quick guide (v3.5)
 
-Part 1 covers the lip-sync app. Part 2, at the end, covers Audio Studio.
+Part 1 covers the lip-sync app, part 2 Audio Studio and part 3 Head Studio.
 
 Open `index.html` in a current browser (tested in Chromium only). It opens with a two-character demo. Press play.
 
@@ -59,14 +59,21 @@ Check the **Recorded takes**, then **Place takes on timeline**. Takes are lost i
 | Tool | Tap | Double-tap | Drag |
 | --- | --- | --- | --- |
 | Select (1) | select phrase, word or shape | play it | move the playhead |
-| Edit (2) | select | play it | drag a shape's edge to resize; drag a shape sideways to swap it |
+| Edit (2) | select | play it | drag a shape, word or phrase (see below) |
 | Pan (3) | | | scroll |
 
 - Two fingers pinch to zoom: sideways for time, up and down for track height (not yet tried on a real touchscreen).
 - Mouse: wheel scrolls, Ctrl+wheel zooms time, Alt+wheel changes track height.
 - **Fit** shows the whole project. Tap the overview strip to jump.
 - **Play selection**, **loop selection**, **Shape** (change the mouth), and **snap to frames** (magnet).
-- Drag the top edge of the timeline to resize it. Phrases and words cannot yet be dragged or resized.
+- Drag the top edge of the timeline to resize it.
+
+### Moving phrases, words and shapes (Edit tool)
+- **Shape**: drag an edge to resize it; drag it sideways to swap it.
+- **Phrase or word**: drag the middle to move it, or an edge to stretch it. Mouth shapes move with it, and lines push apart instead of overlapping.
+- **Reorder**: drag a phrase or word past its neighbour. Words cannot swap on lines that contain numbers.
+- Moving one phrase of a longer line splits the line in two; **Undo** joins it again.
+- Recorded audio does not move with the block. Re-aligning a line rebuilds its shapes.
 
 ## Shapes and inspector
 - Pick a block, then tap one of the 10 shapes.
@@ -117,11 +124,30 @@ With a mouse, drag moves a clip straight away, right-click opens the menu and Ct
 - **Close gap** removes that stretch from all tracks and pulls later audio and subtitles left.
 - **Clip**: exact start, length, volume and fades; duplicate; split at pauses; join; keep range only; insert silence (all tracks); track volume and pan; recording options.
 - **Clean**: noise reduction (select a stretch of pure noise and press *Learn noise* for the best result), gate, normalise, limiter, rumble and hiss filters, mains hum, equaliser, compressor.
-- **Voice**: deep, chipmunk, robot, radio, echo, reverb, tremolo, reverse, pitch and speed.
+- **Voice**: voice test window, text to speech, and quick effects (deep, chipmunk, robot, radio, echo, reverb, tremolo, reverse, pitch and speed).
+- **Tools**: merge tracks, auto-ducking, centre/side split, batch processing.
 - **Subtitles**: add lines, time them from the audio, edit them, import or export nine formats, or transcribe (PC only).
 - **Export**: WAV, MP3, FLAC and AIFF work offline. M4A, OGG, Opus, AC3 and WMA download a converter (about 31 MB) first. The converter also opens files the browser cannot read.
 
 **M** and **S** beside a track mute and solo it. Undo covers editing and effects.
+
+## Voice test window
+**Voice > Open the voice test window**. Select a clip or range first. Drag a dial up or right to raise it; double-tap to reset. **Original** and **Preview** play the first 15 seconds; nothing changes until **Apply to selection**. **Save** keeps your settings as a preset on this device.
+
+## Text to speech
+**Voice > Text to speech**: type, choose a voice, **Listen**, then **Add at playhead**. It uses the offline built-in voices (robotic).
+
+## Track tools (Tools tab)
+- **Merge**: the current track with the one below, or all audible tracks.
+- **Auto-ducking**: select the music track first; it turns down while the other tracks have sound.
+- **Centre and sides**: splits a stereo clip into two tracks. A simple filter, not AI separation.
+- **Batch processing**: clean up many files at once and download a ZIP.
+
+## Also new
+- **Export > Export tracks**: one full-length file per track in a ZIP.
+- **Clip > Saved loops**: keep a selection as a loop; it is stored in the project file.
+- **Clean > Noise**: save a noise sample as a named profile and use it in other projects on this device.
+- The wave button at the top switches between waveform and spectrogram.
 
 ## Working with Lip Sync Studio
 1. Lip Sync Studio: **Suite > Send audio**.
@@ -132,14 +158,34 @@ With a mouse, drag moves a clip straight away, right-click opens the menu and Ct
 Moved lines keep their mouth shapes. Reworded or new lines get new shapes, and deleted lines are removed. Sound you move without moving its subtitle line will no longer match the mouths, so move both (**Close gap** and **Insert silence** do this for you). The audio returns as one mono track, so keep the Audio Studio project too.
 
 ## Saving
-The session is autosaved in the browser (up to about 150 MB). **Save** writes a `.lsaudio` file; keep one for anything that matters.
+The session is autosaved in the browser (up to about 150 MB), with recent undo steps when they fit. **Save** writes a `.lsaudio` file; keep one for anything that matters.
 
 ## Keyboard
 Space play; R record; S split; Delete; Ctrl+C / X / V / D; Ctrl+Z / Y; Ctrl+S; Home; + and -; Esc clears the selection.
 
 ---
 
-# Speech to text (both apps, PC only)
+# Part 3: Head Studio (`head-studio.html`)
+
+1. **Heads** tab: add a character, add a head (choose its type), load the **Front sheet**, and a **Back sheet** if you have one.
+2. If the yellow grid lines miss the gaps, press **Auto grid** or drag them. If the sheet has a solid background, turn on **Remove sheet background** (or **Use the corner colour**).
+3. Drag the ball to pose the head; releasing writes a key at the playhead.
+4. **Lips** tab: import a mouth file exported from Lip Sync Studio or another tool. **Blink** tab: place the eye box, then add blinks.
+5. **Export** tab: choose size and frames, then **Export PNG Sequence**, **Current PNG** or **Video**.
+
+On a phone, **Panel** opens the tabs and **Close panel** hides them. On the timeline, one finger moves the playhead and two fingers pan and zoom.
+
+## Matte export
+A matte is a white shape on black, used to cut the head out in a video editor or compositor.
+1. **Export > Matte**: choose *Matte only* or *Colour and matte*.
+2. Turn on **Show the matte on the stage** and adjust **Choke** (shrinks or grows the white), **Feather** (soft edge), **Hard edge** and **Invert**.
+3. Export as usual. In VFX software, use the matte as a luma matte for the colour frames.
+
+The app saves your work in the browser; **Save project** writes a file you should keep.
+
+---
+
+# Speech to text (Lip Sync Studio and Audio Studio, PC only)
 
 It is hidden on phones and tablets. On Android, type the lines or use your keyboard's voice typing.
 

@@ -108,9 +108,23 @@ def build(ic):
             '<input type="file" id="bridgeFileInput" accept=".json,.lsbridge" hidden>'
             '<p class="note">Send saves one file with this audio and the script timings. Import it in Audio Studio, edit, then use Send there and bring that file back here.</p>', True)
       + group("suite-apps", "layout-grid", "Companion apps",
-            suite_card("audio-studio.html", "sliders-horizontal", "Audio Studio", "Ready", "Recording, multitrack editing, clean-up, effects and subtitles.", "Open Audio Studio")
-          + suite_card("head-studio.html", "smile", "Head Studio", "Ready", "Head turns, blinks, warp, mouth rigs and PNG sequence export.", "Open Head Studio")
+            suite_card("audio-studio.html", "sliders-horizontal", "Audio Studio", "Ready", "Recording, multitrack editing, clean-up, voice effects, track export and subtitles.", "Open Audio Studio")
+          + suite_card("head-studio.html", "smile", "Head Studio", "Ready", "Head turns, mouth import, blinks and warp, with PNG, WebM and white-on-black matte export.", "Open Head Studio")
           + '<p class="note">Keep these files in the same folder as this app. Links between local files may not work on some phones.</p>', True))
+
+    AUTHOR_ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMjQiIGZpbGw9IiNkOGRlZWEiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMDhjMi0yMiAyMC0zNiA0Mi0zNnM0MCAxNCA0MiAzNiIgZmlsbD0iI2Q4ZGVlYSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjwvc3ZnPg=="
+    about = pane("about", "About",
+        group("about-author", "user", "Developer",
+            f'<div class="about-card"><div class="author-avatar-wrap"><img class="author-avatar" id="authorAvatar" alt="Victory Ukpong" src="{AUTHOR_ICON}"></div>'
+            '<h3 class="author-name">Victory Ukpong</h3>'
+            '<p class="author-bio" id="authorBio">“A local-first lip sync studio for scripting, voice timing, viseme editing, and animation-ready mouth exports.”</p></div>', True)
+      + group("about-licences", "file-text", "Licences",
+            '<div class="license-block" aria-describedby="licenseTooltip">'
+            '<div class="license-links" id="licenseLinks">'
+            + "".join(f'<a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">{k}</a>' for k in ("BSD", "ISC", "MIT", "OFL"))
+            + '</div>'
+            '<div class="license-tooltip" id="licenseTooltip" role="tooltip">All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.</div>'
+            '</div>', True))
 
     inspector = (
         group("in-seg", "scan-line", "Selected mouth shape",
@@ -125,12 +139,12 @@ def build(ic):
           + '<label class="check"><input type="checkbox" id="chkGuides"><span>Alignment guides</span></label><label class="check"><input type="checkbox" id="chkNames" checked><span>Name plates</span></label>'))
 
     rail = "".join(f'<button type="button" class="rail-btn" role="tab" id="tab-{k}" aria-selected="false">{ic(i)}<span>{t}</span></button>' for k,t,i in
-        [("cast","Cast","users"),("script","Script","file-text"),("voice","Voice","audio-lines"),("shapes","Shapes","smile"),("export","Export","file-output"),("studio","Suite","layout-grid")])
+        [("cast","Cast","users"),("script","Script","file-text"),("voice","Voice","audio-lines"),("shapes","Shapes","smile"),("export","Export","file-output"),("studio","Suite","layout-grid"),("about","About","info")])
 
     def modal(id_, title, body):
         return f'<div class="modal" id="{id_}" role="dialog" aria-modal="true" aria-label="{title}"><div class="modal-card"><div class="row between"><h2>{title}</h2>{btn(id_+"Close","","x","btn-ghost",title="Close",attrs="data-close")}</div>{body}</div></div>'
 
-    keys = [("Play / pause","Space or K"),("Step one frame","← → or J L"),("Go to start","Home"),("Undo / redo","Ctrl Z / Ctrl Y"),("Split selected shape","S"),("Select / edit / pan tool","1 2 3"),("Zoom timeline","Ctrl + wheel, or + and -"),("Scroll timeline","Wheel"),("Track height","Alt + wheel"),("Focus mode (hide panels)","F"),("Play a phrase, word or shape","Double-click it")]
+    keys = [("Play / pause","Space or K"),("Step one frame","← → or J L"),("Go to start","Home"),("Undo / redo","Ctrl Z / Ctrl Y"),("Split selected shape","S"),("Select / edit / pan tool","1 2 3"),("Zoom timeline","Ctrl + wheel, or + and -"),("Scroll timeline","Wheel"),("Track height","Alt + wheel"),("Focus mode (hide panels)","F"),("Play a phrase, word or shape","Double-click it"),("Move or stretch a phrase or word","Edit tool, drag it or its end")]
 
     return f'''<div class="splash" id="splash">Loading pronunciation dictionary…</div>
 <div class="app" id="app">
@@ -147,6 +161,7 @@ def build(ic):
     {btn("btnHelp","","keyboard","btn-ghost hide-narrow",title="Shortcuts")}
     {btn("btnFocus","","maximize","btn-ghost hide-narrow",title="Focus mode (F)",attrs='aria-pressed="false"')}
     {btn("btnToggleInspector","","panel-right","btn-ghost",title="Show or hide the inspector",attrs='aria-pressed="true"')}
+    <div class="ads-ctrl" id="adsCtrl"><label class="ads-switch" title="Show or hide ads"><input type="checkbox" id="adsToggle"><span>Ads</span></label><input type="url" class="ads-url" id="adsUrlInput" placeholder="Ad URL..." aria-label="Ad URL"></div>
     {btn("btnTopSavePgo",'<span class="hide-narrow">Save project</span>',"save","btn-primary",title="Save .pgo project")}
   </div>
 </header>
@@ -154,7 +169,7 @@ def build(ic):
 <aside class="panel">
   <div class="pane-head"><h2 id="paneTitle">Cast</h2><div class="row">{btn("btnCollapseAll","","chevrons-down-up","btn-ghost",title="Collapse or expand all groups")}{btn("btnClosePanel","","panel-left-close","btn-ghost",title="Hide panel")}</div></div>
   <div class="busy" id="osBusy" hidden><span id="osBusyText" role="status"></span>{btn("btnCancelOsCapture","Stop","square","btn-danger")}</div>
-  <div class="pane-body">{cast}{script}{voice}{shapes}{export}{studio}</div>
+  <div class="pane-body">{cast}{script}{voice}{shapes}{export}{studio}{about}</div>
 </aside>
 <main class="stage">
   <div class="stage-bar"><span class="stage-meta" id="stageMeta"></span><span class="spacer"></span>{btn("btnAddCharStage","Character","user-plus","btn-ghost")}</div>
@@ -177,7 +192,7 @@ def build(ic):
   <div class="toolbar bar">
     <div class="seg" role="group" aria-label="Timeline tool">
       <button type="button" id="toolSelect" aria-pressed="true" title="Select and play (1)">{ic("mouse-pointer-2")}Select</button>
-      <button type="button" id="toolEdit" aria-pressed="false" title="Resize and reorder shapes (2)">{ic("pencil")}Edit</button>
+      <button type="button" id="toolEdit" aria-pressed="false" title="Move, resize and reorder phrases, words and shapes (2)">{ic("pencil")}Edit</button>
       <button type="button" id="toolPan" aria-pressed="false" title="Drag to scroll (3)">{ic("hand")}Pan</button>
     </div>
     {btn("btnPlaySelection","Play selection","play",attrs="disabled")}{btn("btnLoopSelection","","repeat-1",title="Loop the selection",attrs='aria-pressed="false"')}
@@ -211,4 +226,5 @@ def build(ic):
 {modal("wordWizardModal","Pronunciation editor",'<div class="row" id="wordWizardList"></div><div class="field"><label for="wizWordInput">Word</label><input id="wizWordInput" class="input mono" placeholder="e.g. papagayo"></div><div class="field"><label for="wizSayAs">Sounds like (changes the built-in voice)</label><div class="row" style="flex-wrap:nowrap"><input id="wizSayAs" class="input" placeholder="e.g. puppa guy oh">'+btn("btnWizHear","Hear","volume-2")+'</div></div><span class="label">Mouth shapes (tap one below to add, tap a chip to remove)</span><div class="seq" id="wizWordSeqBar"></div><div class="viseme-grid" id="wizWordVisemeGrid"></div><div class="row between"><div class="row">'+btn("btnWizGuessG2p","Guess","wand-sparkles")+btn("btnWizClearSeq","Clear","x")+'</div><div class="row">'+btn("btnWizClearSaved","Forget all saved","trash-2","btn-danger")+btn("btnWizSaveWord","Save word","check","btn-primary")+'</div></div>')}
 {modal("subtitleImportModal","Import subtitles",'<div class="row">'+btn("btnPickSubtitleFile","Choose file","upload")+'<span class="note mono" id="subModalDetectLabel"></span></div><textarea id="subtitlePasteInput" class="textarea code" placeholder="Or paste SRT, VTT, ASS, LRC, SBV, SUB, TTML, TXT or JSON here"></textarea><span class="label">Script preview</span><div class="card mono reading" id="subModalPreview"></div>'+btn("btnApplySubtitleImport","Import","check","btn-primary"))}
 {modal("helpModal","Keyboard and mouse",'<table class="keys">'+"".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in keys)+'</table>')}
-<div class="toasts" id="toastStack" role="status" aria-live="polite"></div>'''
+<div class="toasts" id="toastStack" role="status" aria-live="polite"></div>
+<aside class="ad-panel" id="adPanel" aria-label="Sponsored panel" aria-hidden="true"><div class="ad-panel-head"><span>Sponsored</span></div><iframe class="ad-frame" id="adFrame" title="Advertisement" sandbox="allow-scripts allow-same-origin" loading="lazy" tabindex="-1"></iframe></aside>'''

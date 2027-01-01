@@ -1,0 +1,172 @@
+# Unpack a zip that was uploaded to the repository and commit its contents.
+#
+# Three ways to run it:
+#   1. Upload a .zip to the root of the repository (runs automatically).
+#   2. Actions tab > "Unpack uploaded zip" > Run workflow.
+#   3. From another repository:
+#        jobs:
+#          unpack:
+#            uses: dvs-studio/talker/.github/workflows/unpack-zip.yml@main
+#            with: { zip_path: my.zip }
+#            permissions: { contents: write }
+#
+# Modes:
+#   mirror  : the repository becomes an exact copy of the zip. Files missing from the zip are deleted.
+#             Only allowed when the zip contains the file ".suite-manifest" (a marker that it is a full copy).
+#   overlay : files in the zip overwrite files of the same path. Nothing is deleted.
+#   auto    : mirror when the marker is present, otherwise overlay.
+# .git, .github and .env files are never deleted or overwritten.
+
+name: Unpack uploaded zip
+
+on:
+  push:
+    paths:
+      - "*.zip"
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Zip file in the repository (empty = newest *.zip in the root)"
+        required: false
+        default: ""
+      mode:
+        description: "auto, mirror or overlay"
+        required: false
+        type: choice
+        options: [auto, mirror, overlay]
+        default: auto
+  workflow_call:
+    inputs:
+      zip_path:
+        type: string
+        required: false
+        default: ""
+      mode:
+        type: string
+        required: false
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-zip-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract and overwrite
+        env:
+          ZIP_PATH: ${{ inputs.zip_path }}
+          MODE: ${{ inputs.mode || 'auto' }}
+        run: |
+          python3 -I - <<'PY'
+          import os, shutil, stat, subprocess, sys, zipfile
+          from pathlib import Path, PurePosixPath
+
+          root = Path.cwd().resolve()
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+          def fail(msg):
+              sys.exit("::error::" + msg)
+
+          wanted = os.environ.get("ZIP_PATH", "").strip()
+          mode = os.environ.get("MODE", "auto").strip() or "auto"
+          if mode not in ("auto", "mirror", "overlay"):
+              fail("mode must be auto, mirror or overlay")
+
+          if wanted:
+              zpath = (root / wanted).resolve()
+              if root not in zpath.parents or not zpath.is_file():
+                  fail(f"zip not found in the repository: {wanted}")
+          else:
+              zips = [p for p in root.glob("*.zip") if p.is_file()]
+              if not zips:
+                  print("No zip in the repository root. Nothing to do.")
+                  sys.exit(0)
+              # newest by the date of the commit that last touched it
+              zpath = max(zips, key=lambda p: int(git("log", "-1", "--format=%ct", "--", p.name).strip() or 0))
+          print("Unpacking", zpath.name)
+
+          with zipfile.ZipFile(zpath) as z:
+              bad = z.testzip()
+              if bad:
+                  fail(f"zip is damaged at {bad}")
+              files = [i for i in z.infolist() if not i.is_dir() and "__MACOSX" not in i.filename]
+              if not files:
+                  fail("zip is empty")
+              if sum(i.file_size for i in files) > 500 * 1024 * 1024:
+                  fail("zip expands to more than 500 MB")
+              parts = [PurePosixPath(i.filename).parts for i in files]
+              # strip a single wrapping folder, e.g. three-studio-suite/...
+              strip = 1 if all(len(p) > 1 for p in parts) and len({p[0] for p in parts}) == 1 else 0
+
+              entries = {}
+              for info, p in zip(files, parts):
+                  p = p[strip:]
+                  if p[0] == "/" or any(s in ("..", "") or "\\" in s for s in p):
+                      fail(f"unsafe path in zip: {info.filename}")
+                  if stat.S_ISLNK(info.external_attr >> 16):
+                      fail(f"symlinks are not allowed: {info.filename}")
+                  entries["/".join(p)] = info
+
+              def protected(rel):
+                  p = PurePosixPath(rel)
+                  if p.parts[0].lower() in (".git", ".github"):
+                      return True
+                  return p.name.startswith(".env") and p.name != ".env.example"
+
+              full = ".suite-manifest" in entries
+              if mode == "auto":
+                  mode = "mirror" if full else "overlay"
+              if mode == "mirror" and not full:
+                  fail("mirror mode needs .suite-manifest inside the zip; use overlay for partial zips")
+              print("Mode:", mode)
+
+              if mode == "mirror":
+                  for rel in filter(None, git("ls-files", "-z").split("\0")):
+                      if rel not in entries and not protected(rel):
+                          (root / rel).unlink(missing_ok=True)
+                          print("removed", rel)
+
+              written = 0
+              for rel, info in sorted(entries.items()):
+                  if protected(rel):
+                      print("skipped protected path", rel)
+                      continue
+                  dest = root / rel
+                  for parent in [dest, *dest.parents]:
+                      if parent == root:
+                          break
+                      if parent.is_symlink():
+                          fail(f"refusing to write through a symlink: {rel}")
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, open(dest, "wb") as out:
+                      shutil.copyfileobj(src, out)
+                  written += 1
+              print(f"wrote {written} files")
+
+          # the uploaded zip is consumed, so it does not stay in the repository
+          zpath.unlink(missing_ok=True)
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: unpack uploaded zip"
+            git pull --rebase
+            git push
+          fi

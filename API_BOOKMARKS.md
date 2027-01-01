@@ -66,3 +66,20 @@
 | @BM-16 | osvoice.js | `syncToOsVoice`, `recordTakes`, `importTakeRecording`, `placeTakes` |
 | @BM-17 | voice.js | temporary effects layer |
 | @BM-18 | tts.js | `synthesizeLine`, `planUtterance`, `LEXICON` |
+| @BM-19 | bridge.js | handoff file to and from Audio Studio |
+| @BM-20 | whisper.js | speech to text (PC only), shared with Audio Studio |
+| @BM-21 | blocks.js | move, resize and reorder phrases and words |
+
+| Anchor | File in `studio-src/` | Contents |
+| --- | --- | --- |
+| @AS-01 | dsp.js | effects, noise reduction, mixer |
+| @AS-02 | formats.js | WAV, AIFF, FLAC, MP3, ZIP writers |
+| @AS-03 | model.js | project model, history, edit operations |
+| @AS-04 | io.js | decoding, converter, project file, autosave |
+| @AS-05 | timeline.js | drawing and gestures |
+| @AS-06 | ui.js | transport, recording, actions, panels |
+| @AS-07 | tools.js | merge, track ZIP, ducking, centre/side split, batch, loops, noise profiles |
+| @AS-08 | voicelab.js | voice test window, text to speech |
+| @AS-09 | spectro.js | spectrogram |
+
+Head Studio has no anchors: `matte.js` (matte and background key maths) and `app.js`. Line numbers are in `API_REFERENCE.md`.

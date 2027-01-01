@@ -35,6 +35,9 @@ def build(ic):
         + '<div class="row2">' + num("stopLo", "Stop left (-1 to 0)", -1, "0.05", -1, 0) + num("stopHi", "Stop right (0 to 1)", 1, "0.05", 0, 1) + "</div>"
         + '<div class="row2">' + btn("autoGrid", "Auto grid", "", "scan") + btn("resetGrid", "Equal thirds", "", "grid-3x3") + "</div>"
         + '<canvas class="sheetCv" id="sheetCv" width="300" height="300"></canvas>'
+        + chk("keyOn", "Remove sheet background (for sheets without transparency)")
+        + '<div class="row2">' + fld("Background colour", '<input type="color" id="keyColour" value="#ffffff" class="input">') + rng("keyTol", "Tolerance", 24, 0, 128, 1, "valKeyTol") + "</div>"
+        + btn("keyPick", "Use the corner colour", "", "pipette")
         + '<p class="note">Drag the yellow lines to adjust. Choose the 9-crop tool to set each cell\'s centre crosshair.</p>'
         + '<div class="row2">' + btn("toolLines", "Grid lines", "", "move") + btn("toolCrop", "9-crop tool", "", "crosshair") + "</div>"
         + '<canvas class="cropCv" id="cropCv" width="300" height="300"></canvas>'
@@ -80,6 +83,14 @@ def build(ic):
         + '<div class="row2">' + fld("Tint colour", '<input type="color" id="finTint" value="#ffaa55" class="input">')
         + rng("finTintAmt", "Tint strength", 0, 0, 0.6, 0.02, "valFinTintAmt") + "</div>"
         + btn("btnFinReset", "Reset character look", "", "rotate-ccw") + "</div>"
+        + '<div class="block"><h3>Matte (white on black)</h3>'
+        + '<p class="note">A matte is white where your heads are and black elsewhere, for cutting out backgrounds in VFX tools.</p>'
+        + sel("expPass", [("colour", "Colour only"), ("matte", "Matte only"), ("both", "Colour and matte")], "Export")
+        + rng("matChoke", "Choke", 0, -20, 20, 1, "valChoke")
+        + rng("matFeather", "Feather", 0, 0, 20, 1, "valFeather")
+        + chk("matHard", "Hard edge (pure black and white before choke)")
+        + '<div id="matLevelRow" hidden>' + rng("matLevel", "Hard edge cut-off", 128, 1, 254, 1, "valLevel") + "</div>"
+        + chk("matInvert", "Invert (black heads on white)") + chk("matPreview", "Show the matte on the stage") + "</div>"
         + '<div class="block"><h3>Export settings</h3>'
         + sel("expScope", [("selected", "Selected character"), ("all", "All characters (composited)")], "Characters")
         + sel("expBgMode", [("transparent", "Transparent (alpha)"), ("solid", "Solid colour")], "Background")
@@ -105,11 +116,27 @@ def build(ic):
         + "</div>"
         + '<p class="note">PNG sequences are zipped offline in your browser with no quality loss. Video (.webm) renders in real time — keep this tab open.</p></div>', True)
 
+    AUTHOR_ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMjQiIGZpbGw9IiNkOGRlZWEiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMDhjMi0yMiAyMC0zNiA0Mi0zNnM0MCAxNCA0MiAzNiIgZmlsbD0iI2Q4ZGVlYSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjwvc3ZnPg=="
+    about = sec("about",
+        '<div class="block"><h3>Developer</h3>'
+        f'<div class="about-card"><div class="author-avatar-wrap"><img class="author-avatar" id="authorAvatar" alt="Victory Ukpong" src="{AUTHOR_ICON}"></div>'
+        '<h3 class="author-name">Victory Ukpong</h3>'
+        '<p class="author-bio" id="authorBio">“A local-first 2D head-turn studio for sheet slicing, pose keyframes, mouth rigs, blinks, matte masks, and frame sequence export.”</p></div></div>'
+        + '<div class="block"><h3>Licences</h3>'
+        '<div class="license-block" aria-describedby="licenseTooltip">'
+        '<div class="license-links" id="licenseLinks">'
+        + "".join(f'<a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">{k}</a>' for k in ("ISC", "MIT", "OFL"))
+        + '</div>'
+        '<div class="license-tooltip" id="licenseTooltip" role="tooltip">All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.</div>'
+        '</div></div>', True)
+
     return f'''<div class="hs" id="app">
 <header class="topbar">
   <span class="brand"><span class="brand-mark">{ic("smile")}</span><span>Head Studio</span></span>
   <input class="project-name" id="projName" value="Untitled head" aria-label="Project name">
   <span class="spacer"></span>
+  <div class="ads-ctrl" id="adsCtrl"><label class="ads-switch" title="Show or hide ads"><input type="checkbox" id="adsToggle"><span>Ads</span></label><input type="url" class="ads-url" id="adsUrlInput" placeholder="Ad URL..." aria-label="Ad URL"></div>
+  {btn("btnNew", "New", "", "file-plus")}
   {btn("btnOpen", "Open", "", "folder-open")}
   {btn("btnSave", "Save project", "btn-primary", "save")}
 </header>
@@ -119,8 +146,9 @@ def build(ic):
   <div class="hint" id="hint">Add a character, then load a head sheet from the Heads tab.</div>
 </div>
 <aside class="panel">
-  <nav class="tabs" id="tabs">{tab("chars", "Heads", "users")}{tab("mouth", "Mouth", "smile")}{tab("warp", "Warp", "wand-2")}{tab("blink", "Blink", "eye")}{tab("lips", "Lips", "file-up")}{tab("export", "Export", "download")}</nav>
-  <div class="pbody">{chars}{mouth}{warp}{blink}{lips}{exp}</div>
+  {btn("panelClose", "Close panel", "panel-close", "x")}
+  <nav class="tabs" id="tabs">{tab("chars", "Heads", "users")}{tab("mouth", "Mouth", "smile")}{tab("warp", "Warp", "wand-2")}{tab("blink", "Blink", "eye")}{tab("lips", "Lips", "file-up")}{tab("export", "Export", "download")}{tab("about", "About", "info")}</nav>
+  <div class="pbody">{chars}{mouth}{warp}{blink}{lips}{exp}{about}</div>
 </aside>
 <div class="tl">
   <div class="transport">
@@ -133,8 +161,9 @@ def build(ic):
     {chk("loopOn", "Loop", True)}
     {btn("btnPanel", "Panel", "", "panel-right")}
   </div>
-  <div class="tl-scroll" id="tlScroll"><canvas id="tl"></canvas></div>
+  <div class="tl-scroll" id="tlScroll"><div class="tl-space" id="tlSpace"><canvas id="tl"></canvas></div></div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<aside class="ad-panel" id="adPanel" aria-label="Sponsored panel" aria-hidden="true"><div class="ad-panel-head"><span>Sponsored</span></div><iframe class="ad-frame" id="adFrame" title="Advertisement" sandbox="allow-scripts allow-same-origin" loading="lazy" tabindex="-1"></iframe></aside>
 <input type="file" id="filePick" hidden>
 </div>'''

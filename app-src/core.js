@@ -1,5 +1,5 @@
   // @BM-01: STATE, CONSTANTS, MASTER VISEME MODEL & HISTORY
-  const APP_VERSION = "3.3";
+  const APP_VERSION = "3.5";
   const MASTER_VISEMES = Object.freeze([
     { id: 0, code: "rest", moho: "rest", rhubarb: "X", color: "#4a5364", pattern: "dots",    open: 0.00, round: 0.15, wide: 0.35, phones: "Silence, pauses" },
     { id: 1, code: "AI",   moho: "AI",   rhubarb: "D", color: "#e87846", pattern: "diag",    open: 1.00, round: 0.20, wide: 0.72, phones: "AA AE AH, first half of AY and AW" },
@@ -85,7 +85,7 @@
   const quantizeIntensity = (v) => clamp(Math.round(v * 5) / 5, 0.2, 2.0);
   const formatUnit = (sec) => STATE.timeDisplayUnit === "f" ? `f${Math.round(Math.max(0, sec) * STATE.fps)}` : `${Math.max(0, sec).toFixed(2)}s`;
   const formatTime = (sec) => {
-    const s = Math.max(0, sec), m = Math.floor(s / 60);
+    const s = Math.round(Math.max(0, sec) * 100) / 100, m = Math.floor(s / 60);
     const clock = `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(2).padStart(5, "0")}`;
     const frame = `F${String(Math.floor(s * STATE.fps)).padStart(3, "0")}`;
     return STATE.timeDisplayUnit === "f" ? `${frame} · ${clock}` : `${clock} · ${frame}`;
@@ -113,7 +113,12 @@
       customAssets: null, visemes: []
     };
   }
+  /** Colours from opened files go into markup, so only real hex colours are accepted. */
+  const safeColor = (v, fallback) => (/^#[0-9a-f]{3,8}$/i.test(String(v)) ? String(v) : fallback);
   function ensureCharacterShape(c, idx) {
+    c.skin = safeColor(c.skin, "#e8be9e");
+    c.hair = safeColor(c.hair, "#2f241f");
+    c.shirt = safeColor(c.shirt, "#34526b");
     if (!c.voice) c.voice = { preset: c.assetKey === "maya" ? "eve" : "adam", rate: 1, pitch: 0, formant: 1 };
     if (!c.assetKey) c.assetKey = idx % 2 ? "maya" : "alex";
     if (!c.blinkInterval) c.blinkInterval = c.blinkSec || 3.4;

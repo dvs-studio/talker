@@ -207,6 +207,37 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
   .toasts { top: auto; bottom: 66px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* About tab, Author card, Licences & online-only Ads */
+.about-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px 14px; border-radius: var(--radius); background: var(--bg-elevated); border: 1px solid var(--border); }
+.author-avatar-wrap { width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; border: none; background: transparent; overflow: visible; flex: none; }
+.author-avatar { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; display: block; border: none; outline: none; background: transparent; filter: drop-shadow(0 0 14px rgba(255, 165, 61, 0.34)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)); }
+.author-name { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.author-bio { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); white-space: pre-wrap; max-width: 100%; overflow-wrap: anywhere; }
+.license-block { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.license-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.license-link { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-app); color: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.license-link:hover, .license-link:focus-visible { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); outline: none; }
+.license-tooltip { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 20; padding: 8px 10px; border-radius: var(--radius-sm); background: #0c0e13; border: 1px solid var(--border-strong); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); color: var(--text); font-size: 11.5px; line-height: 1.45; text-align: left; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
+.license-block:hover .license-tooltip, .license-block:focus-within .license-tooltip { opacity: 1; transform: translateY(0); }
+
+.ads-ctrl { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-elevated); flex: none; }
+.ads-ctrl[hidden] { display: none !important; }
+.ads-switch { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap; user-select: none; }
+.ads-switch input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; margin: 0; }
+.ads-url { width: 126px; min-height: 26px; height: 26px; padding: 0 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-app); color: var(--text); font-size: 11px; }
+.ads-url:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+.ad-panel { position: fixed; right: 16px; bottom: 16px; z-index: 95; width: min(300px, calc(100vw - 32px)); padding: 8px; border-radius: var(--radius); background: rgba(18, 21, 28, 0.94); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; gap: 6px; pointer-events: none !important; transform: translateX(calc(100% + 28px)); opacity: 0; transition: transform .35s cubic-bezier(.22,.61,.36,1), opacity .28s ease; }
+.ad-panel.open { transform: translateX(0); opacity: 1; }
+.ad-panel[hidden] { display: none !important; }
+.ad-panel * { pointer-events: none !important; }
+.ad-panel-head { display: flex; align-items: center; justify-content: space-between; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.ad-frame { width: 100%; height: 120px; border: 0; border-radius: 6px; background: #0c0e13; display: block; }
+@media (max-width: 760px) {
+  .ads-url { width: 84px; }
+  .ad-panel { bottom: 68px; right: 10px; }
+}
+
 /* Head Studio layout (phase two: icons, export, per-character finishing). Colours come from shared styles.css tokens. */
 .hs { display: grid; height: 100dvh; grid-template-columns: minmax(0,1fr) 356px; grid-template-rows: 52px minmax(0,1fr) 214px; grid-template-areas: "top top" "stage panel" "tl tl"; }
 .hs .topbar { grid-area: top; }
@@ -219,6 +250,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: 0; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .tabs button svg.ic { width: 15px; height: 15px; flex: none; }
 .tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+.tabs button[data-panel="about"] { grid-column: 1 / -1; min-height: 36px; border: 1px solid var(--border); }
 .tabs button[disabled] { opacity: .45; cursor: not-allowed; }
 .pbody { flex: 1; overflow: auto; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .pbody > section[hidden] { display: none; }
@@ -242,7 +274,11 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 .transport select { width: auto; min-width: 72px; flex: 0 0 auto; min-height: 38px; }
 .transport .timecode { font-family: var(--mono, monospace); min-width: 76px; font-size: 12.5px; }
 .tl-scroll { flex: 1; overflow: auto; position: relative; min-height: 0; }
-#tl { display: block; height: 150px; touch-action: none; }
+#tl { display: block; height: 150px; touch-action: none; position: sticky; left: 0; }
+.tl-space { height: 150px; min-width: 100%; }
+.hs .panel-close { display: none; }
+.hs #matLevelRow[hidden] { display: none; }
+.hs .block > .check { min-height: 32px; }
 .bg-row { display: flex; flex-direction: column; gap: 6px; }
 .bg-row[hidden] { display: none; }
 .swatches { display: flex; align-items: center; gap: 8px; }
@@ -254,18 +290,25 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 .exp-prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width .12s linear; }
 .exp-prog-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-muted); }
 .exp-prog-row .btn { min-height: 34px; padding: 3px 9px; }
-.toasts { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; gap: 6px; z-index: 90; width: min(420px, calc(100vw - 24px)); }
+.toasts { position: fixed; top: auto; right: auto; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; gap: 6px; z-index: 90; width: min(420px, calc(100vw - 24px)); }
 .toast { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .toast.error { border-color: #ff6b6b; } .toast.success { border-color: var(--accent); }
 @media (max-width: 899px) {
   .hs { grid-template-columns: minmax(0,1fr); grid-template-rows: 52px minmax(0,1fr) 216px; grid-template-areas: "top" "stage" "tl"; }
+  .hs .project-name { width: 130px; }
   .hs .panel { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: min(68dvh, 600px); border-left: 0; border-top: 1px solid var(--border-strong); border-radius: 14px 14px 0 0; box-shadow: 0 -20px 50px rgba(0,0,0,.55); display: none; }
   .hs.panel-open .panel { display: flex; }
+  .hs .panel-close { display: flex; margin: 6px 6px 0; flex: none; }
+  .hs .topbar .btn span { display: none; }
+  .transport { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .transport > * { flex: none; }
+  #btnPanel { order: -1; }
   .hs .btn, .tabs button, .transport .btn { min-height: 44px; }
   #ball { width: 112px; height: 112px; }
   .hs .topbar .brand span:not(.brand-mark) { display: none; }
 }
 </style>
+<style id="standalone-no-ads">#adsCtrl,#adPanel,.ads-ctrl,.ad-panel{display:none!important;visibility:hidden!important;pointer-events:none!important;}</style>
 </head>
 <body>
 <div class="hs" id="app">
@@ -273,6 +316,8 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
   <span class="brand"><span class="brand-mark"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 10V9" /><path d="M16.472 15a6 6 0 0 1-8.943 0" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></svg></span><span>Head Studio</span></span>
   <input class="project-name" id="projName" value="Untitled head" aria-label="Project name">
   <span class="spacer"></span>
+  <div class="ads-ctrl" id="adsCtrl" hidden><label class="ads-switch" title="Show or hide ads"><input type="checkbox" id="adsToggle"><span>Ads</span></label><input type="url" class="ads-url" id="adsUrlInput" placeholder="Ad URL..." aria-label="Ad URL"></div>
+  <button type="button" class="btn " id="btnNew" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M9 15h6" /><path d="M12 18v-6" /></svg><span>New</span></button>
   <button type="button" class="btn " id="btnOpen" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg><span>Open</span></button>
   <button type="button" class="btn btn-primary" id="btnSave" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg><span>Save project</span></button>
 </header>
@@ -282,8 +327,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
   <div class="hint" id="hint">Add a character, then load a head sheet from the Heads tab.</div>
 </div>
 <aside class="panel">
-  <nav class="tabs" id="tabs"><button type="button" data-panel="chars" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><span>Heads</span></button><button type="button" data-panel="mouth" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 10V9" /><path d="M16.472 15a6 6 0 0 1-8.943 0" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></svg><span>Mouth</span></button><button type="button" data-panel="warp" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg><span>Warp</span></button><button type="button" data-panel="blink" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg><span>Blink</span></button><button type="button" data-panel="lips" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Lips</span></button><button type="button" data-panel="export" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Export</span></button></nav>
-  <div class="pbody"><section data-sec="chars" hidden><div class="block"><h3>Characters</h3><div class="row2"><button type="button" class="btn btn-primary" id="addChar" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg><span>Add character</span></button><button type="button" class="btn " id="delChar" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Remove</span></button></div><div class="field"><label>Name</label><input class="input" id="charName" placeholder="e.g. Alex"></div><div class="list" id="charList"></div></div><div class="block"><h3>Heads</h3><div class="field"><label>Type</label><select class="select" id="headType"><option value="grid9">9-DOF cross sheet (3x3)</option><option value="static">Static head (no keys)</option><option value="strip-h">Horizontal strip (360 side)</option><option value="strip-v">Vertical strip (up and down)</option></select></div><div class="row2"><button type="button" class="btn btn-primary" id="addHead" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /><path d="M12 8v8" /></svg><span>Add head</span></button><button type="button" class="btn " id="delHead" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Remove head</span></button></div><div class="list" id="headList"></div></div><div class="block"><h3>Sheet</h3><div class="row2"><button type="button" class="btn " id="loadSheet" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Front sheet</span></button><button type="button" class="btn " id="loadBack" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 12H8" /><path d="M16 12h-2" /><path d="M22 12h-2" /><path d="M4 12H2" /><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" /><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" /></svg><span>Back sheet</span></button></div><p class="note" id="sheetNote">A cross sheet is 3 columns by 3 rows. Name the file for its pose if you like; the app does not read names.</p><div class="row2"><div class="field"><label>Frames in strip</label><input class="input" type="number" id="stripCount" value="5" step="1" min="3" max="15"></div><div class="field"><label>Front frame (index)</label><input class="input" type="number" id="stripCentre" value="2" step="1" min="0" max="14"></div></div><div class="row2"><div class="field"><label>Stop left (-1 to 0)</label><input class="input" type="number" id="stopLo" value="-1" step="0.05" min="-1" max="0"></div><div class="field"><label>Stop right (0 to 1)</label><input class="input" type="number" id="stopHi" value="1" step="0.05" min="0" max="1"></div></div><div class="row2"><button type="button" class="btn " id="autoGrid" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg><span>Auto grid</span></button><button type="button" class="btn " id="resetGrid" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg><span>Equal thirds</span></button></div><canvas class="sheetCv" id="sheetCv" width="300" height="300"></canvas><p class="note">Drag the yellow lines to adjust. Choose the 9-crop tool to set each cell's centre crosshair.</p><div class="row2"><button type="button" class="btn " id="toolLines" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2v20" /><path d="m15 19-3 3-3-3" /><path d="m19 9 3 3-3 3" /><path d="M2 12h20" /><path d="m5 9-3 3 3 3" /><path d="m9 5 3-3 3 3" /></svg><span>Grid lines</span></button><button type="button" class="btn " id="toolCrop" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></svg><span>9-crop tool</span></button></div><canvas class="cropCv" id="cropCv" width="300" height="300"></canvas><p class="note" id="cropNote"></p></div></section><section data-sec="mouth" hidden><div class="block"><h3>Mouth</h3><div class="field"><label>Source</label><select class="select" id="mouthMode"><option value="svg">Built-in SVG library</option><option value="png">Floating PNG set</option></select></div><button type="button" class="btn " id="loadMouth" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Load PNG set (AI, E, O, ...)</span></button><p class="note" id="mouthNote"></p><div class="row2"><div class="field"><label>Offset X (head widths)</label><input class="input" type="number" id="mouthX" value="0" step="0.01"></div><div class="field"><label>Offset Y (head heights)</label><input class="input" type="number" id="mouthY" value="0" step="0.01"></div></div><div class="row2"><div class="field"><label>Size</label><input class="input" type="number" id="mouthScale" value="1" step="0.05" min="0.1" max="4"></div><div class="field"><label>Follows head (0 to 1)</label><input class="input" type="number" id="mouthMove" value="0.15" step="0.01" min="0" max="1"></div></div><label class="check"><input type="checkbox" id="lipAlone"> <span>Lip-alone layer: anchor mouth to the crop crosshair</span></label></div><div class="block"><h3>Back head</h3><div class="field"><label>Mouth on back</label><select class="select" id="backMode"><option value="hide">Hide mouth on back</option><option value="swap">Show back mouth at its own offset</option></select></div><div class="row2"><div class="field"><label>Back X</label><input class="input" type="number" id="backX" value="0" step="0.01"></div><div class="field"><label>Back Y</label><input class="input" type="number" id="backY" value="0" step="0.01"></div></div></div></section><section data-sec="warp" hidden><div class="block"><h3>Virtual warp (per mouth shape)</h3><p class="note">Moves the mouth's four corners, stored per shape. Image layers under it stay untouched.</p><div class="field"><label>Shape</label><select class="select" id="warpShape"><option value="rest">rest</option><option value="AI">AI</option><option value="E">E</option><option value="O">O</option><option value="U">U</option><option value="WQ">WQ</option><option value="FV">FV</option><option value="L">L</option><option value="MBP">MBP</option><option value="etc">etc</option></select></div><div class="row2"><div class="field"><label>Top left X</label><input class="input" type="number" id="wTLx" value="0" step="0.01"></div><div class="field"><label>Top left Y</label><input class="input" type="number" id="wTLy" value="0" step="0.01"></div><div class="field"><label>Top right X</label><input class="input" type="number" id="wTRx" value="0" step="0.01"></div><div class="field"><label>Top right Y</label><input class="input" type="number" id="wTRy" value="0" step="0.01"></div><div class="field"><label>Bottom left X</label><input class="input" type="number" id="wBLx" value="0" step="0.01"></div><div class="field"><label>Bottom left Y</label><input class="input" type="number" id="wBLy" value="0" step="0.01"></div><div class="field"><label>Bottom right X</label><input class="input" type="number" id="wBRx" value="0" step="0.01"></div><div class="field"><label>Bottom right Y</label><input class="input" type="number" id="wBRy" value="0" step="0.01"></div></div><label class="check"><input type="checkbox" id="wSym" checked> <span>Symmetric: mirror the left-right change</span></label></div></section><section data-sec="blink" hidden><div class="block"><h3>Eye blinker</h3><p class="note">Set the eye box on the sheet cell (0 to 1 of the cell). Blinks squash that box to a line.</p><div class="row2"><div class="field"><label>Box X</label><input class="input" type="number" id="eyeX" value="0.6" step="0.01"></div><div class="field"><label>Box Y</label><input class="input" type="number" id="eyeY" value="0.35" step="0.01"></div><div class="field"><label>Box width</label><input class="input" type="number" id="eyeW" value="0.12" step="0.01"></div><div class="field"><label>Box height</label><input class="input" type="number" id="eyeH" value="0.1" step="0.01"></div></div><div class="row2"><div class="field"><label>Mirror anchor X</label><input class="input" type="number" id="eyeAx" value="0.5" step="0.01"></div><label class="check"><input type="checkbox" id="eyeMirror" checked> <span>Mirror the eye</span></label></div><div class="row2"><div class="field"><label>Skin colour</label><input type="color" id="eyeSkin" value="#e8b899" class="input"></div><div class="field"><label>Blink length (frames)</label><input class="input" type="number" id="blinkLen" value="4" step="1" min="2" max="30"></div></div><div class="row2"><button type="button" class="btn btn-primary" id="addBlink" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg><span>Blink at playhead</span></button><button type="button" class="btn " id="clearBlinks" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Clear blinks</span></button></div></div></section><section data-sec="lips" hidden><div class="block"><h3>Lip sync import</h3><p class="note">Moho (.dat), Papagayo (.dat, MOHO) or Rhubarb (.tsv/.txt). The file loads into the selected character.</p><div class="row2"><button type="button" class="btn btn-primary" id="loadLips" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Import lip file</span></button><button type="button" class="btn " id="clearLips" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Clear lips</span></button></div><p class="note" id="lipNote"></p></div><div class="block"><h3>Onion skin and tests</h3><label class="check"><input type="checkbox" id="onion"> <span>Onion skin (previous and next key)</span></label><div class="row2"><button type="button" class="btn " id="nodNo" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 12H8" /><path d="M16 12h-2" /><path d="M22 12h-2" /><path d="M4 12H2" /><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" /><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" /></svg><span>Test: no</span></button><button type="button" class="btn " id="nodYes" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><span>Test: yes</span></button></div></div></section><section data-sec="export" hidden><div class="block"><h3>Finishing look (per character)</h3><p class="note" id="finCharNote">Adjusts brightness, contrast, saturation and optional colour tint on stage and export.</p><div class="field"><label for="finBright"><span>Brightness</span><span class="mono" id="valFinBright">1</span></label><input type="range" id="finBright" min="0.4" max="1.8" step="0.05" value="1"></div><div class="field"><label for="finContrast"><span>Contrast</span><span class="mono" id="valFinContrast">1</span></label><input type="range" id="finContrast" min="0.4" max="1.8" step="0.05" value="1"></div><div class="field"><label for="finSat"><span>Saturation</span><span class="mono" id="valFinSat">1</span></label><input type="range" id="finSat" min="0" max="2" step="0.05" value="1"></div><div class="row2"><div class="field"><label>Tint colour</label><input type="color" id="finTint" value="#ffaa55" class="input"></div><div class="field"><label for="finTintAmt"><span>Tint strength</span><span class="mono" id="valFinTintAmt">0</span></label><input type="range" id="finTintAmt" min="0" max="0.6" step="0.02" value="0"></div></div><button type="button" class="btn " id="btnFinReset" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg><span>Reset character look</span></button></div><div class="block"><h3>Export settings</h3><div class="field"><label>Characters</label><select class="select" id="expScope"><option value="selected">Selected character</option><option value="all">All characters (composited)</option></select></div><div class="field"><label>Background</label><select class="select" id="expBgMode"><option value="transparent">Transparent (alpha)</option><option value="solid">Solid colour</option></select></div><div class="bg-row" id="expBgColorWrap"><div class="field"><label>Background colour</label><input type="color" id="expBgColor" value="#00b140" class="input"></div><div class="swatches" role="group" aria-label="Quick background colours"><button type="button" class="swatch" data-bg="#00b140" title="Green screen" style="background:#00b140"></button><button type="button" class="swatch" data-bg="#0052cc" title="Blue screen" style="background:#0052cc"></button><button type="button" class="swatch" data-bg="#12151c" title="Dark studio" style="background:#12151c"></button><button type="button" class="swatch" data-bg="#ffffff" title="White" style="background:#ffffff"></button></div></div><div class="field"><label>Resolution</label><select class="select" id="expRes"><option value="512x512">512 x 512 (Square)</option><option value="720x720">720 x 720 (Square HD)</option><option value="1024x1024">1024 x 1024 (Crisp)</option><option value="1280x720">1280 x 720 (HD)</option><option value="1920x1080">1920 x 1080 (Full HD)</option><option value="custom">Custom size</option></select></div><div class="row2" id="expCustomRes" hidden><div class="field"><label>Width (px)</label><input class="input" type="number" id="expW" value="720" step="1" min="64" max="4096"></div><div class="field"><label>Height (px)</label><input class="input" type="number" id="expH" value="720" step="1" min="64" max="4096"></div></div><div class="row2"><div class="field"><label>Start frame</label><input class="input" type="number" id="expStart" value="0" step="1" min="0"></div><div class="field"><label>End frame</label><input class="input" type="number" id="expEnd" value="48" step="1" min="0"></div></div><div class="row2"><div class="field"><label>Filename prefix</label><input class="input" id="expPrefix" value="head"></div><div class="field"><label>Digits</label><input class="input" type="number" id="expPad" value="4" step="1" min="2" max="6"></div></div><button type="button" class="btn " id="expUseRange" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>Use full timeline range</span></button></div><div class="block"><h3>Render and download</h3><button type="button" class="btn btn-primary" id="exportBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></svg><span>Export PNG Sequence (.zip)</span></button><div class="row2"><button type="button" class="btn " id="exportFrameBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" /><path d="m14 19 3 3v-5.5" /><path d="m17 22 3-3" /><circle cx="9" cy="9" r="2" /></svg><span>Current PNG</span></button><button type="button" class="btn " id="exportWebmBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" /></svg><span>Video (.webm)</span></button></div><div class="exp-progress" id="expProgress" hidden><div class="exp-prog-bar"><div class="exp-prog-fill" id="expProgFill"></div></div><div class="exp-prog-row"><span id="expProgText">Preparing…</span><button type="button" class="btn btn-danger" id="btnExpCancel" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg><span>Cancel</span></button></div></div><p class="note">PNG sequences are zipped offline in your browser with no quality loss. Video (.webm) renders in real time — keep this tab open.</p></div></section></div>
+  <button type="button" class="btn panel-close" id="panelClose" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg><span>Close panel</span></button>
+  <nav class="tabs" id="tabs"><button type="button" data-panel="chars" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><span>Heads</span></button><button type="button" data-panel="mouth" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 10V9" /><path d="M16.472 15a6 6 0 0 1-8.943 0" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></svg><span>Mouth</span></button><button type="button" data-panel="warp" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg><span>Warp</span></button><button type="button" data-panel="blink" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg><span>Blink</span></button><button type="button" data-panel="lips" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Lips</span></button><button type="button" data-panel="export" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Export</span></button><button type="button" data-panel="about" aria-selected="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg><span>About</span></button></nav>
+  <div class="pbody"><section data-sec="chars" hidden><div class="block"><h3>Characters</h3><div class="row2"><button type="button" class="btn btn-primary" id="addChar" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg><span>Add character</span></button><button type="button" class="btn " id="delChar" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Remove</span></button></div><div class="field"><label>Name</label><input class="input" id="charName" placeholder="e.g. Alex"></div><div class="list" id="charList"></div></div><div class="block"><h3>Heads</h3><div class="field"><label>Type</label><select class="select" id="headType"><option value="grid9">9-DOF cross sheet (3x3)</option><option value="static">Static head (no keys)</option><option value="strip-h">Horizontal strip (360 side)</option><option value="strip-v">Vertical strip (up and down)</option></select></div><div class="row2"><button type="button" class="btn btn-primary" id="addHead" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /><path d="M12 8v8" /></svg><span>Add head</span></button><button type="button" class="btn " id="delHead" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Remove head</span></button></div><div class="list" id="headList"></div></div><div class="block"><h3>Sheet</h3><div class="row2"><button type="button" class="btn " id="loadSheet" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Front sheet</span></button><button type="button" class="btn " id="loadBack" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 12H8" /><path d="M16 12h-2" /><path d="M22 12h-2" /><path d="M4 12H2" /><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" /><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" /></svg><span>Back sheet</span></button></div><p class="note" id="sheetNote">A cross sheet is 3 columns by 3 rows. Name the file for its pose if you like; the app does not read names.</p><div class="row2"><div class="field"><label>Frames in strip</label><input class="input" type="number" id="stripCount" value="5" step="1" min="3" max="15"></div><div class="field"><label>Front frame (index)</label><input class="input" type="number" id="stripCentre" value="2" step="1" min="0" max="14"></div></div><div class="row2"><div class="field"><label>Stop left (-1 to 0)</label><input class="input" type="number" id="stopLo" value="-1" step="0.05" min="-1" max="0"></div><div class="field"><label>Stop right (0 to 1)</label><input class="input" type="number" id="stopHi" value="1" step="0.05" min="0" max="1"></div></div><div class="row2"><button type="button" class="btn " id="autoGrid" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg><span>Auto grid</span></button><button type="button" class="btn " id="resetGrid" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg><span>Equal thirds</span></button></div><canvas class="sheetCv" id="sheetCv" width="300" height="300"></canvas><label class="check"><input type="checkbox" id="keyOn"> <span>Remove sheet background (for sheets without transparency)</span></label><div class="row2"><div class="field"><label>Background colour</label><input type="color" id="keyColour" value="#ffffff" class="input"></div><div class="field"><label for="keyTol"><span>Tolerance</span><span class="mono" id="valKeyTol">24</span></label><input type="range" id="keyTol" min="0" max="128" step="1" value="24"></div></div><button type="button" class="btn " id="keyPick" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" /><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" /><path d="m2 22 .414-.414" /></svg><span>Use the corner colour</span></button><p class="note">Drag the yellow lines to adjust. Choose the 9-crop tool to set each cell's centre crosshair.</p><div class="row2"><button type="button" class="btn " id="toolLines" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2v20" /><path d="m15 19-3 3-3-3" /><path d="m19 9 3 3-3 3" /><path d="M2 12h20" /><path d="m5 9-3 3 3 3" /><path d="m9 5 3-3 3 3" /></svg><span>Grid lines</span></button><button type="button" class="btn " id="toolCrop" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></svg><span>9-crop tool</span></button></div><canvas class="cropCv" id="cropCv" width="300" height="300"></canvas><p class="note" id="cropNote"></p></div></section><section data-sec="mouth" hidden><div class="block"><h3>Mouth</h3><div class="field"><label>Source</label><select class="select" id="mouthMode"><option value="svg">Built-in SVG library</option><option value="png">Floating PNG set</option></select></div><button type="button" class="btn " id="loadMouth" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Load PNG set (AI, E, O, ...)</span></button><p class="note" id="mouthNote"></p><div class="row2"><div class="field"><label>Offset X (head widths)</label><input class="input" type="number" id="mouthX" value="0" step="0.01"></div><div class="field"><label>Offset Y (head heights)</label><input class="input" type="number" id="mouthY" value="0" step="0.01"></div></div><div class="row2"><div class="field"><label>Size</label><input class="input" type="number" id="mouthScale" value="1" step="0.05" min="0.1" max="4"></div><div class="field"><label>Follows head (0 to 1)</label><input class="input" type="number" id="mouthMove" value="0.15" step="0.01" min="0" max="1"></div></div><label class="check"><input type="checkbox" id="lipAlone"> <span>Lip-alone layer: anchor mouth to the crop crosshair</span></label></div><div class="block"><h3>Back head</h3><div class="field"><label>Mouth on back</label><select class="select" id="backMode"><option value="hide">Hide mouth on back</option><option value="swap">Show back mouth at its own offset</option></select></div><div class="row2"><div class="field"><label>Back X</label><input class="input" type="number" id="backX" value="0" step="0.01"></div><div class="field"><label>Back Y</label><input class="input" type="number" id="backY" value="0" step="0.01"></div></div></div></section><section data-sec="warp" hidden><div class="block"><h3>Virtual warp (per mouth shape)</h3><p class="note">Moves the mouth's four corners, stored per shape. Image layers under it stay untouched.</p><div class="field"><label>Shape</label><select class="select" id="warpShape"><option value="rest">rest</option><option value="AI">AI</option><option value="E">E</option><option value="O">O</option><option value="U">U</option><option value="WQ">WQ</option><option value="FV">FV</option><option value="L">L</option><option value="MBP">MBP</option><option value="etc">etc</option></select></div><div class="row2"><div class="field"><label>Top left X</label><input class="input" type="number" id="wTLx" value="0" step="0.01"></div><div class="field"><label>Top left Y</label><input class="input" type="number" id="wTLy" value="0" step="0.01"></div><div class="field"><label>Top right X</label><input class="input" type="number" id="wTRx" value="0" step="0.01"></div><div class="field"><label>Top right Y</label><input class="input" type="number" id="wTRy" value="0" step="0.01"></div><div class="field"><label>Bottom left X</label><input class="input" type="number" id="wBLx" value="0" step="0.01"></div><div class="field"><label>Bottom left Y</label><input class="input" type="number" id="wBLy" value="0" step="0.01"></div><div class="field"><label>Bottom right X</label><input class="input" type="number" id="wBRx" value="0" step="0.01"></div><div class="field"><label>Bottom right Y</label><input class="input" type="number" id="wBRy" value="0" step="0.01"></div></div><label class="check"><input type="checkbox" id="wSym" checked> <span>Symmetric: mirror the left-right change</span></label></div></section><section data-sec="blink" hidden><div class="block"><h3>Eye blinker</h3><p class="note">Set the eye box on the sheet cell (0 to 1 of the cell). Blinks squash that box to a line.</p><div class="row2"><div class="field"><label>Box X</label><input class="input" type="number" id="eyeX" value="0.6" step="0.01"></div><div class="field"><label>Box Y</label><input class="input" type="number" id="eyeY" value="0.35" step="0.01"></div><div class="field"><label>Box width</label><input class="input" type="number" id="eyeW" value="0.12" step="0.01"></div><div class="field"><label>Box height</label><input class="input" type="number" id="eyeH" value="0.1" step="0.01"></div></div><div class="row2"><div class="field"><label>Mirror anchor X</label><input class="input" type="number" id="eyeAx" value="0.5" step="0.01"></div><label class="check"><input type="checkbox" id="eyeMirror" checked> <span>Mirror the eye</span></label></div><div class="row2"><div class="field"><label>Skin colour</label><input type="color" id="eyeSkin" value="#e8b899" class="input"></div><div class="field"><label>Blink length (frames)</label><input class="input" type="number" id="blinkLen" value="4" step="1" min="2" max="30"></div></div><div class="row2"><button type="button" class="btn btn-primary" id="addBlink" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg><span>Blink at playhead</span></button><button type="button" class="btn " id="clearBlinks" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Clear blinks</span></button></div></div></section><section data-sec="lips" hidden><div class="block"><h3>Lip sync import</h3><p class="note">Moho (.dat), Papagayo (.dat, MOHO) or Rhubarb (.tsv/.txt). The file loads into the selected character.</p><div class="row2"><button type="button" class="btn btn-primary" id="loadLips" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span>Import lip file</span></button><button type="button" class="btn " id="clearLips" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>Clear lips</span></button></div><p class="note" id="lipNote"></p></div><div class="block"><h3>Onion skin and tests</h3><label class="check"><input type="checkbox" id="onion"> <span>Onion skin (previous and next key)</span></label><div class="row2"><button type="button" class="btn " id="nodNo" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 12H8" /><path d="M16 12h-2" /><path d="M22 12h-2" /><path d="M4 12H2" /><path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" /><path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" /></svg><span>Test: no</span></button><button type="button" class="btn " id="nodYes" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><span>Test: yes</span></button></div></div></section><section data-sec="export" hidden><div class="block"><h3>Finishing look (per character)</h3><p class="note" id="finCharNote">Adjusts brightness, contrast, saturation and optional colour tint on stage and export.</p><div class="field"><label for="finBright"><span>Brightness</span><span class="mono" id="valFinBright">1</span></label><input type="range" id="finBright" min="0.4" max="1.8" step="0.05" value="1"></div><div class="field"><label for="finContrast"><span>Contrast</span><span class="mono" id="valFinContrast">1</span></label><input type="range" id="finContrast" min="0.4" max="1.8" step="0.05" value="1"></div><div class="field"><label for="finSat"><span>Saturation</span><span class="mono" id="valFinSat">1</span></label><input type="range" id="finSat" min="0" max="2" step="0.05" value="1"></div><div class="row2"><div class="field"><label>Tint colour</label><input type="color" id="finTint" value="#ffaa55" class="input"></div><div class="field"><label for="finTintAmt"><span>Tint strength</span><span class="mono" id="valFinTintAmt">0</span></label><input type="range" id="finTintAmt" min="0" max="0.6" step="0.02" value="0"></div></div><button type="button" class="btn " id="btnFinReset" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg><span>Reset character look</span></button></div><div class="block"><h3>Matte (white on black)</h3><p class="note">A matte is white where your heads are and black elsewhere, for cutting out backgrounds in VFX tools.</p><div class="field"><label>Export</label><select class="select" id="expPass"><option value="colour">Colour only</option><option value="matte">Matte only</option><option value="both">Colour and matte</option></select></div><div class="field"><label for="matChoke"><span>Choke</span><span class="mono" id="valChoke">0</span></label><input type="range" id="matChoke" min="-20" max="20" step="1" value="0"></div><div class="field"><label for="matFeather"><span>Feather</span><span class="mono" id="valFeather">0</span></label><input type="range" id="matFeather" min="0" max="20" step="1" value="0"></div><label class="check"><input type="checkbox" id="matHard"> <span>Hard edge (pure black and white before choke)</span></label><div id="matLevelRow" hidden><div class="field"><label for="matLevel"><span>Hard edge cut-off</span><span class="mono" id="valLevel">128</span></label><input type="range" id="matLevel" min="1" max="254" step="1" value="128"></div></div><label class="check"><input type="checkbox" id="matInvert"> <span>Invert (black heads on white)</span></label><label class="check"><input type="checkbox" id="matPreview"> <span>Show the matte on the stage</span></label></div><div class="block"><h3>Export settings</h3><div class="field"><label>Characters</label><select class="select" id="expScope"><option value="selected">Selected character</option><option value="all">All characters (composited)</option></select></div><div class="field"><label>Background</label><select class="select" id="expBgMode"><option value="transparent">Transparent (alpha)</option><option value="solid">Solid colour</option></select></div><div class="bg-row" id="expBgColorWrap"><div class="field"><label>Background colour</label><input type="color" id="expBgColor" value="#00b140" class="input"></div><div class="swatches" role="group" aria-label="Quick background colours"><button type="button" class="swatch" data-bg="#00b140" title="Green screen" style="background:#00b140"></button><button type="button" class="swatch" data-bg="#0052cc" title="Blue screen" style="background:#0052cc"></button><button type="button" class="swatch" data-bg="#12151c" title="Dark studio" style="background:#12151c"></button><button type="button" class="swatch" data-bg="#ffffff" title="White" style="background:#ffffff"></button></div></div><div class="field"><label>Resolution</label><select class="select" id="expRes"><option value="512x512">512 x 512 (Square)</option><option value="720x720">720 x 720 (Square HD)</option><option value="1024x1024">1024 x 1024 (Crisp)</option><option value="1280x720">1280 x 720 (HD)</option><option value="1920x1080">1920 x 1080 (Full HD)</option><option value="custom">Custom size</option></select></div><div class="row2" id="expCustomRes" hidden><div class="field"><label>Width (px)</label><input class="input" type="number" id="expW" value="720" step="1" min="64" max="4096"></div><div class="field"><label>Height (px)</label><input class="input" type="number" id="expH" value="720" step="1" min="64" max="4096"></div></div><div class="row2"><div class="field"><label>Start frame</label><input class="input" type="number" id="expStart" value="0" step="1" min="0"></div><div class="field"><label>End frame</label><input class="input" type="number" id="expEnd" value="48" step="1" min="0"></div></div><div class="row2"><div class="field"><label>Filename prefix</label><input class="input" id="expPrefix" value="head"></div><div class="field"><label>Digits</label><input class="input" type="number" id="expPad" value="4" step="1" min="2" max="6"></div></div><button type="button" class="btn " id="expUseRange" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>Use full timeline range</span></button></div><div class="block"><h3>Render and download</h3><button type="button" class="btn btn-primary" id="exportBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></svg><span>Export PNG Sequence (.zip)</span></button><div class="row2"><button type="button" class="btn " id="exportFrameBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" /><path d="m14 19 3 3v-5.5" /><path d="m17 22 3-3" /><circle cx="9" cy="9" r="2" /></svg><span>Current PNG</span></button><button type="button" class="btn " id="exportWebmBtn" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" /></svg><span>Video (.webm)</span></button></div><div class="exp-progress" id="expProgress" hidden><div class="exp-prog-bar"><div class="exp-prog-fill" id="expProgFill"></div></div><div class="exp-prog-row"><span id="expProgText">Preparing…</span><button type="button" class="btn btn-danger" id="btnExpCancel" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg><span>Cancel</span></button></div></div><p class="note">PNG sequences are zipped offline in your browser with no quality loss. Video (.webm) renders in real time — keep this tab open.</p></div></section><section data-sec="about" hidden><div class="block"><h3>Developer</h3><div class="about-card"><div class="author-avatar-wrap"><img class="author-avatar" id="authorAvatar" alt="Victory Ukpong" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMjQiIGZpbGw9IiNkOGRlZWEiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMDhjMi0yMiAyMC0zNiA0Mi0zNnM0MCAxNCA0MiAzNiIgZmlsbD0iI2Q4ZGVlYSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjwvc3ZnPg=="></div><h3 class="author-name">Victory Ukpong</h3><p class="author-bio" id="authorBio">“A local-first 2D head-turn studio for sheet slicing, pose keyframes, mouth rigs, blinks, matte masks, and frame sequence export.”</p></div></div><div class="block"><h3>Licences</h3><div class="license-block" aria-describedby="licenseTooltip"><div class="license-links" id="licenseLinks"><a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">ISC</a><a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">MIT</a><a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">OFL</a></div><div class="license-tooltip" id="licenseTooltip" role="tooltip">All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.</div></div></div></section></div>
 </aside>
 <div class="tl">
   <div class="transport">
@@ -296,14 +342,96 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
     <label class="check"><input type="checkbox" id="loopOn" checked> <span>Loop</span></label>
     <button type="button" class="btn " id="btnPanel" ><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M15 3v18" /></svg><span>Panel</span></button>
   </div>
-  <div class="tl-scroll" id="tlScroll"><canvas id="tl"></canvas></div>
+  <div class="tl-scroll" id="tlScroll"><div class="tl-space" id="tlSpace"><canvas id="tl"></canvas></div></div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<aside class="ad-panel" id="adPanel" aria-label="Sponsored panel" aria-hidden="true" hidden><div class="ad-panel-head"><span>Sponsored</span></div><iframe class="ad-frame" id="adFrame" title="Advertisement" sandbox="allow-scripts allow-same-origin" loading="lazy" tabindex="-1"></iframe></aside>
 <input type="file" id="filePick" hidden>
 </div>
 <script type="module">
+window.__STANDALONE_NO_ADS = true;
 const HEAD_ICONS = {"play": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>", "pause": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /></svg>"};
 const LIB_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\">\n  <!-- Lip Sync Studio: 2D mouth library v1 (Preston Blair shapes).\n       One <g id=\"shape-NAME\"> per shape. Each group is self-contained (its own clipPath), so an agent can copy one.\n       Teeth are masked to the mouth opening; the tongue is a separate, masked shape.\n       Colours are plain attributes: change them here, not in the app. Extend with new shape-* groups. -->\n  <g id=\"shape-rest\">\n    <path d=\"M34 60 Q100 68 166 60\" fill=\"none\" stroke=\"#b9525f\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  </g>\n  <g id=\"shape-AI\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"72\" ry=\"50\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-AI\"><ellipse cx=\"100\" cy=\"60\" rx=\"58\" ry=\"40\"/></clipPath>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"58\" ry=\"40\" fill=\"#4a1626\"/>\n    <rect x=\"40\" y=\"20\" width=\"120\" height=\"18\" rx=\"4\" fill=\"#f7f4ec\" clip-path=\"url(#clip-AI)\"/>\n    <ellipse cx=\"100\" cy=\"88\" rx=\"40\" ry=\"16\" fill=\"#e27b8c\" clip-path=\"url(#clip-AI)\"/>\n  </g>\n  <g id=\"shape-E\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"70\" ry=\"36\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-E\"><ellipse cx=\"100\" cy=\"60\" rx=\"56\" ry=\"26\"/></clipPath>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"56\" ry=\"26\" fill=\"#4a1626\"/>\n    <rect x=\"44\" y=\"34\" width=\"112\" height=\"12\" rx=\"3\" fill=\"#f7f4ec\" clip-path=\"url(#clip-E)\"/>\n    <ellipse cx=\"100\" cy=\"74\" rx=\"38\" ry=\"12\" fill=\"#e27b8c\" clip-path=\"url(#clip-E)\"/>\n  </g>\n  <g id=\"shape-O\">\n    <circle cx=\"100\" cy=\"60\" r=\"40\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-O\"><circle cx=\"100\" cy=\"60\" r=\"26\"/></clipPath>\n    <circle cx=\"100\" cy=\"60\" r=\"26\" fill=\"#4a1626\"/>\n    <ellipse cx=\"100\" cy=\"76\" rx=\"16\" ry=\"9\" fill=\"#e27b8c\" clip-path=\"url(#clip-O)\"/>\n  </g>\n  <g id=\"shape-U\">\n    <circle cx=\"100\" cy=\"60\" r=\"26\" fill=\"#b9525f\"/>\n    <circle cx=\"100\" cy=\"60\" r=\"14\" fill=\"#4a1626\"/>\n  </g>\n  <g id=\"shape-WQ\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"40\" ry=\"20\" fill=\"#b9525f\"/>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"26\" ry=\"10\" fill=\"#4a1626\"/>\n  </g>\n  <g id=\"shape-FV\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"66\" ry=\"22\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-FV\"><ellipse cx=\"100\" cy=\"60\" rx=\"56\" ry=\"8\"/></clipPath>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"56\" ry=\"8\" fill=\"#4a1626\"/>\n    <rect x=\"50\" y=\"48\" width=\"100\" height=\"10\" rx=\"3\" fill=\"#f7f4ec\" clip-path=\"url(#clip-FV)\"/>\n  </g>\n  <g id=\"shape-L\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"66\" ry=\"34\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-L\"><ellipse cx=\"100\" cy=\"60\" rx=\"52\" ry=\"22\"/></clipPath>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"52\" ry=\"22\" fill=\"#4a1626\"/>\n    <rect x=\"50\" y=\"36\" width=\"100\" height=\"8\" rx=\"3\" fill=\"#f7f4ec\" clip-path=\"url(#clip-L)\"/>\n    <ellipse cx=\"100\" cy=\"70\" rx=\"40\" ry=\"14\" fill=\"#e27b8c\" clip-path=\"url(#clip-L)\"/>\n  </g>\n  <g id=\"shape-MBP\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"62\" ry=\"9\" fill=\"#b9525f\"/>\n    <path d=\"M42 60 Q100 63 158 60\" fill=\"none\" stroke=\"#7d2c3b\" stroke-width=\"2\"/>\n  </g>\n  <g id=\"shape-etc\">\n    <ellipse cx=\"100\" cy=\"60\" rx=\"58\" ry=\"24\" fill=\"#b9525f\"/>\n    <clipPath id=\"clip-etc\"><ellipse cx=\"100\" cy=\"60\" rx=\"46\" ry=\"14\"/></clipPath>\n    <ellipse cx=\"100\" cy=\"60\" rx=\"46\" ry=\"14\" fill=\"#4a1626\"/>\n    <rect x=\"52\" y=\"44\" width=\"96\" height=\"8\" rx=\"3\" fill=\"#f7f4ec\" clip-path=\"url(#clip-etc)\"/>\n  </g>\n</svg>\n";
+/* Head Studio: matte and background-key pixel maths. Pure functions, no DOM.
+   A matte is white where something was drawn and black elsewhere (matte choker for VFX). */
+
+/** Running minimum or maximum over a window of radius r, along one line (van Herk / Gil-Werman, O(n)).
+    Pixels outside the line count as 0, so a shape touching the frame edge is choked there too. */
+function extremeLine(src, dst, start, stride, n, r, isMax, buf) {
+  const w = 2 * r + 1, m = n + 2 * r, { line, fwd, bwd } = buf, pick = isMax ? Math.max : Math.min;
+  for (let i = 0; i < m; i++) line[i] = i >= r && i < r + n ? src[start + (i - r) * stride] : 0;
+  for (let i = 0; i < m; i++) fwd[i] = i % w === 0 ? line[i] : pick(fwd[i - 1], line[i]);
+  for (let i = m - 1; i >= 0; i--) bwd[i] = i === m - 1 || i % w === w - 1 ? line[i] : pick(bwd[i + 1], line[i]);
+  for (let i = 0; i < n; i++) dst[start + i * stride] = pick(bwd[i], fwd[i + 2 * r]);
+}
+/** choke > 0 shrinks the white area, choke < 0 grows it, both in pixels. */
+function chokeAlpha(a, W, H, choke) {
+  const r = Math.abs(Math.round(choke));
+  if (!r) return a;
+  const len = Math.max(W, H) + 2 * r, buf = { line: new Uint8Array(len), fwd: new Uint8Array(len), bwd: new Uint8Array(len) };
+  const mid = new Uint8Array(a.length), out = new Uint8Array(a.length), grow = choke < 0;
+  for (let y = 0; y < H; y++) extremeLine(a, mid, y * W, 1, W, r, grow, buf);
+  for (let x = 0; x < W; x++) extremeLine(mid, out, x, W, H, r, grow, buf);
+  return out;
+}
+function boxLine(src, dst, start, stride, n, r) {
+  const w = 2 * r + 1;
+  let sum = 0;
+  for (let i = 0; i <= r && i < n; i++) sum += src[start + i * stride];
+  for (let i = 0; i < n; i++) {
+    dst[start + i * stride] = (sum / w) + 0.5;
+    if (i + r + 1 < n) sum += src[start + (i + r + 1) * stride];
+    if (i - r >= 0) sum -= src[start + (i - r) * stride];
+  }
+}
+/** Three box passes, close to a Gaussian. radius is the visible softening in pixels. */
+function featherAlpha(a, W, H, radius) {
+  const r = Math.round(radius / 2);
+  if (r < 1) return a;
+  let cur = a.slice();
+  const tmp = new Uint8Array(a.length);
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < H; y++) boxLine(cur, tmp, y * W, 1, W, r);
+    for (let x = 0; x < W; x++) boxLine(tmp, cur, x, W, H, r);
+  }
+  return cur;
+}
+/** Turns RGBA pixels into an opaque white-on-black matte, in place. Order: hard edge, choke, feather, invert. */
+function matteFromRGBA(data, W, H, o) {
+  let a = new Uint8Array(W * H);
+  for (let i = 0; i < a.length; i++) a[i] = data[i * 4 + 3];
+  if (o.hard) for (let i = 0; i < a.length; i++) a[i] = a[i] >= o.level ? 255 : 0;
+  a = featherAlpha(chokeAlpha(a, W, H, o.choke), W, H, o.feather);
+  for (let i = 0; i < a.length; i++) {
+    const v = o.invert ? 255 - a[i] : a[i];
+    data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = v;
+    data[i * 4 + 3] = 255;
+  }
+  return data;
+}
+/** Makes the background of an opaque sheet transparent. Only areas connected to the picture's
+    border are removed, so white eyes or teeth inside a head are kept. */
+function keyOutBackground(data, W, H, rgb, tolerance) {
+  const soft = Math.max(1, tolerance * 0.5), limit = tolerance + soft;
+  const dist = (p) => Math.max(Math.abs(data[p * 4] - rgb[0]), Math.abs(data[p * 4 + 1] - rgb[1]), Math.abs(data[p * 4 + 2] - rgb[2]));
+  const seen = new Uint8Array(W * H), stack = [];
+  const visit = (p) => { if (!seen[p]) { seen[p] = 1; stack.push(p); } };
+  for (let x = 0; x < W; x++) { visit(x); visit((H - 1) * W + x); }
+  for (let y = 0; y < H; y++) { visit(y * W); visit(y * W + W - 1); }
+  while (stack.length) {
+    const p = stack.pop(), clear = data[p * 4 + 3] === 0, d = dist(p);
+    if (!clear && d > limit) continue;
+    data[p * 4 + 3] = clear ? 0 : Math.round(data[p * 4 + 3] * Math.max(0, (d - tolerance) / soft));
+    if (!clear && d > tolerance) continue; // an edge pixel: soften it but do not spread further
+    const x = p % W;
+    if (x > 0) visit(p - 1);
+    if (x < W - 1) visit(p + 1);
+    if (p >= W) visit(p - W);
+    if (p < W * (H - 1)) visit(p + W);
+  }
+  return data;
+}
+
 /* Head Studio, phase two (icons, per-character finishing, PNG sequence zip / PNG / WebM export).
    Plain JavaScript, zero runtime dependencies.
    build.py injects `const HEAD_ICONS = {...};` and `const LIB_SVG = "...";` before this file. */
@@ -328,6 +456,7 @@ const S = {
   drag: null, ballDrag: false, backNow: false, nodder: null, onion: false,
   mouthPng: {}, sheetMode: "lines", cropCell: 0, lineDrag: null, blinkLen: 4,
   exporting: false, exportAbort: false,
+  matte: { pass: "colour", choke: 0, feather: 0, hard: false, level: 128, invert: false }, mattePreview: false,
   cache: new Map(), view: null, cropView: null, cropDrag: false, last: performance.now(),
 };
 
@@ -426,7 +555,7 @@ function newHead(type, name) {
     mouth: { x: 0, y: 0, scale: 1, move: 0.15 },
     backMouth: { x: 0, y: 0 }, lipAlone: false, backMode: "hide",
     eye: { x: 0.6, y: 0.35, w: 0.12, h: 0.1, ax: 0.5, mirror: true, skin: "#e8b899" },
-    warp: {},
+    warp: {}, key: { on: false, colour: "#ffffff", tol: 24 },
   };
 }
 function cellCount(hd) { return hd.type === "grid9" ? 9 : hd.type.startsWith("strip") ? hd.strip.count : 1; }
@@ -537,10 +666,43 @@ function parseLips(text, fps) {
 }
 
 /* ---------- sheet sampling ---------- */
-function pickFrame(hd, pose, back) {
-  const sheet = back && hd.back ? hd.back : hd.front;
-  if (!sheet) return null;
+const keyCache = new Map(); // head id -> { id, canvas }
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
+/** The sheet image to draw: the file itself, or a copy with its background removed. */
+function sheetImage(hd, sheet, back) {
   const im = getImg(sheet.src);
+  if (!im.naturalWidth || !hd.key || !hd.key.on) return im;
+  const slot = hd.id + (back ? ":b" : ":f"), id = `${sheet.src.length}:${sheet.src.slice(-64)}:${hd.key.colour}:${hd.key.tol}`;
+  let hit = keyCache.get(slot);
+  if (!hit || hit.id !== id) {
+    const cv = document.createElement("canvas");
+    cv.width = cv.naturalWidth = im.naturalWidth; cv.height = cv.naturalHeight = im.naturalHeight;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.drawImage(im, 0, 0);
+    const px = cx.getImageData(0, 0, cv.width, cv.height);
+    keyOutBackground(px.data, cv.width, cv.height, hexRgb(hd.key.colour), hd.key.tol);
+    cx.putImageData(px, 0, 0);
+    hit = { id, canvas: cv };
+    keyCache.set(slot, hit);
+  }
+  return hit.canvas;
+}
+/** True when a sheet has no see-through pixels, so its matte would be a plain rectangle. */
+function isOpaque(im) {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 64;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  cx.imageSmoothingEnabled = false;
+  cx.drawImage(im, 0, 0, 64, 64);
+  const d = cx.getImageData(0, 0, 64, 64).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return false;
+  return true;
+}
+function pickFrame(hd, pose, back) {
+  const useBack = !!(back && hd.back);
+  const sheet = useBack ? hd.back : hd.front;
+  if (!sheet) return null;
+  const im = sheetImage(hd, sheet, useBack);
   if (!im.naturalWidth) return null;
   const W = im.naturalWidth, H = im.naturalHeight;
   let idx = 0;
@@ -653,6 +815,7 @@ function _paintHeadRaw(ctx, hd, ch, pose, W, H, showMouth, tVal, padRatio = 0.8)
 }
 
 let _finCv = null;
+let pinch = null, scrubbing = false; // timeline gesture state, read by render()
 function paintHead(ctx, hd, ch, pose, alpha, W, H, showMouth, tOverride, padRatio = 0.8) {
   const tVal = typeof tOverride === "number" ? tOverride : S.t;
   const f = ensureCharFinish(ch);
@@ -663,7 +826,8 @@ function paintHead(ctx, hd, ch, pose, alpha, W, H, showMouth, tOverride, padRati
   } else {
     // Render character onto a clean scratch layer so finishing filter + tint respect alpha transparency
     if (!_finCv) _finCv = document.createElement("canvas");
-    const iw = Math.max(1, Math.round(W)), ih = Math.max(1, Math.round(H));
+    const k = ctx.getTransform().a || 1;
+    const iw = Math.max(1, Math.round(W * k)), ih = Math.max(1, Math.round(H * k));
     if (_finCv.width !== iw || _finCv.height !== ih) { _finCv.width = iw; _finCv.height = ih; }
     const fctx = _finCv.getContext("2d");
     fctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -789,7 +953,7 @@ function getExportSettings() {
   const end = Math.max(start, Math.round(parseFloat($("expEnd").value) || start));
   const prefix = ($("expPrefix").value || "head").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "head";
   const pad = clamp(Math.round(parseFloat($("expPad").value) || 4), 2, 6);
-  return { scope, bgMode, bgColor, w, h, start, end, prefix, pad };
+  return { scope, bgMode, bgColor, w, h, start, end, prefix, pad, matte: { ...S.matte } };
 }
 function getExportTargets(scope) {
   if (scope === "all") {
@@ -800,22 +964,34 @@ function getExportTargets(scope) {
   const ch = curChar(), hd = curHead();
   return ch && hd && hd.front ? [{ ch, hd }] : [];
 }
-function renderExportFrame(canvas, frameNum, opts) {
-  const ctx = canvas.getContext("2d");
+/** pass: "colour" or "matte". The matte is made from the same drawing, so the two line up pixel for pixel. */
+function renderExportFrame(canvas, frameNum, opts, pass = "colour", pose = null) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: pass === "matte" });
   if (canvas.width !== opts.w || canvas.height !== opts.h) {
     canvas.width = opts.w;
     canvas.height = opts.h;
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (opts.bgMode === "solid") {
+  ctx.clearRect(0, 0, opts.w, opts.h);
+  if (pass === "colour" && opts.bgMode === "solid") {
     ctx.fillStyle = opts.bgColor;
     ctx.fillRect(0, 0, opts.w, opts.h);
-  } else {
-    ctx.clearRect(0, 0, opts.w, opts.h);
   }
   for (const tgt of opts.targets) {
-    paintHead(ctx, tgt.hd, tgt.ch, poseAt(tgt.ch, frameNum), 1, opts.w, opts.h, true, frameNum, 0.88);
+    paintHead(ctx, tgt.hd, tgt.ch, pose || poseAt(tgt.ch, frameNum), 1, opts.w, opts.h, true, frameNum, 0.88);
   }
+  if (pass === "matte") {
+    const px = ctx.getImageData(0, 0, opts.w, opts.h);
+    matteFromRGBA(px.data, opts.w, opts.h, opts.matte);
+    ctx.putImageData(px, 0, 0);
+  }
+}
+const passesOf = (opts) => (opts.matte.pass === "both" ? ["colour", "matte"] : [opts.matte.pass]);
+const frameName = (opts, pass, f) => `${opts.prefix}${pass === "matte" ? "_matte" : ""}_${String(f).padStart(opts.pad, "0")}.png`;
+function warnOpaque(opts) {
+  if (opts.matte.pass === "colour") return;
+  const bad = opts.targets.filter((t) => { const im = sheetImage(t.hd, t.hd.front, false); return im.naturalWidth && isOpaque(im); });
+  if (bad.length) toast("A head sheet has a solid background, so its matte is a rectangle. Turn on 'Remove sheet background' in the Heads tab.", "error");
 }
 function setExportProgress(active, pct = 0, text = "") {
   S.exporting = active;
@@ -853,27 +1029,29 @@ async function exportPngSequenceZip() {
   opts.targets = getExportTargets(opts.scope);
   if (!opts.targets.length) return toast("Add a character and load a front head sheet first", "error");
 
-  const total = opts.end - opts.start + 1;
+  const total = opts.end - opts.start + 1, passes = passesOf(opts);
   S.exportAbort = false;
   setExportProgress(true, 0, `Preparing ${total} frame(s)…`);
   const off = document.createElement("canvas");
   try {
     await preloadExportAssets(opts.targets);
+    warnOpaque(opts);
     const files = [];
     for (let i = 0; i < total; i++) {
       if (S.exportAbort) { toast("Export cancelled", ""); return; }
       const f = opts.start + i;
-      renderExportFrame(off, f, opts);
-      const data = await canvasToPngBytes(off);
-      const fname = `${opts.prefix}_${String(f).padStart(opts.pad, "0")}.png`;
-      files.push({ name: fname, data });
+      for (const pass of passes) {
+        renderExportFrame(off, f, opts, pass);
+        const data = await canvasToPngBytes(off);
+        files.push({ name: (passes.length > 1 ? `${pass}/` : "") + frameName(opts, pass, f), data });
+      }
       setExportProgress(true, ((i + 1) / total) * 92, `Rendering frame ${i + 1} / ${total}`);
       await new Promise((r) => setTimeout(r, 0)); // Keep phone UI responsive & Cancel clickable
     }
     setExportProgress(true, 96, "Packaging .zip…");
     await new Promise((r) => setTimeout(r, 0));
     const zipBlob = buildZip(files);
-    const zipName = `${opts.prefix}_${opts.start}-${opts.end}.zip`;
+    const zipName = `${opts.prefix}${opts.matte.pass === "matte" ? "_matte" : ""}_${opts.start}-${opts.end}.zip`;
     downloadBlob(zipBlob, zipName);
     toast(`Exported ${files.length} PNG frame(s) to ${zipName}`, "success");
   } catch (err) {
@@ -894,11 +1072,16 @@ async function exportCurrentFramePng() {
   try {
     await preloadExportAssets(opts.targets);
     const f = Math.round(S.t);
-    renderExportFrame(off, f, opts);
-    const blob = await new Promise((res, rej) => off.toBlob((b) => b ? res(b) : rej(new Error("PNG encode failed")), "image/png"));
-    const fname = `${opts.prefix}_${String(f).padStart(opts.pad, "0")}.png`;
-    downloadBlob(blob, fname);
-    toast(`Saved ${fname}`, "success");
+    warnOpaque(opts);
+    const saved = [];
+    for (const pass of passesOf(opts)) {
+      renderExportFrame(off, f, opts, pass);
+      const blob = await new Promise((res, rej) => off.toBlob((b) => b ? res(b) : rej(new Error("PNG encode failed")), "image/png"));
+      const fname = frameName(opts, pass, f);
+      downloadBlob(blob, fname);
+      saved.push(fname);
+    }
+    toast(`Saved ${saved.join(" and ")}`, "success");
   } catch (err) {
     toast(err.message || "PNG export failed", "error");
   } finally {
@@ -917,42 +1100,48 @@ async function exportVideoWebm() {
     .find((m) => { try { return MediaRecorder.isTypeSupported(m); } catch (_) { return false; } }) || "";
   const total = Math.max(1, opts.end - opts.start + 1);
   const fps = Math.max(1, S.fps);
+  const passes = passesOf(opts);
   const off = document.createElement("canvas");
   off.width = opts.w; off.height = opts.h;
-  let stream = null, rec = null;
 
   S.exportAbort = false;
   setExportProgress(true, 0, "Preparing video…");
   try {
     await preloadExportAssets(opts.targets);
-    stream = off.captureStream(fps);
-    rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-    const chunks = [];
-    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    const stopped = new Promise((res) => { rec.onstop = res; });
-    rec.start(100);
-
-    const frameMs = 1000 / fps;
-    for (let i = 0; i < total; i++) {
-      if (S.exportAbort) break;
-      const f = opts.start + i;
-      renderExportFrame(off, f, opts);
-      setExportProgress(true, ((i + 1) / total) * 98, `Recording frame ${i + 1} / ${total}`);
-      await new Promise((r) => setTimeout(r, frameMs));
+    warnOpaque(opts);
+    for (const [n, pass] of passes.entries()) {
+      const stream = off.captureStream(fps);
+      let rec = null;
+      try {
+        renderExportFrame(off, opts.start, opts, pass);
+        rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6 }) : new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise((res) => { rec.onstop = res; });
+        rec.start(100);
+        const t0 = performance.now();
+        for (let i = 0; i < total; i++) {
+          if (S.exportAbort) break;
+          renderExportFrame(off, opts.start + i, opts, pass);
+          setExportProgress(true, ((n + (i + 1) / total) / passes.length) * 98, `Recording ${pass} frame ${i + 1} / ${total}`);
+          // wait until this frame's slot ends, so slow drawing does not stretch the video
+          await new Promise((r) => setTimeout(r, Math.max(0, t0 + (i + 1) * 1000 / fps - performance.now())));
+        }
+        if (rec.state === "recording") rec.stop();
+        await stopped;
+        if (S.exportAbort) { toast("Video export cancelled", ""); return; }
+        if (!chunks.length) throw new Error("Video capture produced no data");
+        const name = `${opts.prefix}${pass === "matte" ? "_matte" : ""}_${opts.start}-${opts.end}.webm`;
+        downloadBlob(new Blob(chunks, { type: mime || "video/webm" }), name);
+        toast(`Exported ${name}`, "success");
+      } finally {
+        try { if (rec && rec.state === "recording") rec.stop(); } catch (_) {}
+        for (const tr of stream.getTracks()) try { tr.stop(); } catch (_) {}
+      }
     }
-    if (rec.state === "recording") rec.stop();
-    await stopped;
-    if (S.exportAbort) { toast("Video export cancelled", ""); return; }
-    if (!chunks.length) throw new Error("Video capture produced no data");
-    const blob = new Blob(chunks, { type: mime || "video/webm" });
-    const name = `${opts.prefix}_${opts.start}-${opts.end}.webm`;
-    downloadBlob(blob, name);
-    toast(`Exported ${name}`, "success");
   } catch (err) {
     toast(err.message || "Video export failed", "error");
   } finally {
-    try { if (rec && rec.state === "recording") rec.stop(); } catch (_) {}
-    if (stream) for (const tr of stream.getTracks()) try { tr.stop(); } catch (_) {}
     off.width = 1; off.height = 1;
     setExportProgress(false);
     S.exportAbort = false;
@@ -969,12 +1158,26 @@ function drawStage() {
   const ready = !!(hd && hd.front);
   $("hint").style.display = ready ? "none" : "grid";
   if (!ready) return;
+  if (S.mattePreview) return drawMattePreview(ctx, W, H);
   if (S.onion && !S.playing && !S.drag && !S.nodder) {
     const prev = lastKeyBefore(ch, S.t), next = firstKeyAfter(ch, S.t);
     if (prev) paintHead(ctx, hd, ch, prev, 0.22, W, H, false);
     if (next) paintHead(ctx, hd, ch, next, 0.22, W, H, false);
   }
   paintHead(ctx, hd, ch, currentPose(), 1, W, H, true);
+}
+
+let _matteCv = null;
+/** Exactly the matte that would be exported, scaled to fit the stage. */
+function drawMattePreview(ctx, W, H) {
+  const opts = getExportSettings();
+  opts.targets = getExportTargets(opts.scope);
+  if (!opts.targets.length) return;
+  if (!_matteCv) _matteCv = document.createElement("canvas");
+  const pose = S.drag || S.nodder ? currentPose() : null;
+  renderExportFrame(_matteCv, Math.round(S.t), opts, "matte", pose);
+  const k = Math.min(W / opts.w, H / opts.h);
+  ctx.drawImage(_matteCv, (W - opts.w * k) / 2, (H - opts.h * k) / 2, opts.w * k, opts.h * k);
 }
 
 function drawBall(pose) {
@@ -1005,22 +1208,26 @@ function drawTimeline() {
   const ch = curChar();
   const ppf = S.ppf;
   const maxT = Math.max(120, maxFrame(ch) + 60);
-  const w = Math.max(sc.clientWidth, Math.ceil(maxT * ppf) + 40), h = 150;
-  cv.style.width = w + "px";
+  const w = Math.max(sc.clientWidth, Math.ceil(maxT * ppf) + 40), h = 150, view = sc.clientWidth;
+  $("tlSpace").style.width = w + "px";
+  cv.style.width = view + "px";
   cv.style.height = h + "px";
   fit(cv, ctx);
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#161a22"; ctx.fillRect(0, 0, w, h);
+  const left = sc.scrollLeft;
+  ctx.clearRect(0, 0, view, h);
+  ctx.fillStyle = "#161a22"; ctx.fillRect(0, 0, view, h);
+  ctx.save();
+  ctx.translate(-left, 0);
   const step = ppf < 3 ? 24 : ppf < 6 ? 12 : ppf < 12 ? 6 : 2;
   ctx.font = "10px sans-serif"; ctx.fillStyle = "#9aa4b8"; ctx.strokeStyle = "#2c3443";
-  for (let f = 0; f <= maxT; f += step) {
+  for (let f = Math.max(0, Math.floor(left / ppf / step) * step); f <= maxT && f * ppf <= left + view; f += step) {
     const x = f * ppf;
     ctx.beginPath(); ctx.moveTo(x + 0.5, 14); ctx.lineTo(x + 0.5, h); ctx.stroke();
     const lab = S.frames ? String(f) : (f / S.fps).toFixed(1) + "s";
     ctx.fillText(lab, x + 3, 10);
   }
   const rowY = { keys: 26, blink: 66, lips: 96 };
-  ctx.fillStyle = "#7d879b"; ctx.fillText("pose", 2, rowY.keys + 10); ctx.fillText("blink", 2, rowY.blink + 10); ctx.fillText("lips", 2, rowY.lips + 10);
+  ctx.fillStyle = "#7d879b"; ctx.fillText("pose", left + 2, rowY.keys + 10); ctx.fillText("blink", left + 2, rowY.blink + 10); ctx.fillText("lips", left + 2, rowY.lips + 10);
   if (ch) {
     ctx.fillStyle = "#3c8f73";
     for (const b of ch.blinks) ctx.fillRect(b.t * ppf, rowY.blink, Math.max(3, b.len * ppf), 18);
@@ -1038,6 +1245,12 @@ function drawTimeline() {
   }
   ctx.fillStyle = "#ff5d8f";
   ctx.fillRect(S.t * ppf - 1, 0, 2, h);
+  ctx.restore();
+}
+/** Keeps the playhead on screen while playing or stepping. */
+function followPlayhead() {
+  const sc = $("tlScroll"), x = S.t * S.ppf;
+  if (x < sc.scrollLeft || x > sc.scrollLeft + sc.clientWidth - 24) sc.scrollLeft = Math.max(0, x - 40);
 }
 
 function drawSheet() {
@@ -1170,6 +1383,8 @@ function syncInputs() {
     set("eyeX", hd.eye.x); set("eyeY", hd.eye.y); set("eyeW", hd.eye.w); set("eyeH", hd.eye.h);
     set("eyeAx", hd.eye.ax); set("eyeMirror", hd.eye.mirror); set("eyeSkin", hd.eye.skin);
     set("headType", hd.type);
+    set("keyOn", hd.key.on); set("keyColour", hd.key.colour); set("keyTol", hd.key.tol);
+    $("valKeyTol").textContent = hd.key.tol;
     syncWarp();
   }
   set("blinkLen", S.blinkLen); set("onion", S.onion); set("loopOn", S.loop); set("fps", S.fps);
@@ -1184,9 +1399,11 @@ function syncInputs() {
     ? `Floating PNG set: ${Object.keys(S.mouthPng).length} of ${SHAPES.length} shapes loaded.`
     : "Built-in SVG library v1 (ten shapes).";
   syncExportUI();
+  syncMatteUI();
   renderLists();
 }
 function updateTime() {
+  $("btnBack").setAttribute("aria-pressed", S.backNow ? "true" : "false");
   $("time").textContent = S.frames ? `${Math.floor(S.t)} f` : `${(S.t / S.fps).toFixed(2)} s`;
   const bp = $("btnPlay");
   const icon = S.playing ? (ICONS.pause || "") : (ICONS.play || "");
@@ -1199,6 +1416,7 @@ function updateTime() {
 function render() {
   drawStage();
   drawBall(currentPose());
+  if (!scrubbing && !pinch) followPlayhead();
   drawTimeline();
   drawSheet();
   drawCrop();
@@ -1208,7 +1426,7 @@ function render() {
 /* ---------- sheet editing ---------- */
 function autoGrid(hd) {
   if (!hd.front) return toast("Load the front sheet first", "error");
-  const im = getImg(hd.front.src);
+  const im = sheetImage(hd, hd.front, false);
   if (!im.naturalWidth) return toast("Sheet still loading", "error");
   const W = im.naturalWidth, H = im.naturalHeight;
   const cv = document.createElement("canvas");
@@ -1281,6 +1499,7 @@ $("addChar").onclick = () => {
   render();
 };
 $("delChar").onclick = () => {
+  if (!curChar() || !confirm(`Remove ${curChar().name} and everything on it?`)) return;
   S.chars = S.chars.filter((c) => c.id !== S.selChar);
   S.selChar = S.chars[0] ? S.chars[0].id : null;
   S.selHead = curChar() && curChar().heads[0] ? curChar().heads[0].id : null;
@@ -1299,7 +1518,7 @@ $("addHead").onclick = () => {
 };
 $("delHead").onclick = () => {
   const c = curChar();
-  if (!c) return;
+  if (!c || !curHead() || !confirm(`Remove the head "${curHead().name}"?`)) return;
   c.heads = c.heads.filter((h) => h.id !== S.selHead);
   S.selHead = c.heads[0] ? c.heads[0].id : null;
   syncInputs();
@@ -1559,61 +1778,204 @@ const endBallDrag = () => {
 ball.addEventListener("pointerup", endBallDrag);
 ball.addEventListener("pointercancel", endBallDrag);
 
-// Timeline scrub and zoom
-const tl = $("tl");
-let scrubbing = false;
+// Timeline: one finger scrubs, two fingers pan and zoom
+const tl = $("tl"), tlSc = $("tlScroll");
+const tlPts = new Map();
+const tlX = (e) => e.clientX - tl.getBoundingClientRect().left;
 const scrubAt = (e) => {
-  const r = tl.getBoundingClientRect();
-  S.t = Math.max(0, Math.round((e.clientX - r.left) / S.ppf));
+  const x = tlX(e);
+  if (x > tlSc.clientWidth - 16) tlSc.scrollLeft += 12;
+  else if (x < 16) tlSc.scrollLeft -= 12;
+  S.t = Math.max(0, Math.round((x + tlSc.scrollLeft) / S.ppf));
   S.playing = false;
   render();
 };
-tl.addEventListener("pointerdown", (e) => { scrubbing = true; tl.setPointerCapture(e.pointerId); scrubAt(e); });
-tl.addEventListener("pointermove", (e) => { if (scrubbing) scrubAt(e); });
-const endScrub = () => { scrubbing = false; };
+tl.addEventListener("pointerdown", (e) => {
+  tlPts.set(e.pointerId, tlX(e));
+  tl.setPointerCapture(e.pointerId);
+  if (tlPts.size === 2) {
+    scrubbing = false;
+    const [p, q] = [...tlPts.values()];
+    pinch = { d: Math.max(20, Math.abs(p - q)), ppf: S.ppf, frame: (tlSc.scrollLeft + (p + q) / 2) / S.ppf };
+  } else { scrubbing = true; scrubAt(e); }
+});
+tl.addEventListener("pointermove", (e) => {
+  if (!tlPts.has(e.pointerId)) return;
+  tlPts.set(e.pointerId, tlX(e));
+  if (pinch && tlPts.size === 2) {
+    const [p, q] = [...tlPts.values()];
+    S.ppf = clamp(pinch.ppf * Math.max(20, Math.abs(p - q)) / pinch.d, 0.5, 40);
+    drawTimeline();
+    tlSc.scrollLeft = pinch.frame * S.ppf - (p + q) / 2;
+    drawTimeline();
+  } else if (scrubbing) scrubAt(e);
+});
+const endScrub = (e) => { tlPts.delete(e.pointerId); scrubbing = false; if (!tlPts.size) pinch = null; };
 tl.addEventListener("pointerup", endScrub);
 tl.addEventListener("pointercancel", endScrub);
-$("tlScroll").addEventListener("wheel", (e) => {
+tlSc.addEventListener("scroll", () => drawTimeline());
+tlSc.addEventListener("wheel", (e) => {
   if (!e.ctrlKey && !e.altKey) return;
   e.preventDefault();
-  S.ppf = clamp(S.ppf * (e.deltaY < 0 ? 1.15 : 0.87), 2, 40);
+  S.ppf = clamp(S.ppf * (e.deltaY < 0 ? 1.15 : 0.87), 0.5, 40);
   render();
 }, { passive: false });
 
 // Project save and open
 $("projName").addEventListener("input", (e) => { S.name = e.target.value || "Untitled head"; });
-$("btnSave").onclick = () => {
-  const data = JSON.stringify({
-    format: "head-studio", version: 1, name: S.name, fps: S.fps, blinkLen: S.blinkLen,
-    mouthPng: S.mouthPng, selChar: S.selChar, selHead: S.selHead, chars: S.chars,
+const serialize = () => JSON.stringify({
+  format: "head-studio", version: 1, name: S.name, fps: S.fps, blinkLen: S.blinkLen,
+  mouthPng: S.mouthPng, selChar: S.selChar, selHead: S.selHead, matte: S.matte, chars: S.chars,
+});
+/* A project file is input from outside: keep known fields, right types, and embedded pictures only. */
+const isNum = (v, d) => (Number.isFinite(+v) ? +v : d);
+const isText = (v, d) => (typeof v === "string" ? v : d);
+const picture = (v) => (typeof v === "string" && v.startsWith("data:image/") ? v : null);
+const shaped = (def, v) => { // same keys as the default, same types
+  const o = { ...def };
+  for (const k of Object.keys(def)) if (v && typeof v[k] === typeof def[k] && def[k] !== null && !Array.isArray(def[k]) && typeof def[k] !== "object" && (typeof v[k] !== "number" || Number.isFinite(v[k]))) o[k] = v[k];
+  return o;
+};
+const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+function cleanHead(h) {
+  const d = newHead(TYPE_NAME[h.type] ? h.type : "static", "Head");
+  const sheet = (x) => (x && picture(x.src) ? { src: x.src } : null);
+  const out = shaped(d, h);
+  out.type = d.type;
+  out.front = sheet(h.front); out.back = sheet(h.back);
+  for (const k of ["strip", "mouth", "backMouth", "eye", "key"]) out[k] = shaped(d[k], h[k]);
+  out.strip.count = clamp(Math.round(out.strip.count), 1, 15);
+  out.strip.centre = clamp(Math.round(out.strip.centre), 0, out.strip.count - 1);
+  for (const k of ["xs", "ys"]) if (Array.isArray(h[k]) && h[k].length === 4 && h[k].every(Number.isFinite)) out[k] = h[k].slice();
+  out.cen = Array.from({ length: Math.max(9, out.strip.count) }, (_, i) => (h.cen && h.cen[i] ? { x: isNum(h.cen[i].x, 0.5), y: isNum(h.cen[i].y, 0.5) } : null));
+  out.warp = {};
+  for (const s of SHAPES) if (h.warp && h.warp[s]) out.warp[s] = Object.fromEntries(WARP_KEYS.map((k) => [k, isNum(h.warp[s][k], 0)]));
+  return out;
+}
+function loadProjectData(j) {
+  if (!j || j.format !== "head-studio") throw new Error("Not a Head Studio project");
+  S.name = isText(j.name, "Untitled head");
+  S.fps = clamp(Math.round(isNum(j.fps, 24)), 1, 120);
+  S.blinkLen = clamp(Math.round(isNum(j.blinkLen, 4)), 2, 30);
+  S.mouthPng = {};
+  for (const s of SHAPES) if (j.mouthPng && picture(j.mouthPng[s])) S.mouthPng[s] = j.mouthPng[s];
+  S.matte = shaped({ pass: "colour", choke: 0, feather: 0, hard: false, level: 128, invert: false }, j.matte);
+  S.chars = list(j.chars).map((c) => {
+    const ch = {
+      id: isText(c.id, uid()), name: isText(c.name, "Character"), heads: list(c.heads).map(cleanHead),
+      keys: list(c.keys).map((k) => ({ t: Math.max(0, Math.round(isNum(k.t, 0))), yaw: clamp(isNum(k.yaw, 0), -1, 1), pitch: clamp(isNum(k.pitch, 0), -1, 1), back: !!k.back })).sort((a, b) => a.t - b.t),
+      lips: list(c.lips).map((k) => ({ t: Math.round(isNum(k.t, 0)), shape: SHAPES.includes(k.shape) ? k.shape : "rest" })).sort((a, b) => a.t - b.t),
+      blinks: list(c.blinks).map((k) => ({ t: Math.max(0, Math.round(isNum(k.t, 0))), len: clamp(Math.round(isNum(k.len, 4)), 2, 60) })),
+      finish: c.finish && typeof c.finish === "object" ? { ...c.finish } : DEFAULT_FINISH(),
+    };
+    ensureCharFinish(ch);
+    if (!/^#[0-9a-f]{6}$/i.test(ch.finish.tint)) ch.finish.tint = "#ffaa55";
+    return ch;
   });
+  S.selChar = S.chars.some((c) => c.id === j.selChar) ? j.selChar : (S.chars[0] ? S.chars[0].id : null);
+  const c = curChar();
+  S.selHead = c && c.heads.some((h) => h.id === j.selHead) ? j.selHead : (c && c.heads[0] ? c.heads[0].id : null);
+  S.t = 0; S.playing = false; S.cropCell = 0;
+  keyCache.clear();
+  for (const ch of S.chars) for (const h of ch.heads) {
+    if (h.front) getImg(h.front.src);
+    if (h.back) getImg(h.back.src);
+  }
+  syncInputs();
+  render();
+}
+
+// Autosave in IndexedDB, so a phone that drops the tab does not lose the work.
+const idb = (mode, fn) => new Promise((resolve, reject) => {
+  const open = indexedDB.open("head_studio", 1);
+  open.onupgradeneeded = () => open.result.createObjectStore("kv");
+  open.onerror = () => reject(open.error);
+  open.onsuccess = () => {
+    const tx = open.result.transaction("kv", mode), req = fn(tx.objectStore("kv"));
+    tx.oncomplete = () => { resolve(req.result); open.result.close(); };
+    tx.onerror = () => reject(tx.error);
+  };
+});
+let saveTimer = 0, saved = "", restored = false, warned = false;
+async function autosave() {
+  clearTimeout(saveTimer);
+  if (!restored) return;
+  const data = serialize();
+  if (data === saved) return;
+  try { await idb("readwrite", (st) => st.put(data, "autosave")); saved = data; }
+  catch (_) { if (!warned) { warned = true; toast("This browser cannot autosave. Use Save project.", "error"); } }
+}
+const touched = () => { clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 1200); };
+for (const type of ["input", "change", "click", "pointerup"]) document.addEventListener(type, touched, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(); });
+async function restore() {
+  try {
+    const data = await idb("readonly", (st) => st.get("autosave"));
+    if (data && !S.chars.length) { loadProjectData(JSON.parse(data)); saved = data; toast("Restored your last session.", "success"); }
+  } catch (_) { /* nothing to restore */ }
+  restored = true;
+}
+
+$("btnSave").onclick = () => {
   const fname = (S.name.replace(/[^A-Za-z0-9 _-]+/g, "").trim() || "head") + ".headstudio.json";
-  downloadBlob(new Blob([data], { type: "application/json" }), fname);
+  downloadBlob(new Blob([serialize()], { type: "application/json" }), fname);
   toast("Project saved", "success");
 };
 $("btnOpen").onclick = () => pickFile(".json,application/json", false, async (files) => {
   try {
-    const j = JSON.parse(await files[0].text());
-    if (j.format !== "head-studio") throw new Error("Not a Head Studio project");
-    S.name = j.name || "Untitled head";
-    S.fps = j.fps || 24;
-    S.blinkLen = j.blinkLen || 4;
-    S.mouthPng = j.mouthPng || {};
-    S.chars = (j.chars || []).map((c) => { ensureCharFinish(c); return c; });
-    S.selChar = S.chars.some((c) => c.id === j.selChar) ? j.selChar : (S.chars[0] ? S.chars[0].id : null);
-    const c = curChar();
-    S.selHead = c && c.heads.some((h) => h.id === j.selHead) ? j.selHead : (c && c.heads[0] ? c.heads[0].id : null);
-    for (const ch of S.chars) for (const h of ch.heads) {
-      if (h.front) getImg(h.front.src);
-      if (h.back) getImg(h.back.src);
-    }
-    syncInputs();
-    render();
+    loadProjectData(JSON.parse(await files[0].text()));
+    touched();
     toast("Project opened", "success");
   } catch (err) {
     toast(err.message, "error");
   }
 });
+$("btnNew").onclick = () => {
+  if (!confirm("Start a new empty project? Save first if you want to keep this one.")) return;
+  loadProjectData({ format: "head-studio" });
+  touched();
+};
+
+// Matte controls
+function syncMatteUI() {
+  const m = S.matte;
+  $("expPass").value = m.pass; $("matChoke").value = m.choke; $("matFeather").value = m.feather;
+  $("matHard").checked = m.hard; $("matLevel").value = m.level; $("matInvert").checked = m.invert; $("matPreview").checked = S.mattePreview;
+  $("valChoke").textContent = m.choke > 0 ? `shrink ${m.choke} px` : m.choke < 0 ? `grow ${-m.choke} px` : "0 px";
+  $("valFeather").textContent = `${m.feather} px`;
+  $("valLevel").textContent = String(m.level);
+  $("matLevelRow").hidden = !m.hard;
+}
+const matteBind = (id, fn, evt) => bind(id, (v) => { fn(v); syncMatteUI(); }, evt);
+matteBind("expPass", (v) => { S.matte.pass = v; }, "change");
+matteBind("matChoke", (v) => { S.matte.choke = num(Math.round(v), -20, 20); });
+matteBind("matFeather", (v) => { S.matte.feather = num(Math.round(v), 0, 20); });
+matteBind("matHard", (v) => { S.matte.hard = v; }, "change");
+matteBind("matLevel", (v) => { S.matte.level = num(Math.round(v), 1, 254); });
+matteBind("matInvert", (v) => { S.matte.invert = v; }, "change");
+matteBind("matPreview", (v) => { S.mattePreview = v; }, "change");
+for (const id of ["expScope", "expRes", "expW", "expH"]) $(id).addEventListener("change", () => render());
+
+// Background removal for opaque sheets
+bind("keyOn", (v) => { const h = curHead(); if (h) h.key.on = v; }, "change");
+bind("keyColour", (v) => { const h = curHead(); if (h) h.key.colour = v; }, "change");
+bind("keyTol", (v) => { const h = curHead(); if (h) h.key.tol = num(Math.round(v), 0, 128); $("valKeyTol").textContent = h ? h.key.tol : 24; }, "change");
+$("keyPick").onclick = () => {
+  const h = curHead();
+  const im = h && h.front ? getImg(h.front.src) : null;
+  if (!im || !im.naturalWidth) return toast("Load the front sheet first", "error");
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d");
+  cx.drawImage(im, 0, 0, 1, 1, 0, 0, 1, 1);
+  const p = cx.getImageData(0, 0, 1, 1).data;
+  if (p[3] < 250) return toast("That sheet is already see-through at the corner.", "");
+  h.key.colour = "#" + [p[0], p[1], p[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+  h.key.on = true;
+  syncInputs();
+  render();
+};
+$("panelClose").onclick = () => $("app").classList.remove("panel-open");
 
 // Keyboard: space plays and pauses when focus is not on a control.
 document.addEventListener("keydown", (e) => {
@@ -1642,6 +2004,7 @@ function frame(now) {
   if (S.playing || S.nodder || S.drag) {
     drawStage();
     drawBall(currentPose());
+    if (S.playing) followPlayhead();
     drawTimeline();
   }
   updateTime();
@@ -1651,11 +2014,148 @@ function frame(now) {
 syncInputs();
 render();
 requestAnimationFrame(frame);
+restore();
+
+/* About tab, Author card, Licences (acronym links) & online-only Ads */
+function initAboutAndAds() {
+  const AUTHOR_FALLBACK_ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMjQiIGZpbGw9IiNkOGRlZWEiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxwYXRoIGQ9Ik0yMiAxMDhjMi0yMiAyMC0zNiA0Mi0zNnM0MCAxNCA0MiAzNiIgZmlsbD0iI2Q4ZGVlYSIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+Cjwvc3ZnPg==";
+  const AUTHOR_FALLBACK_BIO = "A local-first 2D head-turn studio for sheet slicing, pose keyframes, mouth rigs, blinks, matte masks, and frame sequence export.";
+  const APP_LICENSE_CANDIDATES = ["ISC", "MIT", "OFL"];
+  const LICENSE_NOTICE = "All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.";
+  const LICENSE_PATTERNS = {
+    BSD: /Carnegie Mellon University|\bBSD\b/i,
+    ISC: /\bISC License\b/i,
+    LGPL: /\bLGPL\b|LAME/i,
+    MIT: /\bMIT License\b/i,
+    OFL: /\bSIL OPEN FONT LICENSE\b|\bOFL\b/i,
+  };
+  const AD_SHOW_MS = 8000;
+  const isLocalFile = location.protocol === "file:";
+  const avatarEl = document.getElementById("authorAvatar");
+  const bioEl = document.getElementById("authorBio");
+  const licLinksEl = document.getElementById("licenseLinks");
+  const licTipEl = document.getElementById("licenseTooltip");
+  if (avatarEl && !avatarEl.getAttribute("src")) avatarEl.src = AUTHOR_FALLBACK_ICON;
+  if (bioEl) bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
+  if (licTipEl) licTipEl.textContent = LICENSE_NOTICE;
+
+  const renderLicenseLinks = (keys) => {
+    if (!licLinksEl) return;
+    licLinksEl.textContent = "";
+    for (const key of keys) {
+      const a = document.createElement("a");
+      a.className = "license-link";
+      a.href = "LICENSES.txt";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = LICENSE_NOTICE;
+      a.textContent = key;
+      licLinksEl.appendChild(a);
+    }
+  };
+  renderLicenseLinks(APP_LICENSE_CANDIDATES);
+
+  // Poll Author.png / author.png every few seconds (on http/https only so file:// stays error-free)
+  let currentAuthorSrc = "";
+  const probeImg = (url) => new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => resolve(im.naturalWidth > 0 ? im.src : "");
+    im.onerror = () => resolve("");
+    im.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+  });
+  const checkAuthorPhoto = async () => {
+    if (!avatarEl || isLocalFile) return;
+    let found = await probeImg("Author.png");
+    if (!found) found = await probeImg("author.png");
+    if (found) {
+      if (currentAuthorSrc !== "photo") { avatarEl.src = found; currentAuthorSrc = "photo"; }
+    } else if (currentAuthorSrc !== "fallback") {
+      avatarEl.src = AUTHOR_FALLBACK_ICON;
+      currentAuthorSrc = "fallback";
+    }
+  };
+  if (avatarEl) {
+    avatarEl.addEventListener("error", () => { avatarEl.src = AUTHOR_FALLBACK_ICON; currentAuthorSrc = "fallback"; });
+    if (!isLocalFile) { checkAuthorPhoto(); setInterval(checkAuthorPhoto, 4000); }
+  }
+
+  // Fetch author.txt -> author -> .author (treating hidden dotfiles normally)
+  const loadAuthorBio = async () => {
+    if (!bioEl || isLocalFile) return;
+    for (const candidate of ["author.txt", "author", ".author"]) {
+      try {
+        const res = await fetch(candidate, { cache: "no-store" });
+        if (res.ok) {
+          const txt = (await res.text()).trim();
+          if (txt) { bioEl.textContent = txt; return; }
+        }
+      } catch (_) {}
+    }
+    bioEl.textContent = "\u201C" + AUTHOR_FALLBACK_BIO + "\u201D";
+  };
+  loadAuthorBio();
+
+  // Auto-detect only the licences used by this app from LICENSES.txt (http/https only; never inline full text)
+  const detectAppLicenses = async () => {
+    if (!licLinksEl || isLocalFile) return;
+    try {
+      const res = await fetch("LICENSES.txt", { cache: "no-store" });
+      if (!res.ok) return;
+      const txt = await res.text();
+      const matched = APP_LICENSE_CANDIDATES.filter((k) => LICENSE_PATTERNS[k] && LICENSE_PATTERNS[k].test(txt));
+      if (matched.length) renderLicenseLinks(matched);
+    } catch (_) {}
+  };
+  detectAppLicenses();
+
+  // Online-only Ads controls (off by default; non-blocking bottom-right slide-in)
+  const adsCtrl = document.getElementById("adsCtrl");
+  const adsToggle = document.getElementById("adsToggle");
+  const adsUrlInput = document.getElementById("adsUrlInput");
+  const adPanel = document.getElementById("adPanel");
+  const adFrame = document.getElementById("adFrame");
+  if (!adsCtrl || !adsToggle || !adsUrlInput || !adPanel || !adFrame) return;
+  let adTimer = null;
+  const safeHttpUrl = (raw) => {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    try {
+      const u = new URL(s);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch (_) { return ""; }
+  };
+  const hideAdPanel = () => {
+    clearTimeout(adTimer);
+    adTimer = null;
+    adPanel.classList.remove("open");
+    adPanel.setAttribute("aria-hidden", "true");
+  };
+  const showAdPanel = () => {
+    if (typeof window.__STANDALONE_NO_ADS !== "undefined" && window.__STANDALONE_NO_ADS) return hideAdPanel();
+    const url = safeHttpUrl(adsUrlInput.value);
+    if (!adsToggle.checked || !url) {
+      hideAdPanel();
+      if (adFrame.src !== "about:blank") adFrame.src = "about:blank";
+      return;
+    }
+    if (adFrame.src !== url) adFrame.src = url;
+    adPanel.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => adPanel.classList.add("open"));
+    clearTimeout(adTimer);
+    adTimer = setTimeout(hideAdPanel, AD_SHOW_MS);
+  };
+  adsToggle.checked = false;
+  adsToggle.addEventListener("change", showAdPanel);
+  adsUrlInput.addEventListener("change", showAdPanel);
+}
+
+initAboutAndAds();
 
 // Test and handover hook
 window.HeadStudio = {
   S, poseAt, parseLips, pickFrame, currentPose, cellRect, upsertKey, autoGrid, render,
   newHead, uid, curChar, curHead, ensureCharFinish, buildZip, crc32, renderExportFrame,
+  matteFromRGBA, keyOutBackground, autosave, serialize,
 };
 })();
 

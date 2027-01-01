@@ -3,6 +3,9 @@ build/
 dist/
 coverage/
 .DS_Store
+tests/*.png
+.build-check*
+__pycache__/
 *.log
 .env*
 !.env.example

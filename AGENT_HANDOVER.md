@@ -1,6 +1,28 @@
+# Quick task: About tab, author card, licences and ads (open)
+
+Do this in both the source files and the standalone HTML (rebuild with `python3 build.py`). Ask before deleting any file.
+
+1. **About tab** in all three apps, showing a profile card for the developer "Victory Ukpong":
+   - Picture: `Author.png` from the same folder as the page (name is not case sensitive; check `author.png` too). If it is missing or fails to load, show an embedded base64 profile icon, so the fallback is always present. Show it as a circle with no border line and no backdrop; a transparent PNG shows through the circle. Give the circle a soft shadow or glow that is drawn over the transparent areas. When the file appears, it replaces the fallback without a reload.
+   - Text: fetch `author.txt` and put its contents into the card body. If not found, try `author` and then `.author`. If none is found, show the built-in fallback message for that app, in quotes, describing its purpose.
+   - Licences: a short notice with a unified message, followed by the full licence text of every component, from `LICENSES.txt` or an embedded copy. Do not list the components.
+2. **Ads** (standalone files only compulsory; source files default off):
+   - Header toggle, default **off** in source. Standalone builds default **on** and hide the toggle, unless `ADS_COMPULSORY` is set to false in `build.py`.
+   - Field for the ad URL.
+   - Small dialogue slides in from the bottom right, above timelines and the viewport, and slides out after a set number of seconds. It must not block interaction.
+3. Author files are duplicated in source and standalone: keep them in the project root and make the build copy them.
+4. Known limits to report: browsers block fetching `author.txt` and `Author.png` from `file://` pages, so the card shows the fallback when opened offline. Dot-files are hidden only on Linux and macOS, not Windows, so do not rely on the dot for secrecy.
+
 > Start with `AGENTS.md` (status and plan). This file holds contracts and history.
 
-# v3.0 Handover (current; older sections below are history)
+# v3.5 additions (current)
+- New JS module `app-src/blocks.js` sits after `gestures` in `JS_ORDER`.
+- `audio-studio.html` now embeds the dictionary (`cmuData`) and `tts.js`.
+- `head-studio.html` is `matte.js` followed by `app.js`.
+- Opened project files are untrusted: the main app's colours, `cleanProject()` (audio) and `loadProjectData()` (head) sanitise them.
+- Tests and how to build: `AGENTS.md`.
+
+# v3.0 Handover (older sections below are history)
 
 ## Layout of the project
 - `index.html` is **generated** by `python3 build.py` from `app-src/`. Never hand-edit it.

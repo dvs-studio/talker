@@ -1,18 +1,22 @@
-# Head Studio: handover (phase two: icons, finishing & export built)
+# Head Studio: handover (v3.5)
 
 Single-file app: `head-studio.html`. Built by `build.py` from `head-studio-src/`:
-`app.js` (logic), `markup.py` (DOM), `studio.css` (layout), `library/mouth-9dof.svg` (mouth library v1).
+`matte.js` (pixel maths), `app.js` (logic), `markup.py` (DOM), `studio.css` (layout), `library/mouth-9dof.svg` (mouth library v1).
 
-## Status
-- Built: sheet loading (front and back), auto grid (alpha gutters, equal-thirds fallback), 9-DOF cross sheet, static head, horizontal and vertical strips with centre frame and stop limits.
-- Built: ball controller (drag sets yaw and pitch; release writes a key), back-head flip, keyframes with interpolation, timeline (scrub, zoom with ctrl or alt plus wheel, frames or seconds).
-- Built: mouth from the SVG library or a PNG set, offset and scale and follow-head, lip-alone anchor (crop crosshair), back-head hide or swap.
-- Built: per-shape virtual warp (four corners, symmetric option), eye blinker (squash, mirror), onion skin, nodder tests (no = yaw, yes = pitch).
-- Built: lip import (Moho and Papagayo `.dat`, Rhubarb `.tsv`/`.txt`), project save and open (JSON with embedded images).
-- Built (phase two): Lucide icons across topbar, tabs, actions and transport (`HEAD_ICONS` injected for dynamic Play/Pause).
-- Built (phase two): per-character finishing step (brightness, contrast, saturation, optional tint via `source-atop` preserving alpha transparency; backward-compatible default on old `.headstudio.json` files).
-- Built (phase two): **Export** tab enabled — zero-dependency offline `.zip` writer (CRC32 + STORE) for **PNG Sequence (.zip)**, **Current Frame (.png)**, and **Video (.webm)**, with transparent or solid-colour backgrounds (green/blue/dark/white swatches), resolution presets or custom size, selected or composited all-character scope, frame range, filename prefix, zero-padding, progress bar, and Cancel.
-- Built (phase two): wider 18px touch hitbox on sheet grid lines + `pointercancel` cleanup on all canvases.
+## Features
+- Sheets: front and back; 9-DOF cross sheet, static head, horizontal and vertical strips with centre frame and stop limits; auto grid; background removal for sheets without transparency.
+- Animation: ball controller, back-head flip, keyframes with interpolation, onion skin, yes/no tests.
+- Mouth: SVG library or PNG set, offset, scale, follow-head, lip-alone anchor, per-shape four-corner warp. Eye blinker.
+- Lip import: Moho and Papagayo `.dat`, Rhubarb `.tsv`/`.txt`.
+- Finishing per character: brightness, contrast, saturation, tint.
+- Export: PNG sequence (`.zip`), Current PNG, WebM; transparent or solid background; colour, matte or both.
+- Project save and open (`.headstudio.json`, pictures embedded), autosave in the browser.
+
+## Matte (white mask on black)
+- Made from the transparency of the rendered frame, so it lines up with the colour pass.
+- Controls: choke (-20 to 20 px at export size; positive shrinks), feather, hard edge with cut-off, invert, stage preview.
+- A sheet with a solid background gives a rectangular matte; the app warns. Use *Heads > Remove sheet background*.
+- "Both" puts `colour/` and `matte/` folders in the ZIP; matte files are named `prefix_matte_0001.png`.
 
 ## Sheet rules
 - Cross sheet: 3 columns by 3 rows. Cell index = row*3 + col. Row 0 is top (pitch up), column 0 is left (yaw left).
@@ -29,12 +33,9 @@ Single-file app: `head-studio.html`. Built by `build.py` from `head-studio-src/`
 - Moho frames: numbering starts at 1 if the first frame is 1, otherwise 0.
 - Rhubarb: `time<TAB>shape`, time in seconds converted to frames at the project fps.
 
-## Open questions (for Victory)
-- **Resolved — "biker UI guide":** typo error that was sent along; Victory will discuss it with the other agent AI. No feature planned from this phrase.
-- **Resolved — "matte-choker":** describes an **Export** mode where rendered items are drawn as a **white mask** and the background becomes **black** (alpha/luma matte pass) for cleaner VFX background removal. *(Planned for the next Head Studio pass; not yet implemented.)*
-- **Resolved — "grass and foliage note":** out of scope for Head Studio — belongs to the main **Android app**, where a full-featured animation multimedia utility build will be developed separately.
-- Back-head policy: default hides the front mouth on the back (`backMode: hide`); "swap" shows a back mouth at its own offset.
+## Decisions
+- "matte-choker" meant the matte export above (built). "biker UI guide" was a typo. "Grass and foliage" belongs to the Android app.
+- Back head hides the front mouth by default; "swap" shows a back mouth at its own offset.
 
-## Testing notes
-- Build syntax checked (`node --check` on `.build-check-head.mjs`) and pure-JS ZIP writer CRC32 verified.
-- Still to test on real art and devices: artist turn sheets, warp/blink visuals, phone touch gestures, and WebM codec output in target browsers.
+## Still to test
+Artist turn sheets, warp and blink visuals on real art, phone touch gestures on a device, WebM in other browsers.

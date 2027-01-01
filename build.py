@@ -12,7 +12,7 @@ sys.path.insert(0, str(SRC))
 sys.path.insert(0, str(STUDIO))
 import body
 
-JS_ORDER = ["core", "tts", "speech", "stage", "timeline", "gestures", "export", "blink", "script", "subtitles", "voice", "osvoice", "bridge", "whisper", "ui"]
+JS_ORDER = ["core", "tts", "speech", "stage", "timeline", "gestures", "blocks", "export", "blink", "script", "subtitles", "voice", "osvoice", "bridge", "whisper", "ui"]
 used = {}
 
 def ic(name, cls=""):
@@ -95,7 +95,7 @@ core = (SRC / "core.js").read_text()
 shared = "\n".join(function_source(core, n) for n in ("detectSpeechRegions", "timeStretch", "resampleLinear"))
 subs = (SRC / "subtitles.js").read_text()
 lame = (NM / "@breezystack/lamejs/dist/lamejs.iife.js").read_text()
-studio_js = "\n".join([shared, subs, (SRC / "whisper.js").read_text()] + [(STUDIO / f"{n}.js").read_text() for n in ("dsp", "formats", "model", "io", "timeline", "ui")])
+studio_js = "\n".join([shared, subs, (SRC / "whisper.js").read_text(), (SRC / "tts.js").read_text()] + [(STUDIO / f"{n}.js").read_text() for n in ("dsp", "formats", "model", "io", "timeline", "spectro", "tools", "voicelab", "ui")])
 names = ["play", "pause", "plus", "trash-2"]
 studio_icons = json.dumps({n: ic(n) for n in names})
 assert "</script" not in (studio_js + lame).lower()
@@ -113,6 +113,8 @@ studio_html = f"""<!DOCTYPE html>
 </head>
 <body>
 {studio_markup.build(ic)}
+<!-- CMU Pronouncing Dictionary ({count} words), BSD licence, (c) Carnegie Mellon University, used by text to speech. -->
+<script type="application/octet-stream" id="cmuData">{cmu}</script>
 <!-- MP3 encoder: @breezystack/lamejs 1.2.7 (LAME port), LGPL-3.0, source at https://github.com/gideonstele/lamejs. Icons: Lucide, ISC. Fonts: SIL OFL. -->
 <script>
 {lame}
@@ -138,6 +140,7 @@ _spec.loader.exec_module(head_markup)
 head_app = (HEAD / "app.js").read_text(encoding="utf-8")
 head_lib = (HEAD / "library/mouth-9dof.svg").read_text(encoding="utf-8")
 head_icons = json.dumps({n: ic(n) for n in ["play", "pause"]})
+head_app = (HEAD / "matte.js").read_text(encoding="utf-8") + "\n" + head_app
 head_js = f"const HEAD_ICONS = {head_icons};\nconst LIB_SVG = {json.dumps(head_lib)};\n" + head_app
 assert "</script" not in head_js.lower()
 

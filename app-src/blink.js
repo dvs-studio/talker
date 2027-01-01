@@ -105,7 +105,7 @@
     const kfs = generateType1BlinkKeyframes(char, STATE.fps, STATE.blinkConfig);
     const base = `${STATE.projectName}_${char.name}_blink_type1`.replace(/[^a-zA-Z0-9._-]/g, "_");
     if (format === "dat") {
-      const content = ["MOHOSwitch1", ...kfs.map((k) => `${k.frame} ${k.state}`)].join("\n") + "\n";
+      const content = ["MohoSwitch1", ...kfs.map((k) => `${k.frame} ${k.state}`)].join("\n") + "\n";
       downloadBlob(new Blob([content], { type: "text/plain;charset=utf-8" }), `${base}.dat`);
     } else if (format === "tsv") {
       const content = ["frame\ttime_sec\tstate\tnormalized", ...kfs.map((k) => `${k.frame}\t${k.time.toFixed(4)}\t${k.state}\t${k.normalized}`)].join("\n") + "\n";
@@ -125,7 +125,7 @@
     const base = `${STATE.projectName}_${char.name}_blinkLR_type2`.replace(/[^a-zA-Z0-9._-]/g, "_");
     if (format === "dat") {
       const content = [
-        "MOHOSwitch1",
+        "MohoSwitch1",
         "# track: blinkL",
         ...tracks.blinkL.map((k) => `${k.frame} ${k.state}`),
         "# track: blinkR",
