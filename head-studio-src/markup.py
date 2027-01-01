@@ -123,7 +123,7 @@ def build(ic):
         '<h3 class="author-name">Victory Ukpong</h3>'
         '<p class="author-bio" id="authorBio">“A local-first 2D head-turn studio for sheet slicing, pose keyframes, mouth rigs, blinks, matte masks, and frame sequence export.”</p></div></div>'
         + '<div class="block"><h3>Licences</h3>'
-        '<div class="license-block" aria-describedby="licenseTooltip">'
+        '<div class="license-block" aria-describedby="licenseTooltip"><p class="license-notice">This application includes third-party open-source software and assets. Their full licence texts are reproduced below.</p><details class="license-full"><summary>Full licence texts</summary><pre id="licenseFullText" class="license-full-text" aria-label="Full third-party licence text">Loading licence text…</pre></details>'
         '<div class="license-links" id="licenseLinks">'
         + "".join(f'<a class="license-link" href="LICENSES.txt" target="_blank" rel="noopener" title="All included third-party software and assets are used under their respective licences. Click an acronym to view the full LICENSES.txt document.">{k}</a>' for k in ("ISC", "MIT", "OFL"))
         + '</div>'
