@@ -430,6 +430,15 @@
     const json = snapshotProject();
     if (json !== _lastSaved && store.set(PROJECT_KEY, json)) _lastSaved = json;
   }
+  function hasSavedSession() {
+    const json = store.get(PROJECT_KEY, null);
+    if (typeof json !== "string") return false;
+    try { return Boolean(JSON.parse(json)?.characters?.length); } catch (_) { return false; }
+  }
+  function updateRestoreSessionBtn() {
+    const btn = $("btnRestoreSession");
+    if (btn) btn.disabled = !hasSavedSession();
+  }
   function restoreAutosave() {
     const json = store.get(PROJECT_KEY, null);
     if (typeof json !== "string") return false;
@@ -443,6 +452,24 @@
       _lastSaved = json;
       return true;
     } catch (_) { return false; }
+  }
+  async function resetToBuiltinDemo() {
+    if (STATE.osIsolatedBusy) stopOsSpeechAndIsolation();
+    AUDIO_ENGINE.pause();
+    setLiveVoice(false);
+    STATE.pendingBake = null;
+    STATE.effectLayer = null;
+    STATE.sessionAudio = null;
+    TAKES.clear();
+    STATE.history = [];
+    STATE.future = [];
+    _lastSaved = null;
+    store.remove(PROJECT_KEY);
+    loadDefaultDemoProject();
+    await generateAllSpeech("fit", false);
+    fitTimelineToView();
+    syncAllUI();
+    makeToast("Reset to the built-in Alex and Maya sample.", "success");
   }
 
   function syncAllUI() {
@@ -468,6 +495,7 @@
     updateBakeBannerUI();
     $("sessionAudioStatus").textContent = STATE.sessionAudio ? `${STATE.sessionAudio.name} · ${Math.round(STATE.sessionAudio.bytes / 1024)} KB` : "Nothing generated yet";
     $("btnSaveSessionWav").disabled = $("btnClearSessionAudio").disabled = !STATE.sessionAudio;
+    updateRestoreSessionBtn();
     $("lexStatus").textContent = `${LEXICON.map.size.toLocaleString()} English words built in, ${Object.keys(STATE.customWordLexicon).length} of your own.`;
     const unknown = STATE.unrecognizedWords.length;
     $("unknownTag").hidden = !unknown;
@@ -499,6 +527,7 @@
     $("btnToggleDock").innerHTML = icon(UI.dock ? "chevrons-down" : "chevrons-up");
     if (UI.dockH && !isPhone()) document.documentElement.style.setProperty("--dock-h", `${clamp(UI.dockH, 220, window.innerHeight - 220)}px`);
     else document.documentElement.style.removeProperty("--dock-h");
+    requestAnimationFrame(() => resizeCanvases());
   }
   function showTab(name) {
     if (isPhone()) { _phonePanel = !(_phonePanel && UI.tab === name); _compactInsp = false; }
@@ -547,8 +576,10 @@
       grip.addEventListener("pointerup", up, { once: true });
       grip.addEventListener("pointercancel", up, { once: true });
     });
-    window.addEventListener("resize", applyLayout);
+    window.addEventListener("resize", () => { applyLayout(); resizeCanvases(); });
     new ResizeObserver(() => resizeCanvases()).observe(tlWrap);
+    const sv = document.querySelector(".stage-view");
+    if (sv) new ResizeObserver(() => resizeCanvases()).observe(sv);
   }
 
   // @BM-09: EVENT WIRING
@@ -592,13 +623,17 @@
     click("btnReprocessAudio", () => openModal("reprocessModal"));
     click("btnChooseReprocessAudio", () => { keepScript = $("chkKeepScriptReprocess").checked; closeModals(); $("audioFileInput").click(); });
     click("btnDownloadSelfHtml", () => { downloadBlob(new Blob([PRISTINE_HTML], { type: "text/html" }), "lip-sync-studio.html"); });
-    click("btnResetDemo", () => {
+    click("btnResetDemo", () => { resetToBuiltinDemo(); });
+    click("btnRestoreSession", () => {
       if (blockedByLock()) return;
-      AUDIO_ENGINE.pause(); setLiveVoice(false); TAKES.clear();
-      const before = takeEntry(), past = STATE.history.slice();
-      loadDefaultDemoProject();
-      STATE.history = past; pushHistory(before);
-      generateAllSpeech("fit", false).then(() => { fitTimelineToView(); syncAllUI(); });
+      if (restoreAutosave()) {
+        fitTimelineToView();
+        syncAllUI();
+        makeToast("Restored your last session. Audio is not stored, so generate or load it again.");
+      } else {
+        updateRestoreSessionBtn();
+        makeToast("No saved session found.");
+      }
     });
 
     click("btnBridgeSend", sendToAudioStudio);
@@ -655,7 +690,7 @@
 
     // Script
     click("btnParseControlScript", () => { const v = $("controlScriptInput").value; $("controlScriptInput").blur(); applyControlScriptToTimeline(v); });
-    click("btnSyncScriptFromLines", () => { $("controlScriptInput").value = buildControlScriptFromSentences(); });
+    click("btnSyncScriptFromLines", () => { resetToBuiltinDemo(); });
     click("btnAddSentence", () => {
       if (blockedByLock()) return;
       pushHistory();
@@ -1094,10 +1129,7 @@
     applyLayout();
     resizeCanvases();
     loadDefaultDemoProject();
-    if (restoreAutosave()) makeToast("Restored your last session. Audio is not stored, so generate or load it again.");
-    else {
-      await generateAllSpeech("fit", false);
-    }
+    await generateAllSpeech("fit", false);
     refreshOsVoices();
     // Device voices are the default, but some systems have none: fall back to the built-in voice
     setTimeout(() => { if (STATE.ttsEngine === "os" && !STATE.osVoices.length) setTtsEngine("builtin"); }, 1500);

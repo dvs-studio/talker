@@ -67,6 +67,9 @@
       tlCanvas.height = Math.round(tlRect.height * dpr);
       tlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    if (typeof renderStageToContext === "function" && typeof stageCanvas !== "undefined" && typeof stageCtx !== "undefined") {
+      renderStageToContext(stageCtx, stageCanvas.width, stageCanvas.height, STATE.playhead);
+    }
   }
 
   function drawVisemePattern(ctx, pattern, x, y, w, h) {

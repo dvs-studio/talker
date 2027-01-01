@@ -69,6 +69,14 @@
   }
 
   async function generateAllSpeech(mode = $("ttsTiming").value, record = true) {
+    if (STATE.pendingBake) {
+      const name = STATE.pendingBake.label || "Pending preview";
+      makeToast(`Preview pending: "${name}". Apply or discard it before generating all lines.`, "info", [
+        { label: "Apply", cls: "btn-primary", onClick: () => { applyPendingBake(); generateAllSpeech(mode, record); } },
+        { label: "Discard", cls: "btn-danger", onClick: () => { discardPendingBake(); generateAllSpeech(mode, record); } }
+      ]);
+      return;
+    }
     if (blockedByLock()) return;
     if (!STATE.sentences.length) { makeToast("Add a dialogue line in Script first.", "error"); return; }
     const before = record ? takeEntry() : null;

@@ -23,7 +23,8 @@
 
   const store = {
     get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; } },
-    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } }
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } },
+    remove(key) { try { localStorage.removeItem(key); return true; } catch (_) { return false; } }
   };
   const CUSTOM_WORDS_KEY = "lip_sync_custom_words_v1";
   const OS_VOICES_KEY = "lip_sync_os_voices_v1";
@@ -91,14 +92,32 @@
     return STATE.timeDisplayUnit === "f" ? `${frame} · ${clock}` : `${clock} · ${frame}`;
   };
 
-  function makeToast(message, kind = "info") {
+  function makeToast(message, kind = "info", actions = null) {
     const stack = $("toastStack");
     const el = document.createElement("div");
     el.className = `toast ${kind}`;
-    el.textContent = message;
+    const hasActions = Array.isArray(actions) && actions.length > 0;
+    const timer = setTimeout(() => el.remove(), hasActions ? 12000 : kind === "error" ? 6500 : 3800);
+    if (hasActions) {
+      const msg = document.createElement("span");
+      msg.className = "toast-msg";
+      msg.textContent = message;
+      const bar = document.createElement("div");
+      bar.className = "toast-actions";
+      for (const act of actions) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn ${act.cls || ""}`.trim();
+        b.textContent = act.label;
+        b.addEventListener("click", () => { clearTimeout(timer); el.remove(); act.onClick?.(); });
+        bar.appendChild(b);
+      }
+      el.append(msg, bar);
+    } else {
+      el.textContent = message;
+    }
     stack.appendChild(el);
     while (stack.children.length > 3) stack.firstElementChild.remove();
-    setTimeout(() => el.remove(), kind === "error" ? 6500 : 3800);
   }
 
   function newCharacter(name, idx = 0) {

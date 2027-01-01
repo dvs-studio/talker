@@ -134,8 +134,8 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 .stage { grid-area: stage; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: radial-gradient(circle at 50% 40%, #171b24, var(--bg-app) 72%); }
 .stage-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .stage-meta { color: var(--text-muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.stage-view { flex: 1; min-height: 0; margin: 0 12px 10px; container-type: size; display: flex; align-items: center; justify-content: center; }
-#stageCanvas { width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16/9; border-radius: var(--radius); border: 1px solid var(--border); background: #14171e; }
+.stage-view { flex: 1; min-height: 0; margin: 0 12px 10px; container-type: size; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#stageCanvas { width: min(100cqw, 100cqh * 16 / 9); max-width: 100%; max-height: 100%; aspect-ratio: 16/9; border-radius: var(--radius); border: 1px solid var(--border); background: #14171e; display: block; margin: auto; }
 
 /* Dock */
 .dock { grid-area: dock; display: flex; flex-direction: column; height: var(--dock-h); min-width: 0; background: var(--bg-surface); border-top: 1px solid var(--border); position: relative; }
@@ -167,7 +167,10 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 .modal-card { width: min(600px, 100%); max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
 .modal-card h2 { margin: 0; font-size: 15px; }
 .toasts { position: fixed; right: 14px; top: 62px; z-index: 90; display: flex; flex-direction: column; gap: 8px; width: min(360px, calc(100vw - 28px)); pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 9px 12px; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-left: 3px solid var(--teal); border-radius: var(--radius-sm); box-shadow: 0 10px 28px rgba(0,0,0,.45); pointer-events: auto; }
+.toast { display: flex; flex-direction: column; gap: 7px; padding: 9px 12px; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-left: 3px solid var(--teal); border-radius: var(--radius-sm); box-shadow: 0 10px 28px rgba(0,0,0,.45); pointer-events: auto; }
+.toast-msg { font-size: 12.5px; line-height: 1.4; }
+.toast-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.toast-actions .btn { min-height: 28px; padding: 3px 10px; font-size: 12px; }
 .toast.error { border-left-color: var(--danger); } .toast.success { border-left-color: var(--success); }
 .keys { width: 100%; border-collapse: collapse; font-size: 12px; } .keys td { padding: 4px 0; border-bottom: 1px solid var(--border); } .keys td:last-child { text-align: right; font-family: var(--font-mono); color: var(--text-muted); }
 .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg-app); color: var(--text-muted); font-size: 13px; }
@@ -182,7 +185,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
 }
 @media (max-width: 760px) {
   :root { --dock-h: 290px; --rail-w: 0px; }
-  .app, .app.no-panel, .app.no-insp, .app.no-panel.no-insp { grid-template-columns: minmax(0,1fr); grid-template-rows: var(--topbar-h) minmax(0,1fr) auto 56px; grid-template-areas: "top" "stage" "dock" "rail"; }
+  .app, .app.no-panel, .app.no-insp, .app.no-panel.no-insp { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto 56px; grid-template-areas: "top" "stage" "dock" "rail"; }
   .rail, .app.focus .rail { visibility: visible; flex-direction: row; justify-content: space-around; border-right: 0; border-top: 1px solid var(--border); padding: 3px 4px; }
   .rail-btn { flex: 1; padding: 5px 2px; }
   .panel { position: fixed; z-index: 30; left: 0; right: 0; bottom: 56px; height: min(68dvh, 640px); border-top: 1px solid var(--border-strong); border-radius: 14px 14px 0 0; box-shadow: 0 -20px 50px rgba(0,0,0,.55); }
@@ -190,9 +193,15 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; m
   .inspector { bottom: 56px; }
   .brand > span:not(.brand-mark), .project-name, .stage-meta, .hide-narrow, .top-sep { display: none; }
   .only-narrow { display: inline-flex; }
-  .btn { min-height: 38px; } .btn-icon { width: 38px; }
+  .btn { min-height: 36px; } .btn-icon { width: 36px; }
   .seg > button { min-height: 34px; }
-  .topbar { gap: 4px; padding: 0 8px; }
+  .topbar { flex-wrap: wrap; min-height: var(--topbar-h); height: auto; gap: 4px 6px; padding: 6px 8px; max-width: 100%; overflow: hidden; }
+  .topbar .spacer { display: none; }
+  .top-group { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; max-width: 100%; }
+  .ads-ctrl { order: 10; flex: 1 1 100%; width: 100%; min-width: 0; }
+  .ads-url { flex: 1 1 auto; width: auto; min-width: 0; }
+  .stage-view { margin: 0 6px 6px; }
+  #stageCanvas { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: var(--radius-sm); background: transparent; border-color: transparent; }
   .toasts { top: auto; bottom: 66px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

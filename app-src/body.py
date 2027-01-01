@@ -32,7 +32,7 @@ def build(ic):
     script = pane("script", "Script",
         group("script-main", "file-pen-line", "Dialogue script",
           '<textarea id="controlScriptInput" class="textarea code" spellcheck="false" placeholder="{Alex} [s=0.2-E=3.4] &lt;laugh&gt; Welcome back to the studio!"></textarea>'
-          f'<div class="row">{btn("btnParseControlScript","Apply script","check","btn-primary")}{btn("btnOpenScriptWizard","Line builder","wand-sparkles")}{btn("btnSyncScriptFromLines","Reload","refresh-cw",title="Rebuild the script from the current lines")}</div>'
+          f'<div class="row">{btn("btnParseControlScript","Apply script","check","btn-primary")}{btn("btnOpenScriptWizard","Line builder","wand-sparkles")}{btn("btnSyncScriptFromLines","Reload","refresh-cw",title="Clear saved data and reload the built-in Alex and Maya sample")}</div>'
           '<p class="note">One line per cue: <span class="mono">{Name} [s=0.5-E=3.2] &lt;sigh&gt; words</span>. Tags: laugh, chuckle, sigh, gasp, cough, pause, whisper, shout. Bare numbers follow the seconds/frames switch.</p>', True)
       + group("script-lines", "list", "Lines", f'<div class="list" id="scriptList"></div><div class="row">{btn("btnAddSentence","Add line at playhead","plus")}{btn("btnAlignScript","Re-align mouths","refresh-cw")}</div>', True)
       + group("script-words", "spell-check", "Pronunciation", f'<p class="note" id="lexStatus"></p>{btn("btnOpenWordWizard","Edit a word","spell-check","btn-block")}', extra='<span class="tag" id="unknownTag" hidden></span>')
@@ -97,7 +97,7 @@ def build(ic):
           + f'<div class="row">{btn("btnExpBlink1Dat",".dat")}{btn("btnExpBlink1Tsv",".tsv")}{btn("btnExpBlink1Json",".json")}</div></div>'
           + '<div class="card"><div class="card-title">Split eyes (blinkL + blinkR)</div><div class="grid2">' + rng("blink2Cadence","Every (s)",1.2,8,0.2,3.4,"valBlink2Cad","3.4") + rng("blink2Stagger","Stagger (ms)",0,120,5,25,"valBlink2Stag","25") + '</div>'
           + f'<div class="row">{btn("btnExpBlink2Dat",".dat")}{btn("btnExpBlink2Tsv",".tsv")}{btn("btnExpBlink2Json",".json")}</div></div>')
-      + group("exp-project", "folder", "Project", f'<div class="grid2">{btn("btnExportPgo","Save .pgo","save")}{btn("btnLoadPgoExport","Open .pgo","folder-open")}{btn("btnDownloadSelfHtml","Save app copy","download")}{btn("btnResetDemo","Reset demo","rotate-ccw")}</div><p class="note">Your project is also kept in this browser as you work (script and timing, not audio).</p>'))
+      + group("exp-project", "folder", "Project", f'<div class="grid2">{btn("btnExportPgo","Save .pgo","save")}{btn("btnLoadPgoExport","Open .pgo","folder-open")}{btn("btnDownloadSelfHtml","Save app copy","download")}{btn("btnResetDemo","Reset demo","rotate-ccw")}</div>{btn("btnRestoreSession","Restore last session","history","btn-block",attrs="disabled")}<p class="note">Refreshes start from the built-in sample. Use Restore last session to load your saved draft (script and timing, not audio).</p>'))
 
     def suite_card(href, icon, name, status, text, action):
         return (f'<div class="card"><div class="card-title">{ic(icon)}<span>{name}</span><span class="tag">{status}</span></div><p class="note">{text}</p>'

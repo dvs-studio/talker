@@ -140,6 +140,29 @@ async function setLines(page, script) {
   await phone.waitForTimeout(200);
   const pl = await lines(phone);
   check('touch drag moves phrase', pl[0].start > 0.6, JSON.stringify(pl));
+  // Open and collapse panel, then verify top bar has no horizontal overflow and stageCanvas stays centered
+  await phone.evaluate(() => document.getElementById('tab-script').click());
+  await phone.waitForTimeout(100);
+  await phone.evaluate(() => document.getElementById('btnClosePanel').click());
+  await phone.waitForTimeout(150);
+  const phoneLayout = await phone.evaluate(() => {
+    const tb = document.querySelector('.topbar');
+    const tbRect = tb.getBoundingClientRect();
+    const saveRect = document.getElementById('btnTopSavePgo').getBoundingClientRect();
+    const svRect = document.querySelector('.stage-view').getBoundingClientRect();
+    const cvRect = document.getElementById('stageCanvas').getBoundingClientRect();
+    return {
+      tbOverflow: tb.scrollWidth - tb.clientWidth,
+      pageOverflow: document.documentElement.scrollWidth - innerWidth,
+      saveInside: saveRect.right <= tbRect.right + 1 && saveRect.left >= tbRect.left - 1,
+      dxCenter: Math.abs((cvRect.left + cvRect.width / 2) - (svRect.left + svRect.width / 2)),
+      dyCenter: Math.abs((cvRect.top + cvRect.height / 2) - (svRect.top + svRect.height / 2)),
+      cvHeight: cvRect.height,
+      svHeight: svRect.height,
+    };
+  });
+  check('phone top bar has no horizontal overflow', phoneLayout.tbOverflow <= 1 && phoneLayout.pageOverflow <= 1 && phoneLayout.saveInside, JSON.stringify(phoneLayout));
+  check('phone stage canvas centered after panel collapse', phoneLayout.dxCenter <= 2 && phoneLayout.dyCenter <= 2 && phoneLayout.cvHeight >= phoneLayout.svHeight - 4, JSON.stringify(phoneLayout));
   check('no page errors (phone)', !phone.errors.length, phone.errors.join(' | '));
   await phone.screenshot({ path: path.resolve(__dirname, 'main-phone.png') });
 
