@@ -26,3 +26,6 @@ This is a summary of the working sessions, not a verbatim transcript. Newest ent
 - Victory clarified the three Head Studio spec phrases: `"biker UI guide"` was a typo (to discuss with the other agent AI); `"matte-choker"` means a white-items-on-black-background matte export mode for VFX background removal (noted for next plan); `"grass and foliage"` belongs to the separate main Android animation multimedia utility app. Updated `head-studio-src/HEAD_STUDIO.md` and `CONVERSATION_LOG.md`. No code changes made.
 
 - 2026-12-30/31: Victory approved the whole backlog, to be done one app at a time. Built: phrase and word dragging (main app); voice test window, speech, merge, track ZIP, ducking, centre/side split, batch, loops, noise profiles, spectrogram, persistent undo (Audio Studio); matte export, background removal, autosave and phone fixes (Head Studio); bug fixes in all three; browser tests; GitHub unpack action. Version 3.5.
+
+ 
+- 2027-01-02: Implemented the assigned About tab, developer card, full licence disclosure and ad controls across all three web apps. The build now embeds LICENSES.txt and configures standalone ad defaults; source mode remains opt-in/off. Added browser regression assertions and a GitHub Actions workflow for rebuild/test. Physical device and non-Chromium verification remain outstanding.

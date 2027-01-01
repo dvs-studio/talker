@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6 (2027-01-02)
+### All three web apps
+- Completed the About/profile, licence disclosure and advertising task across Lip Sync Studio, Audio Studio and Head Studio.
+- Added the complete third-party licence text to each standalone build, with an expandable display in About.
+- Added ADS_COMPULSORY (default True) for standalone ads; set it to False for an opt-in toggle. Source-mode apps default off.
+- Added optional author-file handling, About/licence/ad browser assertions, and a web build/test workflow.
+
 ## 3.5 (2026-12-31)
 ### Lip Sync Studio
 - Edit tool: move, stretch and reorder phrases and words, by mouse or touch.

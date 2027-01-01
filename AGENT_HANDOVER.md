@@ -1,4 +1,4 @@
-# Quick task: About tab, author card, licences and ads (open)
+# Quick task: About tab, author card, licences and ads (completed 2027-01-02)
 
 Do this in both the source files and the standalone HTML (rebuild with `python3 build.py`). Ask before deleting any file.
 
@@ -78,3 +78,13 @@ Do this in both the source files and the standalone HTML (rebuild with `python3 
 - Central `isEditingLocked()` guard locks editing during OS capture or visible Bake Preview, and temporarily unlocks editing when the Effect Audio Layer Eye toggle hides effects.
 - Fixed `AUDIO_ENGINE.ensure()` calls to use `AUDIO_ENGINE.ensureContext()`.
 - Full history archives saved to `/CONVERSATION_LOG.md` and `/IMPLEMENTATION_PLANS_ARCHIVE.md`.
+
+ 
+## Completion notes (2027-01-02)
+- All three source apps show the developer profile card and expandable full third-party licence text in About.
+- Optional author files remain at the project root: Author.png/author.png and author.txt/author/.author. Existing per-app fallback icon and quoted purpose text remain in place.
+- build.py embeds LICENSES.txt in each standalone page and sets ADS_COMPULSORY (default True). Set it to False to expose the visible opt-in toggle in standalone builds. Source-mode apps remain off by default.
+- Ads require a valid HTTP(S) URL, show in a non-interactive bottom-right slide-in and auto-hide after the configured interval. No ad appears until a URL is supplied.
+- The build keeps optional author assets alongside generated pages. The current three standalone outputs are all at the repository root.
+- file:// pages cannot fetch adjacent author text/photo files; the built-in author fallback is expected when those optional assets cannot load.
+- About/profile, full licence and standalone ad-default checks are included in all three browser suites. Physical device/browser verification remains outstanding.

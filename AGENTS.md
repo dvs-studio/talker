@@ -9,12 +9,13 @@ Working notes for anyone (human or AI) continuing this project. Keep it current 
 - Phone use matters: design touch-first.
 - Work through the apps one at a time (parallel agents ran into usage limits).
 
-## Current state (2026-12-31, v3.5)
+## Current state (2027-01-02, v3.6)
 | Item | Status |
 | --- | --- |
 | Lip Sync Studio (`index.html`) | Built. `tests/main.test.cjs` passes |
 | Audio Studio (`audio-studio.html`) | Built. `tests/audio.test.cjs` passes |
 | Head Studio (`head-studio.html`) | Built, including matte export. `tests/head.test.cjs` passes |
+| About/profile, full licences and standalone ads | Implemented in all three web apps; browser CI added (run pending) |
 | Android suite | Discussed only |
 
 The feature list agreed up to 2026-12-30 is done. Live browser speech recognition was dropped (Whisper on PC only). Stem splitting is a plain centre/side filter, not AI separation.

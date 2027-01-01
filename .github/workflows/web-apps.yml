@@ -1,0 +1,74 @@
+name: Build and test web apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app-src/**"
+      - "studio-src/**"
+      - "head-studio-src/**"
+      - "build.py"
+      - "package.json"
+      - "LICENSES.txt"
+      - "tests/**"
+      - "tools/make_api_reference.py"
+      - "AGENTS.md"
+      - "AGENT_HANDOVER.md"
+      - "CHANGELOG.md"
+      - "CONVERSATION_LOG.md"
+      - ".github/workflows/web-apps.yml"
+  pull_request:
+    paths:
+      - "app-src/**"
+      - "studio-src/**"
+      - "head-studio-src/**"
+      - "build.py"
+      - "package.json"
+      - "LICENSES.txt"
+      - "tests/**"
+      - "tools/make_api_reference.py"
+      - "AGENTS.md"
+      - "AGENT_HANDOVER.md"
+      - "CHANGELOG.md"
+      - "CONVERSATION_LOG.md"
+      - ".github/workflows/web-apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install project dependencies
+        run: npm install --no-package-lock
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Rebuild all three standalone apps
+        run: python3 build.py
+      - name: Regenerate API reference
+        run: python3 tools/make_api_reference.py
+      - name: Run browser regression tests
+        run: npm run test:apps
+      - name: Commit generated standalone apps on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html audio-studio.html head-studio.html API_REFERENCE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild standalone studio apps"
+            git push
+          else
+            echo "Generated files are already current."
+          fi
