@@ -87,4 +87,4 @@ Do this in both the source files and the standalone HTML (rebuild with `python3 
 - Ads require a valid HTTP(S) URL, show in a non-interactive bottom-right slide-in and auto-hide after the configured interval. No ad appears until a URL is supplied.
 - The build keeps optional author assets alongside generated pages. The current three standalone outputs are all at the repository root.
 - file:// pages cannot fetch adjacent author text/photo files; the built-in author fallback is expected when those optional assets cannot load.
-- About/profile, full licence and standalone ad-default checks are included in all three browser suites. Physical device/browser verification remains outstanding.
+- All three browser suites passed in GitHub Actions run 53218561804 on 2027-01-02, including About/profile, embedded full licences, standalone ad defaults, existing interaction/export checks and desktop/phone layout checks. Physical device testing and non-Chromium browser coverage remain outstanding.

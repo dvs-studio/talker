@@ -29,3 +29,5 @@ This is a summary of the working sessions, not a verbatim transcript. Newest ent
 
  
 - 2027-01-02: Implemented the assigned About tab, developer card, full licence disclosure and ad controls across all three web apps. The build now embeds LICENSES.txt and configures standalone ad defaults; source mode remains opt-in/off. Added browser regression assertions and a GitHub Actions workflow for rebuild/test. Physical device and non-Chromium verification remain outstanding.
+
+- CI troubleshooting: the first npm install hit an upstream Vite/esbuild optional-peer resolution conflict before the build; switched the workflow to the repository's bun.lock-based installer. The corrected run completed successfully, rebuilt all three standalone apps and passed all browser suites. Generated artifacts and bun.lock were committed to main at 35c8d8391c19d7ddbb53d5c2adc7b0932b50b787.
