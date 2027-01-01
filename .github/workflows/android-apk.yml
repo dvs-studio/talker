@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android-apk.yml"]
+  pull_request:
+    paths: ["android/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Create random signing key (CI only, not for release)
+        run: |
+          PASS="$(openssl rand -hex 16)"
+          ALIAS="forge-ci-$(openssl rand -hex 4)"
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/forge-ci.jks" -storetype JKS \
+            -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 3650 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Studio Forge CI, O=DVS Studio, C=NG"
+          {
+            echo "FORGE_KEYSTORE_PATH=$RUNNER_TEMP/forge-ci.jks"
+            echo "FORGE_KEYSTORE_PASS=$PASS"
+            echo "FORGE_KEY_ALIAS=$ALIAS"
+            echo "FORGE_KEY_PASS=$PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Unit tests
+        run: gradle test --no-daemon
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-forge-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
