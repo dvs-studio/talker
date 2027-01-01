@@ -55,6 +55,22 @@ async function setLines(page, script) {
 (async () => {
   const browser = await chromium.launch();
   const page = await open(browser, { viewport: { width: 1440, height: 900 } });
+  await page.waitForFunction(() => (document.getElementById("licenseFullText")?.textContent || "").length > 10000);
+  const aboutAudit = await page.evaluate(() => {
+    const text = document.getElementById("licenseFullText")?.textContent || "";
+    const toggle = document.getElementById("adsToggle");
+    return {
+      hasAbout: !!document.querySelector("#tab-about"),
+      hasProfile: !!document.getElementById("authorAvatar") && (document.getElementById("authorBio")?.textContent || "").startsWith("“"),
+      fullLicences: text.length > 10000 && text.includes("SIL OPEN FONT LICENSE") && text.includes("Carnegie Mellon University"),
+      compulsoryAds: !!toggle?.checked && !!toggle.closest(".ads-switch")?.hidden && !!document.getElementById("adsUrlInput"),
+      panelHidden: document.getElementById("adPanel")?.getAttribute("aria-hidden") === "true"
+    };
+  });
+  check("About tab and fallback developer profile", aboutAudit.hasAbout && aboutAudit.hasProfile);
+  check("complete embedded third-party licence text", aboutAudit.fullLicences);
+  check("standalone ads default on with toggle hidden", aboutAudit.compulsoryAds && aboutAudit.panelHidden);
+
   await page.evaluate(() => localStorage.clear());
 
   await setLines(page, '{Alex} [s=0.50-E=2.50] Hello there friend\n{Alex} [s=4.00-E=6.00] Second line here');

@@ -15,6 +15,22 @@ const check = (name, ok, extra = "") => { console.log(`${ok ? "PASS" : "FAIL"}  
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("dialog", (d) => d.accept());
   await page.goto(URL_);
+  await page.waitForFunction(() => (document.getElementById("licenseFullText")?.textContent || "").length > 10000);
+  const aboutAudit = await page.evaluate(() => {
+    const text = document.getElementById("licenseFullText")?.textContent || "";
+    const toggle = document.getElementById("adsToggle");
+    return {
+      hasAbout: !!document.querySelector("#tabs [data-panel=\"about\"]"),
+      hasProfile: !!document.getElementById("authorAvatar") && (document.getElementById("authorBio")?.textContent || "").startsWith("“"),
+      fullLicences: text.length > 10000 && text.includes("SIL OPEN FONT LICENSE") && text.includes("Carnegie Mellon University"),
+      compulsoryAds: !!toggle?.checked && !!toggle.closest(".ads-switch")?.hidden && !!document.getElementById("adsUrlInput"),
+      panelHidden: document.getElementById("adPanel")?.getAttribute("aria-hidden") === "true"
+    };
+  });
+  check("About tab and fallback developer profile", aboutAudit.hasAbout && aboutAudit.hasProfile);
+  check("complete embedded third-party licence text", aboutAudit.fullLicences);
+  check("standalone ads default on with toggle hidden", aboutAudit.compulsoryAds && aboutAudit.panelHidden);
+
 
   // 3x3 sheets drawn in the browser: one transparent, one on solid white with white "eyes"
   const sheet = async (opaque) => {

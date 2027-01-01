@@ -32,6 +32,22 @@ function unzip(file) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(URL_);
+  await page.waitForFunction(() => (document.getElementById("licenseFullText")?.textContent || "").length > 10000);
+  const aboutAudit = await page.evaluate(() => {
+    const text = document.getElementById("licenseFullText")?.textContent || "";
+    const toggle = document.getElementById("adsToggle");
+    return {
+      hasAbout: !!document.querySelector("[data-tab=\"about\"]"),
+      hasProfile: !!document.getElementById("authorAvatar") && (document.getElementById("authorBio")?.textContent || "").startsWith("“"),
+      fullLicences: text.length > 10000 && text.includes("SIL OPEN FONT LICENSE") && text.includes("Carnegie Mellon University") && text.includes("LGPL"),
+      compulsoryAds: !!toggle?.checked && !!toggle.closest(".ads-switch")?.hidden && !!document.getElementById("adsUrlInput"),
+      panelHidden: document.getElementById("adPanel")?.getAttribute("aria-hidden") === "true"
+    };
+  });
+  check("About tab and fallback developer profile", aboutAudit.hasAbout && aboutAudit.hasProfile);
+  check("complete embedded third-party licence text", aboutAudit.fullLicences);
+  check("standalone ads default on with toggle hidden", aboutAudit.compulsoryAds && aboutAudit.panelHidden);
+
   const idle = async () => { await page.waitForTimeout(150); await page.waitForFunction(() => !document.getElementById("busy").classList.contains("open"), null, { timeout: 60000 }); };
   const choose = async (trigger, files) => { const [fc] = await Promise.all([page.waitForEvent("filechooser"), trigger()]); await fc.setFiles(files); await idle(); };
   const grab = async (trigger) => { const [d] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), trigger()]); const p = path.join(TMP, Date.now() + "_" + d.suggestedFilename()); await d.saveAs(p); await idle(); return p; };
