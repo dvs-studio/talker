@@ -6,4 +6,13 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "StudioForge"
-include(":core-contracts", ":io-formats", ":engine-rig-core", ":engine-stage-gl", ":app")
+include(
+    ":core-contracts",
+    ":io-formats",
+    ":engine-rig-core",
+    ":engine-stage-gl",
+    ":feature:canvas",
+    ":audio",
+    ":ai-kit",
+    ":app",
+)

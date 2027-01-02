@@ -8,6 +8,8 @@ Working notes for anyone (human or AI) continuing this project. Keep it current 
 - Ask before building new features; answer questions without editing code.
 - Phone use matters: design touch-first.
 - Work through the apps one at a time (parallel agents ran into usage limits).
+- Never create `.zip` files unless explicitly approved by the owner. Maintain all web and Android code directly in their repository folders for direct GitHub sync and GitHub Actions builds.
+- Incoming `.zip` uploads (from Claude): always extract to a temporary folder first, scrutinize and compare every file against the workspace, intelligently apply only newer updates or needed information directly into their respective folders (never regress newer workspace/GitHub files), then delete the `.zip` file.
 
 ## Current state (2027-01-02, v3.6)
 | Item | Status |
@@ -16,7 +18,7 @@ Working notes for anyone (human or AI) continuing this project. Keep it current 
 | Audio Studio (`audio-studio.html`) | Built. `tests/audio.test.cjs` passes |
 | Head Studio (`head-studio.html`) | Built, including matte export. `tests/head.test.cjs` passes |
 | About/profile, full licences and standalone ads | Implemented in all three web apps; browser CI passed 2027-01-02 |
-| Android suite | Discussed only |
+| Android suite (Animation Studio Forge) | M1–M9 implemented in `android/`; Gradle plugin versions unified in `android/build.gradle.kts` (awaiting GitHub CI build/test by ChatGPT — see `AGENT_HANDOVER.md` & `android/AGENTS.md` §5) |
 
 The feature list agreed up to 2026-12-30 is done. Live browser speech recognition was dropped (Whisper on PC only). Stem splitting is a plain centre/side filter, not AI separation.
 
@@ -74,9 +76,8 @@ The main app matches lines by `id`. Same character and text: shapes are stretche
 ## Not verified
 Real microphones, phones and touch hardware; Firefox and Safari; loading the converter from the real CDN; how effects and voices sound to a human ear (checked numerically); real Windows/Android voices; artist-drawn head sheets; transparency inside WebM video; whether Papagayo-NG opens the app's `.pgo` files.
 
-## Later: Android suite (separate codebase)
-- Approach: a detailed spec in Markdown for AI Studio to build from, then review and fixing here. Web and Android develop separately and share a versioned spec for formats and new features.
-- Early idea: wrap the web tools (WebView/Capacitor) with a shared folder and cache. A fuller native motion editor came later in discussion.
-- Wanted: GIF/APNG/animated WebP layers with transparency; keyframes and easing; split, reverse, speed ramps; motion blur; chroma key; simple rigging; point tracking; camera frame; layer depth; parallax; loop and ping-pong; grass and foliage tools.
-- Later tier: 3D camera, node compositing, true 3D depth.
-- Open: should negative depth hide a layer (a separate visibility switch was suggested); parallax speed automatic or manual; is FLV required (WebM or PNG sequence suggested); Play Store or private use; IbisPaint `.ipv` format not confirmed (sample file needed); meaning of the "unique placeholder system".
+## Later: Android suite (Animation Studio Forge — M1–M9 implemented in `android/`)
+- Status: All 8 Gradle modules (`:core-contracts`, `:io-formats`, `:engine-rig-core`, `:engine-stage-gl`, `:feature:canvas`, `:audio`, `:ai-kit`, `:app`) are maintained directly in `android/` (with `org.jetbrains.kotlin.jvm` version `2.0.21` unified in `android/build.gradle.kts`).
+- Handover to ChatGPT: follow `AGENT_HANDOVER.md` (top section), `android/AGENTS.md` Section 5, and `docs/BRIEF_ANDROID.md` to run `.github/workflows/android-apk.yml` (**Build Android APK**), troubleshoot until `gradle test --no-daemon` and `gradle :app:assembleDebug --no-daemon` pass, and then add the deferred M1–M9 unit tests.
+- Rules: flat 2D only (zero extrusion), GLSL ES 2.0 subset only, `BudgetProfile` defaults, single GL context, permissive MIT/BSD/Apache-2.0 deps only (never GPL), `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36`.
+- Web CI: `.github/workflows/web-apps.yml` manages the three web apps (`bun install` / `python3 build.py` / `bun run test:apps`); keep them untouched while working on Android.

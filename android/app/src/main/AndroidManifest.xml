@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Storage permissions strictly scoped by API level (SPEC Part B, AGENTS.md M7/M8) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Hub discovery for sibling DVS Studio apps (M8). Never uses sharedUserId. -->
+    <queries>
+        <package android:name="com.dvsstudio.lipsync" />
+        <package android:name="com.dvsstudio.audio" />
+        <package android:name="com.dvsstudio.headstudio" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.StudioForge">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -15,5 +32,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".LicensesActivity"
+            android:exported="false"
+            android:label="@string/about_title" />
+
+        <!-- FileProvider for sharing project bundles via content:// URIs (M8) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Note: add signature-protected ContentProvider only when sibling apps ship (M8). -->
     </application>
 </manifest>

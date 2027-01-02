@@ -1,0 +1,6 @@
+[
+  {"name": "org.jetbrains.kotlin:kotlin-stdlib", "license": "Apache-2.0", "tier": "TIER1_PERMISSIVE"},
+  {"name": "androidx.appcompat:appcompat:1.7.0", "license": "Apache-2.0", "tier": "TIER1_PERMISSIVE"},
+  {"name": "androidx.work:work-runtime:2.9.1", "license": "Apache-2.0", "tier": "TIER1_PERMISSIVE"},
+  {"name": "dvs-studio:studio-forge-core", "license": "BSD-3-Clause", "tier": "TIER1_PERMISSIVE"}
+]

@@ -1,3 +1,38 @@
+# Animation Studio Forge (Android M1–M9) — Handover to ChatGPT (GitHub CI Test & Troubleshooting)
+
+**Status:** All milestones **M1 through M9** are implemented directly in `android/` across 8 Gradle modules (`:core-contracts`, `:io-formats`, `:engine-rig-core`, `:engine-stage-gl`, `:feature:canvas`, `:audio`, `:ai-kit`, `:app`). Root `android/build.gradle.kts` now declares `org.jetbrains.kotlin.jvm` version `2.0.21` (`apply false`) and duplicate version declarations were removed from `:core-contracts`, `:io-formats`, and `:engine-rig-core`.
+
+**Repository & zip workflow rule:** Never create `.zip` files unless the owner explicitly approves it — keep all code directly in its repository folders for direct GitHub exchange and GitHub Actions. When a `.zip` is uploaded (from Claude), extract it to a temp folder, compare every file against the workspace, intelligently merge/overwrite only newer updates directly into their respective folders, and delete the `.zip` afterwards.
+
+**Why handed over:** No JDK, Gradle, or Android SDK is installed in this AI Studio container. ChatGPT should run the build and tests directly from GitHub Actions, troubleshoot any failures, and keep iterating until both compile and unit tests pass.
+
+## Instructions for ChatGPT
+1. **Run directly from GitHub Actions:** Trigger **Actions → Build Android APK** (`.github/workflows/android-apk.yml`, `workflow_dispatch`, or on push touching `android/**` / `.github/workflows/android-apk.yml`). Runner uses `ubuntu-latest`, Temurin JDK 17, Gradle `8.11.1`, `platforms;android-36`, and `build-tools;36.0.0`.
+2. **Primary gates — troubleshoot and iterate until both pass:**
+   - `cd android && gradle test --no-daemon`
+   - `cd android && gradle :app:assembleDebug --no-daemon`
+   - Optionally run `gradle :app:lintDebug --no-daemon` and confirm the `studio-forge-debug-apk` artifact uploads cleanly.
+3. **Troubleshooting priority checklist:**
+   - Confirm Gradle `8.11.1` / AGP `8.9.1` / Kotlin `2.0.21` / Android SDK `36` resolve cleanly with the updated `org.jetbrains.kotlin.jvm` plugin declaration.
+   - Check `:feature:canvas`, `:audio`, `:ai-kit` wiring, `androidx.work:work-runtime:2.9.1`, and `androidx.core.content.FileProvider` (if not resolved transitively, add `androidx.core:core:1.13.1` [Apache-2.0] and register it in `generateLicensesLock`).
+   - Check Kotlin/Android API 26 (`minSdk = 26`) compatibility in `AiKitExporter`, `AtomicZip`, `CanvasExporter`, `HeadSocketPlayer`, `MediaCodecPreFlight`, `SuiteHub`, and `MainActivity`.
+   - Fix any compile, linker, lint, or runtime errors on the branch and re-run CI until green.
+4. **Preserve all architecture rules (`android/AGENTS.md` + `docs/SPEC.md`):**
+   - Strictly flat 2D (`allowExtrusionLook = false`; zero extrusion or 3D look).
+   - GLSL ES 2.0 subset only; no compute shaders; `BudgetProfile.BUDGET` default for API ≤ 28 and low-RAM.
+   - One single `GLSurfaceView` GL context (`StageRenderer`); zero per-frame allocations in render/physics loops.
+   - One-way dependencies (`:core-contracts` & `:engine-rig-core` stay pure Kotlin with zero Android deps).
+   - Only MIT, BSD, or Apache-2.0 dependencies — **never GPL** (`generateLicensesLock` fails the build on GPL).
+   - No `sharedUserId`; `WRITE_EXTERNAL_STORAGE` capped at `maxSdkVersion="29"`.
+5. **Testing sequence:**
+   - Keep the 4 existing tests passing unchanged (`ContractsTest.kt`, `IoFormatsTest.kt`, `RigTest.kt`, `BudgetProfileTest.kt`).
+   - After the first green compile, add the deferred M1–M9 unit tests listed in `android/AGENTS.md` Section 5, re-run CI until green, and record results in `docs/ANDROID_PLAN.md` and `android/AGENTS.md`.
+   - Keep the v3.6 web apps (`.github/workflows/web-apps.yml`, CI run `53218561804` passed `2027-01-02`) untouched when working on Android.
+
+*(Detailed per-module checklist: `android/AGENTS.md` Section 5 and `docs/BRIEF_ANDROID.md`.)*
+
+---
+
 # Quick task: About tab, author card, licences and ads (completed 2027-01-02)
 
 Do this in both the source files and the standalone HTML (rebuild with `python3 build.py`). Ask before deleting any file.
